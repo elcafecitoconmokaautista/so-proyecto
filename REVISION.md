@@ -26,3 +26,40 @@ No veo commits de la semana 5 (`s05 bloque 1`/`s05 bloque 2`), y tampoco de la s
 
 ### Nota rápida (2026-10-06)
 No veo commits de la semana 06 (`s06 bloque 1`/`s06 bloque 2`). Si tuviste un problema, cuéntamelo para que quede en la bitácora.
+
+## Revision 1 (semana 9)
+
+| Instrumento | Peso | Nivel |
+|---|---|---|
+| Evidencias | 50% | Insuficiente |
+| BITACORA.md | 30% | Insuficiente |
+| Preguntas | 20% | Suficiente |
+
+### Evidencias
+
+El repositorio se detuvo prácticamente en la semana 3: el último commit de
+contenido es del 2026-09-02 ("s03 proyecto: evidencia de la sesión de
+aula"). No existe `datos/catalogo.txt`, ni `evidencias/hilos.txt`, ni
+`carrera.txt`, ni `carrera_resuelta.txt`, ni `deadlock.txt`, ni
+`senales.txt`. No hay evidencia de hilos, condición de carrera ni
+interbloqueo: faltan los puntos 4, 5, 6, 7 y 8 de la lista completos.
+
+### BITACORA.md
+
+Prácticamente no existe: 35 líneas sin estructura de semanas ni
+subsecciones. No permite verificar qué se entendió de las unidades 1 y 2.
+
+### Preguntas
+
+Falló la pregunta fácil sobre cambio de contexto (la confundió con cambiar
+de sistema de archivos entre Windows y Linux en WSL2), pero en la pregunta
+sobre por qué su servidor usa hilos y no procesos contestó con buena idea,
+aunque le faltó precisión (Bueno).
+
+### Para la siguiente revisión
+
+Esto necesita una conversación directa, no solo una lista de pendientes: el
+proyecto está detenido desde la semana 3. Si hay algo que impidió seguir
+(técnico, de tiempo, personal), es el momento de decirlo. Si va a continuar,
+tiene que ponerse al corriente con las semanas 4 a 8 completas antes de la
+revisión 2.
