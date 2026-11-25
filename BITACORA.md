@@ -132,3 +132,7 @@
 | SIGKILL | | | | |
 ### Avance del proyecto
 - [ ] Qué es una señal · qué hace mi servidor al apagarse y por qué ese orden · cómo se comunican procesos sin memoria compartida · pedidos perdidos con cada señal
+
+### Semana 12
+Pregunatas 
+
