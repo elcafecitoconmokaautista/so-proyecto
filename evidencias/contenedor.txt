@@ -1,0 +1,15 @@
+=== Tragon con -Xmx128m (fuera del contenedor) ===
+Reservados 1 MB
+Reservados 60 MB
+Reservados 61 MB
+Reservados 62 MB
+Exception in thread "main" java.lang.OutOfMemoryError: Java heap space
+exit=1
+
+=== Tragon en contenedor --memory=64m con -Xmx256m ===
+Reservados 45 MB
+bash: line 1:     7 Killed                  java -Xmx256m Tragon
+codigo de salida: 137
+
+=== dmesg ===
+[  442.238618] Memory cgroup out of memory: Killed process 3516 (java) total-vm:2608660kB, anon-rss:64128kB, file-rss:21204kB, shmem-rss:0kB, UID:0 pgtables:364kB oom_score_adj:0

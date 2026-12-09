@@ -1,0 +1,2 @@
+root      3178  3158 99 15:57 ?        00:00:02 java -Dpool=4 -cp src ServidorPedidos --generador 2000000
+root      3197  3178 39 15:57 ?        00:00:00 /usr/lib/jvm/java-21-openjdk-amd64/bin/java -cp src GeneradorPedidos 2000000
