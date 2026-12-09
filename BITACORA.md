@@ -364,3 +364,102 @@ Las 3 ideas para arreglarlo y mi apuesta:
 
 ---
 
+## Semana 6 - Exclusión mutua, espera activa y semáforos
+
+### Antes de la clase - Bloque 1
+
+**1. Por qué la bandera `boolean ocupado` no funciona**
+
+```java
+while (ocupado) { }   // espero
+ocupado = true;       // entro
+```
+
+| Instante | Hilo A | Hilo B | `ocupado` |
+|:---:|:---|:---|:---:|
+| 1 | Lee `ocupado` → false, sale del while | | false |
+| 2 | | Lee `ocupado` → false, sale del while | false |
+| 3 | Escribe `ocupado = true` y entra | | true |
+| 4 | | Escribe `ocupado = true` y entra | true |
+
+Los dos están adentro. Entre revisar la bandera y ponerla hay otra ventana, igual que con el inventario. Para que funcione, revisar y poner tienen que ser una sola operación atómica del hardware (test-and-set o compare-and-swap), que es lo que usan por dentro `synchronized` y `Semaphore`.
+
+**2. Respuesta a la semana 2: ciclo vacío vs bloqueo**
+
+El ciclo vacío (`EstadoR.java`) se queda en estado **R** y el SO le sigue dando turnos porque no tiene forma de saber que el ciclo no hace nada útil: 100 % de un núcleo. Con `Thread.sleep` o esperando un candado de `synchronized`, el hilo queda **bloqueado** (S): el SO lo saca de la cola de listos y no le da CPU hasta que pase lo que espera (que se cumpla el tiempo o que liberen el candado): ~0 %. `synchronized` hace eso mismo con los hilos que no pueden entrar: los duerme en vez de dejarlos preguntando.
+
+**3. Mi decisión**
+
+Uso `synchronized` en `vender()` del `GestorInventario`, porque la consulta y el descuento deben pasar juntos y solo un hilo a la vez puede tocar las existencias. También los métodos que leen (`existencia`, contadores) para que no lean a medias.
+
+`Semaphore(N)` con N > 1 me sirve para lo que se ocupa y se libera, por ejemplo las **cajas de cobro del mostrador**: si tengo 3 cajas, `Semaphore(3)`; el cuarto cliente espera bloqueado hasta que una caja se libere (`-Dventanillas=3` en mi servidor). El `release()` siempre va en un `finally`.
+
+### Antes de la clase - Bloque 2 (inventario protegido)
+
+`./scripts/s06_carrera_resuelta.sh 50 10` (misma prueba de la semana 5, ahora con `src/GestorInventario.java`). Salida en `evidencias/carrera_resuelta.txt`.
+
+| Corrida | Antes: confirmadas | Antes: final | Después: confirmadas | Después: final |
+|:---:|:---:|:---:|:---:|:---:|
+| 1 | 50 | 5 | 10 | 0 |
+| 2 | 50 | 2 | 10 | 0 |
+| 3 | 50 | 2 | 10 | 0 |
+| 4 | 50 | 1 | 10 | 0 |
+| 5 | 50 | 4 | 10 | 0 |
+
+Ahora las cinco corridas dan `CUADRA = true` y exactamente lo mismo: 10 vendidas, 40 rechazadas, existencia 0.
+
+**Dónde empieza y termina mi sección crítica**
+
+```java
+public synchronized boolean vender(String producto, int cantidad) {
+    Integer disponible = existencias.get(producto);   // empieza: leo el dato con el que decido
+    if (disponible == null) { ventasRechazadas++; return false; }
+    if (disponible >= cantidad) {
+        existencias.put(producto, disponible - cantidad);
+        vendidas.put(producto, vendidas.get(producto) + cantidad);
+        ventasConfirmadas++;                          // termina: ya quedó todo actualizado
+        return true;
+    }
+    ventasRechazadas++;
+    return false;
+}
+```
+
+Si protejo solo el descuento (`put`), dos hilos pueden seguir leyendo la misma existencia y pasar el `if` al mismo tiempo. Lo probé en clase (abajo).
+
+**Por qué ahora las 5 corridas dan lo mismo:** ya no puede pasar que dos hilos estén entre la consulta y el descuento al mismo tiempo. El orden en que el SO los intercale ya no cambia el resultado.
+
+**¿`cargarDesde` necesita `synchronized`?** En mi versión no le puse uno propio: se llama una sola vez al arrancar, cuando solo existe el hilo `main`, y cada producto entra por `agregar()`, que sí está protegido. Si algún día se recargara el catálogo con el servidor atendiendo, ahí sí habría que protegerlo completo para que nadie vea un inventario a medio cargar.
+
+Servidor completo con 200 pedidos (`evidencias/servidor_protegido.txt`): 31 confirmadas, 169 rechazadas (se acabó la existencia) y todas las líneas con `cuadra=true`.
+
+### Extra - Rendimiento con y sin candado
+
+`./scripts/s06_rendimiento.sh` (1000 ventas por hilo, sin la pausa de 1 ms):
+
+| Hilos | Sin candado (ms) | Con candado (ms) |
+|:---:|:---:|:---:|
+| 1 | 1 | 2 |
+| 2 | 4 | 3 |
+| 4 | 2 | 5 |
+| 8 | 5 | 10 |
+| 16 | 13 | 18 |
+| 32 | 9 | 18 |
+
+Los tiempos son tan chicos que bailan mucho, pero la tendencia sí se ve: la versión protegida tarda más conforme hay más hilos porque atiende de uno en uno; la rota va más rápido pero da resultados incorrectos. Mi propuesta para que escale es **un candado por producto**: vender paracetamol no debería bloquear a quien vende omeprazol. El riesgo es que si un pedido necesita dos productos se pueden trabar (semana 7).
+
+### Durante la clase (rompe tu solución)
+
+- **Candado solo en el descuento** (`synchronized` alrededor del `put` nada más), 50 cajeros y 3 cajas: confirmó 32, 18 y 28 ventas con 3 cajas. Vuelve a fallar. **Regla: la sección crítica empieza donde se lee el dato con el que se decide.**
+- **`synchronized` en todo `atender`**, 10 pedidos: **20.2 s** en lugar de 2.2 s, igual que el servidor secuencial. Correcto pero sin paralelismo. **Regla: lo más chica posible, pero no más chica que lo que tiene que pasar junto.**
+- **`Semaphore(3)`** (`-Dventanillas=3`): en el log entran `pedido-1`, `2` y `3` con "libres: 2, 1, 0", y el `pedido-4` entra justo 2 s después, cuando se libera una. Los que esperan están bloqueados, no gastan CPU.
+
+### Avance del proyecto
+
+- **Exclusión mutua:** que solo un hilo a la vez ejecute la sección crítica. Una solución correcta tiene que dar **exclusión mutua**, **progreso** (si nadie está adentro, alguien que quiera entrar debe poder hacerlo) y **espera acotada** (nadie espera para siempre).
+- **Mecanismo elegido y dónde:** `synchronized` en los métodos de `GestorInventario` (`agregar`, `vender`, `existencia`, contadores, `resumen`).
+- **Antes/después:** 50 confirmadas con 10 cajas → 10 confirmadas y `cuadra=true` en las cinco corridas.
+- **Las dos reglas:** el candado no puede ser tan chico que deje fuera la consulta, ni tan grande que meta el `sleep` de atender adentro.
+
+---
+
