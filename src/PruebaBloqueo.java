@@ -4,7 +4,6 @@
 //       java PruebaBloqueo ordenado   -> los dos piden en el mismo orden (INVENTARIO=1, LOG=2) y terminan
 public class PruebaBloqueo {
 
-    // TODO: renombra segun TU dominio (aqui: inventario y log)
     static final Object INVENTARIO = new Object();   // recurso 1
     static final Object LOG = new Object();          // recurso 2
 

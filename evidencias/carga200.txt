@@ -1,0 +1,821 @@
+[16:00:30.460] Servidor de FarmaciaYa listo. PID 3819
+[16:00:30.478] Catalogo cargado desde datos/catalogo.txt
+[16:00:30.478] Escribe pedidos con el formato ID;PRODUCTO;CANTIDAD ('salir' termina)
+[16:00:30.480] Ignorada (no es un pedido): Generador arrancado, PID 3821
+[16:00:30.486] pedido-1 empieza a atender: 1;naproxeno;3
+[16:00:30.489] Recibido el pedido 1. Hilos vivos: 2
+[16:00:30.493] Recibido el pedido 2. Hilos vivos: 3
+[16:00:30.493] pedido-2 empieza a atender: 2;loratadina;2
+[16:00:30.493] Recibido el pedido 3. Hilos vivos: 4
+[16:00:30.493] pedido-3 empieza a atender: 3;salbutamol;1
+[16:00:30.493] Recibido el pedido 4. Hilos vivos: 5
+[16:00:30.494] pedido-4 empieza a atender: 4;paracetamol;3
+[16:00:30.494] Recibido el pedido 5. Hilos vivos: 6
+[16:00:30.494] pedido-5 empieza a atender: 5;salbutamol;4
+[16:00:30.494] Recibido el pedido 6. Hilos vivos: 7
+[16:00:30.494] pedido-6 empieza a atender: 6;naproxeno;2
+[16:00:30.495] Recibido el pedido 7. Hilos vivos: 8
+[16:00:30.495] pedido-7 empieza a atender: 7;paracetamol;4
+[16:00:30.495] Recibido el pedido 8. Hilos vivos: 9
+[16:00:30.495] pedido-8 empieza a atender: 8;loratadina;1
+[16:00:30.496] Recibido el pedido 9. Hilos vivos: 10
+[16:00:30.496] pedido-9 empieza a atender: 9;amoxicilina;4
+[16:00:30.496] Recibido el pedido 10. Hilos vivos: 11
+[16:00:30.496] pedido-10 empieza a atender: 10;metformina;5
+[16:00:30.497] Recibido el pedido 11. Hilos vivos: 12
+[16:00:30.497] pedido-11 empieza a atender: 11;loratadina;5
+[16:00:30.497] Recibido el pedido 12. Hilos vivos: 13
+[16:00:30.497] pedido-12 empieza a atender: 12;ibuprofeno;2
+[16:00:30.497] Recibido el pedido 13. Hilos vivos: 14
+[16:00:30.497] pedido-13 empieza a atender: 13;loratadina;2
+[16:00:30.497] Recibido el pedido 14. Hilos vivos: 15
+[16:00:30.497] pedido-14 empieza a atender: 14;loratadina;1
+[16:00:30.498] pedido-15 empieza a atender: 15;paracetamol;3
+[16:00:30.498] Recibido el pedido 15. Hilos vivos: 16
+[16:00:30.498] Recibido el pedido 16. Hilos vivos: 17
+[16:00:30.498] pedido-16 empieza a atender: 16;naproxeno;4
+[16:00:30.499] Recibido el pedido 17. Hilos vivos: 18
+[16:00:30.499] pedido-17 empieza a atender: 17;salbutamol;4
+[16:00:30.499] Recibido el pedido 18. Hilos vivos: 19
+[16:00:30.499] pedido-18 empieza a atender: 18;metformina;2
+[16:00:30.500] Recibido el pedido 19. Hilos vivos: 20
+[16:00:30.500] pedido-19 empieza a atender: 19;naproxeno;1
+[16:00:30.500] Recibido el pedido 20. Hilos vivos: 21
+[16:00:30.500] pedido-20 empieza a atender: 20;amoxicilina;2
+[16:00:30.501] pedido-21 empieza a atender: 21;metformina;4
+[16:00:30.501] Recibido el pedido 21. Hilos vivos: 22
+[16:00:30.501] Recibido el pedido 22. Hilos vivos: 23
+[16:00:30.501] pedido-22 empieza a atender: 22;loratadina;3
+[16:00:30.501] Recibido el pedido 23. Hilos vivos: 24
+[16:00:30.501] pedido-23 empieza a atender: 23;ibuprofeno;3
+[16:00:30.502] Recibido el pedido 24. Hilos vivos: 25
+[16:00:30.502] pedido-24 empieza a atender: 24;naproxeno;5
+[16:00:30.503] Recibido el pedido 25. Hilos vivos: 26
+[16:00:30.503] pedido-25 empieza a atender: 25;loratadina;2
+[16:00:30.503] Recibido el pedido 26. Hilos vivos: 27
+[16:00:30.503] pedido-26 empieza a atender: 26;omeprazol;5
+[16:00:30.503] Recibido el pedido 27. Hilos vivos: 28
+[16:00:30.503] pedido-27 empieza a atender: 27;amoxicilina;3
+[16:00:30.504] pedido-28 empieza a atender: 28;salbutamol;3
+[16:00:30.504] Recibido el pedido 28. Hilos vivos: 29
+[16:00:30.505] Recibido el pedido 29. Hilos vivos: 30
+[16:00:30.505] pedido-29 empieza a atender: 29;amoxicilina;2
+[16:00:30.505] Recibido el pedido 30. Hilos vivos: 31
+[16:00:30.505] pedido-30 empieza a atender: 30;omeprazol;4
+[16:00:30.506] pedido-31 empieza a atender: 31;omeprazol;3
+[16:00:30.506] Recibido el pedido 31. Hilos vivos: 32
+[16:00:30.506] Recibido el pedido 32. Hilos vivos: 33
+[16:00:30.506] pedido-32 empieza a atender: 32;metformina;1
+[16:00:30.506] Recibido el pedido 33. Hilos vivos: 34
+[16:00:30.506] pedido-33 empieza a atender: 33;omeprazol;4
+[16:00:30.508] Recibido el pedido 34. Hilos vivos: 35
+[16:00:30.508] pedido-34 empieza a atender: 34;paracetamol;4
+[16:00:30.509] Recibido el pedido 35. Hilos vivos: 36
+[16:00:30.509] pedido-35 empieza a atender: 35;paracetamol;4
+[16:00:30.509] Recibido el pedido 36. Hilos vivos: 37
+[16:00:30.511] pedido-36 empieza a atender: 36;salbutamol;2
+[16:00:30.512] Recibido el pedido 37. Hilos vivos: 38
+[16:00:30.512] pedido-37 empieza a atender: 37;salbutamol;4
+[16:00:30.512] Recibido el pedido 38. Hilos vivos: 39
+[16:00:30.512] pedido-38 empieza a atender: 38;loratadina;1
+[16:00:30.512] Recibido el pedido 39. Hilos vivos: 40
+[16:00:30.512] pedido-39 empieza a atender: 39;ibuprofeno;2
+[16:00:30.514] Recibido el pedido 40. Hilos vivos: 41
+[16:00:30.514] pedido-40 empieza a atender: 40;metformina;5
+[16:00:30.514] pedido-41 empieza a atender: 41;salbutamol;1
+[16:00:30.514] Recibido el pedido 41. Hilos vivos: 42
+[16:00:30.516] Recibido el pedido 42. Hilos vivos: 43
+[16:00:30.516] pedido-42 empieza a atender: 42;omeprazol;3
+[16:00:30.518] Recibido el pedido 43. Hilos vivos: 44
+[16:00:30.518] pedido-43 empieza a atender: 43;loratadina;2
+[16:00:30.518] Recibido el pedido 44. Hilos vivos: 45
+[16:00:30.519] pedido-44 empieza a atender: 44;ibuprofeno;4
+[16:00:30.521] Recibido el pedido 45. Hilos vivos: 46
+[16:00:30.521] pedido-45 empieza a atender: 45;paracetamol;3
+[16:00:30.521] Recibido el pedido 46. Hilos vivos: 47
+[16:00:30.521] pedido-46 empieza a atender: 46;naproxeno;4
+[16:00:30.521] pedido-47 empieza a atender: 47;amoxicilina;1
+[16:00:30.521] Recibido el pedido 47. Hilos vivos: 48
+[16:00:30.522] Recibido el pedido 48. Hilos vivos: 49
+[16:00:30.522] pedido-48 empieza a atender: 48;ibuprofeno;4
+[16:00:30.523] Recibido el pedido 49. Hilos vivos: 50
+[16:00:30.523] pedido-49 empieza a atender: 49;omeprazol;2
+[16:00:30.523] Recibido el pedido 50. Hilos vivos: 51
+[16:00:30.523] pedido-50 empieza a atender: 50;metformina;2
+[16:00:30.523] pedido-51 empieza a atender: 51;amoxicilina;3
+[16:00:30.523] Recibido el pedido 51. Hilos vivos: 52
+[16:00:30.524] Recibido el pedido 52. Hilos vivos: 53
+[16:00:30.524] pedido-52 empieza a atender: 52;naproxeno;1
+[16:00:30.524] Recibido el pedido 53. Hilos vivos: 54
+[16:00:30.524] pedido-53 empieza a atender: 53;omeprazol;4
+[16:00:30.524] Recibido el pedido 54. Hilos vivos: 55
+[16:00:30.524] pedido-54 empieza a atender: 54;ibuprofeno;3
+[16:00:30.525] Recibido el pedido 55. Hilos vivos: 56
+[16:00:30.525] pedido-55 empieza a atender: 55;loratadina;4
+[16:00:30.525] Recibido el pedido 56. Hilos vivos: 57
+[16:00:30.525] pedido-56 empieza a atender: 56;metformina;2
+[16:00:30.525] Recibido el pedido 57. Hilos vivos: 58
+[16:00:30.525] pedido-57 empieza a atender: 57;naproxeno;5
+[16:00:30.525] Recibido el pedido 58. Hilos vivos: 59
+[16:00:30.525] pedido-58 empieza a atender: 58;ibuprofeno;3
+[16:00:30.525] Recibido el pedido 59. Hilos vivos: 60
+[16:00:30.526] pedido-59 empieza a atender: 59;metformina;4
+[16:00:30.526] pedido-60 empieza a atender: 60;loratadina;4
+[16:00:30.526] Recibido el pedido 60. Hilos vivos: 61
+[16:00:30.526] Recibido el pedido 61. Hilos vivos: 62
+[16:00:30.526] pedido-61 empieza a atender: 61;loratadina;1
+[16:00:30.526] Recibido el pedido 62. Hilos vivos: 63
+[16:00:30.527] Recibido el pedido 63. Hilos vivos: 64
+[16:00:30.527] pedido-63 empieza a atender: 63;ibuprofeno;5
+[16:00:30.527] pedido-62 empieza a atender: 62;ibuprofeno;5
+[16:00:30.528] Recibido el pedido 64. Hilos vivos: 65
+[16:00:30.528] pedido-64 empieza a atender: 64;omeprazol;5
+[16:00:30.528] Recibido el pedido 65. Hilos vivos: 66
+[16:00:30.528] pedido-65 empieza a atender: 65;loratadina;4
+[16:00:30.530] Recibido el pedido 66. Hilos vivos: 67
+[16:00:30.530] pedido-66 empieza a atender: 66;paracetamol;5
+[16:00:30.532] Recibido el pedido 67. Hilos vivos: 68
+[16:00:30.532] pedido-67 empieza a atender: 67;ibuprofeno;3
+[16:00:30.532] Recibido el pedido 68. Hilos vivos: 69
+[16:00:30.532] pedido-68 empieza a atender: 68;metformina;2
+[16:00:30.532] Recibido el pedido 69. Hilos vivos: 70
+[16:00:30.532] pedido-69 empieza a atender: 69;amoxicilina;3
+[16:00:30.532] Recibido el pedido 70. Hilos vivos: 71
+[16:00:30.532] pedido-70 empieza a atender: 70;ibuprofeno;1
+[16:00:30.532] Recibido el pedido 71. Hilos vivos: 72
+[16:00:30.532] pedido-71 empieza a atender: 71;omeprazol;3
+[16:00:30.533] Recibido el pedido 72. Hilos vivos: 73
+[16:00:30.533] pedido-72 empieza a atender: 72;loratadina;4
+[16:00:30.533] Recibido el pedido 73. Hilos vivos: 74
+[16:00:30.533] pedido-73 empieza a atender: 73;omeprazol;2
+[16:00:30.533] Recibido el pedido 74. Hilos vivos: 75
+[16:00:30.533] pedido-74 empieza a atender: 74;naproxeno;4
+[16:00:30.533] Recibido el pedido 75. Hilos vivos: 76
+[16:00:30.533] pedido-75 empieza a atender: 75;metformina;2
+[16:00:30.533] Recibido el pedido 76. Hilos vivos: 77
+[16:00:30.533] pedido-76 empieza a atender: 76;amoxicilina;1
+[16:00:30.534] Recibido el pedido 77. Hilos vivos: 78
+[16:00:30.534] pedido-77 empieza a atender: 77;omeprazol;4
+[16:00:30.534] Recibido el pedido 78. Hilos vivos: 79
+[16:00:30.534] pedido-78 empieza a atender: 78;paracetamol;1
+[16:00:30.534] Recibido el pedido 79. Hilos vivos: 80
+[16:00:30.534] pedido-79 empieza a atender: 79;omeprazol;3
+[16:00:30.534] Recibido el pedido 80. Hilos vivos: 81
+[16:00:30.535] Recibido el pedido 81. Hilos vivos: 82
+[16:00:30.535] pedido-81 empieza a atender: 81;paracetamol;5
+[16:00:30.535] Recibido el pedido 82. Hilos vivos: 83
+[16:00:30.535] pedido-82 empieza a atender: 82;naproxeno;2
+[16:00:30.535] pedido-80 empieza a atender: 80;salbutamol;5
+[16:00:30.535] Recibido el pedido 83. Hilos vivos: 84
+[16:00:30.536] pedido-83 empieza a atender: 83;omeprazol;3
+[16:00:30.536] Recibido el pedido 84. Hilos vivos: 85
+[16:00:30.536] Recibido el pedido 85. Hilos vivos: 86
+[16:00:30.536] pedido-85 empieza a atender: 85;omeprazol;3
+[16:00:30.537] Recibido el pedido 86. Hilos vivos: 87
+[16:00:30.537] pedido-86 empieza a atender: 86;omeprazol;5
+[16:00:30.537] Recibido el pedido 87. Hilos vivos: 88
+[16:00:30.537] pedido-87 empieza a atender: 87;salbutamol;4
+[16:00:30.536] pedido-84 empieza a atender: 84;loratadina;5
+[16:00:30.537] Recibido el pedido 88. Hilos vivos: 89
+[16:00:30.537] pedido-88 empieza a atender: 88;metformina;1
+[16:00:30.537] Recibido el pedido 89. Hilos vivos: 90
+[16:00:30.537] pedido-89 empieza a atender: 89;naproxeno;4
+[16:00:30.538] Recibido el pedido 90. Hilos vivos: 91
+[16:00:30.538] pedido-90 empieza a atender: 90;loratadina;4
+[16:00:30.538] Recibido el pedido 91. Hilos vivos: 92
+[16:00:30.538] pedido-91 empieza a atender: 91;ibuprofeno;3
+[16:00:30.538] Recibido el pedido 92. Hilos vivos: 93
+[16:00:30.538] pedido-92 empieza a atender: 92;naproxeno;5
+[16:00:30.540] Recibido el pedido 93. Hilos vivos: 94
+[16:00:30.540] pedido-93 empieza a atender: 93;omeprazol;2
+[16:00:30.540] Recibido el pedido 94. Hilos vivos: 95
+[16:00:30.540] pedido-94 empieza a atender: 94;amoxicilina;1
+[16:00:30.540] pedido-95 empieza a atender: 95;paracetamol;1
+[16:00:30.540] Recibido el pedido 95. Hilos vivos: 96
+[16:00:30.542] pedido-96 empieza a atender: 96;amoxicilina;2
+[16:00:30.542] Recibido el pedido 96. Hilos vivos: 97
+[16:00:30.542] Recibido el pedido 97. Hilos vivos: 98
+[16:00:30.542] pedido-97 empieza a atender: 97;metformina;4
+[16:00:30.542] pedido-98 empieza a atender: 98;salbutamol;4
+[16:00:30.542] Recibido el pedido 98. Hilos vivos: 99
+[16:00:30.544] Recibido el pedido 99. Hilos vivos: 100
+[16:00:30.544] pedido-99 empieza a atender: 99;amoxicilina;2
+[16:00:30.544] Recibido el pedido 100. Hilos vivos: 101
+[16:00:30.544] pedido-100 empieza a atender: 100;amoxicilina;3
+[16:00:30.545] Recibido el pedido 101. Hilos vivos: 102
+[16:00:30.545] Recibido el pedido 102. Hilos vivos: 103
+[16:00:30.545] pedido-102 empieza a atender: 102;loratadina;3
+[16:00:30.545] pedido-101 empieza a atender: 101;naproxeno;3
+[16:00:30.547] Recibido el pedido 103. Hilos vivos: 104
+[16:00:30.547] pedido-103 empieza a atender: 103;metformina;5
+[16:00:30.547] Recibido el pedido 104. Hilos vivos: 105
+[16:00:30.547] pedido-104 empieza a atender: 104;amoxicilina;4
+[16:00:30.547] Recibido el pedido 105. Hilos vivos: 106
+[16:00:30.547] pedido-105 empieza a atender: 105;amoxicilina;5
+[16:00:30.548] Recibido el pedido 106. Hilos vivos: 107
+[16:00:30.548] pedido-106 empieza a atender: 106;ibuprofeno;3
+[16:00:30.548] Recibido el pedido 107. Hilos vivos: 108
+[16:00:30.548] pedido-107 empieza a atender: 107;naproxeno;2
+[16:00:30.548] Recibido el pedido 108. Hilos vivos: 109
+[16:00:30.548] pedido-108 empieza a atender: 108;omeprazol;5
+[16:00:30.549] Recibido el pedido 109. Hilos vivos: 110
+[16:00:30.549] pedido-109 empieza a atender: 109;ibuprofeno;1
+[16:00:30.549] Recibido el pedido 110. Hilos vivos: 111
+[16:00:30.549] pedido-110 empieza a atender: 110;metformina;5
+[16:00:30.549] Recibido el pedido 111. Hilos vivos: 112
+[16:00:30.549] pedido-111 empieza a atender: 111;amoxicilina;2
+[16:00:30.550] Recibido el pedido 112. Hilos vivos: 113
+[16:00:30.550] pedido-112 empieza a atender: 112;naproxeno;4
+[16:00:30.550] Recibido el pedido 113. Hilos vivos: 114
+[16:00:30.550] pedido-113 empieza a atender: 113;metformina;1
+[16:00:30.551] Recibido el pedido 114. Hilos vivos: 115
+[16:00:30.551] pedido-115 empieza a atender: 115;omeprazol;1
+[16:00:30.551] Recibido el pedido 115. Hilos vivos: 116
+[16:00:30.551] pedido-114 empieza a atender: 114;omeprazol;4
+[16:00:30.552] pedido-116 empieza a atender: 116;salbutamol;3
+[16:00:30.552] Recibido el pedido 116. Hilos vivos: 117
+[16:00:30.553] Recibido el pedido 117. Hilos vivos: 118
+[16:00:30.553] pedido-117 empieza a atender: 117;loratadina;1
+[16:00:30.555] Recibido el pedido 118. Hilos vivos: 119
+[16:00:30.555] pedido-118 empieza a atender: 118;metformina;1
+[16:00:30.556] Recibido el pedido 119. Hilos vivos: 120
+[16:00:30.556] pedido-119 empieza a atender: 119;metformina;2
+[16:00:30.557] Recibido el pedido 120. Hilos vivos: 121
+[16:00:30.557] pedido-120 empieza a atender: 120;salbutamol;3
+[16:00:30.558] Recibido el pedido 121. Hilos vivos: 122
+[16:00:30.558] pedido-121 empieza a atender: 121;salbutamol;4
+[16:00:30.558] Recibido el pedido 122. Hilos vivos: 123
+[16:00:30.559] pedido-122 empieza a atender: 122;metformina;1
+[16:00:30.559] Recibido el pedido 123. Hilos vivos: 124
+[16:00:30.560] pedido-123 empieza a atender: 123;salbutamol;4
+[16:00:30.561] Recibido el pedido 124. Hilos vivos: 125
+[16:00:30.561] pedido-124 empieza a atender: 124;omeprazol;1
+[16:00:30.561] Recibido el pedido 125. Hilos vivos: 126
+[16:00:30.561] pedido-125 empieza a atender: 125;omeprazol;1
+[16:00:30.562] Recibido el pedido 126. Hilos vivos: 127
+[16:00:30.563] pedido-126 empieza a atender: 126;omeprazol;4
+[16:00:30.563] Recibido el pedido 127. Hilos vivos: 128
+[16:00:30.563] pedido-127 empieza a atender: 127;naproxeno;4
+[16:00:30.563] pedido-128 empieza a atender: 128;loratadina;3
+[16:00:30.563] Recibido el pedido 128. Hilos vivos: 129
+[16:00:30.565] Recibido el pedido 129. Hilos vivos: 130
+[16:00:30.565] pedido-129 empieza a atender: 129;metformina;4
+[16:00:30.565] Recibido el pedido 130. Hilos vivos: 131
+[16:00:30.565] pedido-130 empieza a atender: 130;omeprazol;3
+[16:00:30.565] Recibido el pedido 131. Hilos vivos: 132
+[16:00:30.565] pedido-131 empieza a atender: 131;omeprazol;4
+[16:00:30.565] Recibido el pedido 132. Hilos vivos: 133
+[16:00:30.565] pedido-132 empieza a atender: 132;salbutamol;4
+[16:00:30.565] Recibido el pedido 133. Hilos vivos: 134
+[16:00:30.565] pedido-133 empieza a atender: 133;naproxeno;2
+[16:00:30.566] Recibido el pedido 134. Hilos vivos: 135
+[16:00:30.566] pedido-134 empieza a atender: 134;ibuprofeno;4
+[16:00:30.566] Recibido el pedido 135. Hilos vivos: 136
+[16:00:30.566] pedido-135 empieza a atender: 135;salbutamol;4
+[16:00:30.566] pedido-136 empieza a atender: 136;metformina;4
+[16:00:30.566] Recibido el pedido 136. Hilos vivos: 137
+[16:00:30.566] Recibido el pedido 137. Hilos vivos: 138
+[16:00:30.566] pedido-137 empieza a atender: 137;omeprazol;2
+[16:00:30.566] Recibido el pedido 138. Hilos vivos: 139
+[16:00:30.566] pedido-138 empieza a atender: 138;paracetamol;4
+[16:00:30.567] Recibido el pedido 139. Hilos vivos: 140
+[16:00:30.567] pedido-139 empieza a atender: 139;metformina;1
+[16:00:30.567] Recibido el pedido 140. Hilos vivos: 141
+[16:00:30.567] pedido-140 empieza a atender: 140;loratadina;1
+[16:00:30.567] Recibido el pedido 141. Hilos vivos: 142
+[16:00:30.567] pedido-141 empieza a atender: 141;metformina;5
+[16:00:30.568] Recibido el pedido 142. Hilos vivos: 143
+[16:00:30.568] pedido-142 empieza a atender: 142;metformina;4
+[16:00:30.568] Recibido el pedido 143. Hilos vivos: 144
+[16:00:30.568] pedido-143 empieza a atender: 143;naproxeno;1
+[16:00:30.568] Recibido el pedido 144. Hilos vivos: 145
+[16:00:30.568] pedido-144 empieza a atender: 144;omeprazol;3
+[16:00:30.569] Recibido el pedido 145. Hilos vivos: 146
+[16:00:30.569] Recibido el pedido 146. Hilos vivos: 147
+[16:00:30.569] pedido-146 empieza a atender: 146;loratadina;1
+[16:00:30.569] pedido-147 empieza a atender: 147;paracetamol;1
+[16:00:30.569] Recibido el pedido 147. Hilos vivos: 148
+[16:00:30.569] pedido-145 empieza a atender: 145;salbutamol;3
+[16:00:30.569] Recibido el pedido 148. Hilos vivos: 149
+[16:00:30.570] pedido-148 empieza a atender: 148;paracetamol;4
+[16:00:30.570] Recibido el pedido 149. Hilos vivos: 150
+[16:00:30.570] pedido-149 empieza a atender: 149;amoxicilina;5
+[16:00:30.570] Recibido el pedido 150. Hilos vivos: 151
+[16:00:30.570] pedido-150 empieza a atender: 150;omeprazol;2
+[16:00:30.570] Recibido el pedido 151. Hilos vivos: 152
+[16:00:30.570] pedido-151 empieza a atender: 151;omeprazol;2
+[16:00:30.570] Recibido el pedido 152. Hilos vivos: 153
+[16:00:30.570] pedido-152 empieza a atender: 152;ibuprofeno;3
+[16:00:30.571] pedido-153 empieza a atender: 153;loratadina;4
+[16:00:30.571] Recibido el pedido 153. Hilos vivos: 154
+[16:00:30.571] Recibido el pedido 154. Hilos vivos: 155
+[16:00:30.571] pedido-154 empieza a atender: 154;paracetamol;3
+[16:00:30.571] Recibido el pedido 155. Hilos vivos: 156
+[16:00:30.571] pedido-155 empieza a atender: 155;loratadina;2
+[16:00:30.571] Recibido el pedido 156. Hilos vivos: 157
+[16:00:30.571] pedido-156 empieza a atender: 156;omeprazol;4
+[16:00:30.572] Recibido el pedido 157. Hilos vivos: 158
+[16:00:30.572] pedido-157 empieza a atender: 157;paracetamol;2
+[16:00:30.572] Recibido el pedido 158. Hilos vivos: 159
+[16:00:30.572] pedido-158 empieza a atender: 158;metformina;2
+[16:00:30.572] Recibido el pedido 159. Hilos vivos: 160
+[16:00:30.572] pedido-159 empieza a atender: 159;paracetamol;4
+[16:00:30.572] Recibido el pedido 160. Hilos vivos: 161
+[16:00:30.572] pedido-160 empieza a atender: 160;amoxicilina;5
+[16:00:30.572] pedido-161 empieza a atender: 161;ibuprofeno;2
+[16:00:30.573] Recibido el pedido 161. Hilos vivos: 162
+[16:00:30.573] pedido-162 empieza a atender: 162;metformina;3
+[16:00:30.573] Recibido el pedido 162. Hilos vivos: 163
+[16:00:30.573] Recibido el pedido 163. Hilos vivos: 164
+[16:00:30.573] pedido-163 empieza a atender: 163;salbutamol;2
+[16:00:30.573] Recibido el pedido 164. Hilos vivos: 165
+[16:00:30.573] pedido-164 empieza a atender: 164;omeprazol;5
+[16:00:30.573] Recibido el pedido 165. Hilos vivos: 166
+[16:00:30.573] pedido-165 empieza a atender: 165;loratadina;5
+[16:00:30.573] Recibido el pedido 166. Hilos vivos: 167
+[16:00:30.574] pedido-166 empieza a atender: 166;amoxicilina;2
+[16:00:30.574] Recibido el pedido 167. Hilos vivos: 168
+[16:00:30.574] pedido-167 empieza a atender: 167;salbutamol;1
+[16:00:30.574] Recibido el pedido 168. Hilos vivos: 169
+[16:00:30.574] pedido-168 empieza a atender: 168;omeprazol;3
+[16:00:30.574] Recibido el pedido 169. Hilos vivos: 170
+[16:00:30.574] pedido-169 empieza a atender: 169;amoxicilina;3
+[16:00:30.575] pedido-170 empieza a atender: 170;metformina;4
+[16:00:30.574] Recibido el pedido 170. Hilos vivos: 171
+[16:00:30.575] pedido-171 empieza a atender: 171;ibuprofeno;3
+[16:00:30.575] Recibido el pedido 171. Hilos vivos: 172
+[16:00:30.575] pedido-172 empieza a atender: 172;naproxeno;4
+[16:00:30.575] Recibido el pedido 172. Hilos vivos: 173
+[16:00:30.575] Recibido el pedido 173. Hilos vivos: 174
+[16:00:30.575] pedido-173 empieza a atender: 173;paracetamol;1
+[16:00:30.575] Recibido el pedido 174. Hilos vivos: 175
+[16:00:30.576] pedido-174 empieza a atender: 174;ibuprofeno;2
+[16:00:30.576] Recibido el pedido 175. Hilos vivos: 176
+[16:00:30.576] pedido-175 empieza a atender: 175;salbutamol;2
+[16:00:30.576] Recibido el pedido 176. Hilos vivos: 177
+[16:00:30.576] pedido-176 empieza a atender: 176;amoxicilina;1
+[16:00:30.576] Recibido el pedido 177. Hilos vivos: 178
+[16:00:30.576] pedido-177 empieza a atender: 177;omeprazol;5
+[16:00:30.576] pedido-178 empieza a atender: 178;salbutamol;4
+[16:00:30.576] Recibido el pedido 178. Hilos vivos: 179
+[16:00:30.576] Recibido el pedido 179. Hilos vivos: 180
+[16:00:30.577] pedido-179 empieza a atender: 179;naproxeno;2
+[16:00:30.577] Recibido el pedido 180. Hilos vivos: 181
+[16:00:30.577] pedido-180 empieza a atender: 180;omeprazol;2
+[16:00:30.577] Recibido el pedido 181. Hilos vivos: 182
+[16:00:30.577] pedido-182 empieza a atender: 182;salbutamol;1
+[16:00:30.577] Recibido el pedido 182. Hilos vivos: 183
+[16:00:30.577] pedido-181 empieza a atender: 181;loratadina;3
+[16:00:30.577] Recibido el pedido 183. Hilos vivos: 184
+[16:00:30.577] pedido-183 empieza a atender: 183;amoxicilina;2
+[16:00:30.577] Recibido el pedido 184. Hilos vivos: 185
+[16:00:30.577] pedido-184 empieza a atender: 184;omeprazol;4
+[16:00:30.578] Recibido el pedido 185. Hilos vivos: 186
+[16:00:30.578] pedido-185 empieza a atender: 185;amoxicilina;3
+[16:00:30.578] pedido-186 empieza a atender: 186;salbutamol;5
+[16:00:30.578] Recibido el pedido 186. Hilos vivos: 187
+[16:00:30.580] Recibido el pedido 187. Hilos vivos: 188
+[16:00:30.580] Recibido el pedido 188. Hilos vivos: 189
+[16:00:30.580] pedido-187 empieza a atender: 187;salbutamol;3
+[16:00:30.580] pedido-188 empieza a atender: 188;amoxicilina;4
+[16:00:30.580] pedido-189 empieza a atender: 189;omeprazol;5
+[16:00:30.580] Recibido el pedido 189. Hilos vivos: 190
+[16:00:30.580] pedido-190 empieza a atender: 190;omeprazol;3
+[16:00:30.580] Recibido el pedido 190. Hilos vivos: 191
+[16:00:30.580] pedido-191 empieza a atender: 191;ibuprofeno;4
+[16:00:30.580] Recibido el pedido 191. Hilos vivos: 192
+[16:00:30.581] pedido-192 empieza a atender: 192;amoxicilina;1
+[16:00:30.581] Recibido el pedido 192. Hilos vivos: 193
+[16:00:30.581] Recibido el pedido 193. Hilos vivos: 194
+[16:00:30.581] pedido-193 empieza a atender: 193;salbutamol;3
+[16:00:30.581] pedido-194 empieza a atender: 194;metformina;3
+[16:00:30.581] Recibido el pedido 194. Hilos vivos: 195
+[16:00:30.581] pedido-195 empieza a atender: 195;salbutamol;4
+[16:00:30.581] Recibido el pedido 195. Hilos vivos: 196
+[16:00:30.581] Recibido el pedido 196. Hilos vivos: 197
+[16:00:30.581] pedido-196 empieza a atender: 196;naproxeno;5
+[16:00:30.582] pedido-197 empieza a atender: 197;amoxicilina;4
+[16:00:30.582] Recibido el pedido 197. Hilos vivos: 198
+[16:00:30.582] Recibido el pedido 198. Hilos vivos: 199
+[16:00:30.582] pedido-198 empieza a atender: 198;naproxeno;2
+[16:00:30.583] Recibido el pedido 199. Hilos vivos: 200
+[16:00:30.583] pedido-199 empieza a atender: 199;amoxicilina;5
+[16:00:30.583] Recibido el pedido 200. Hilos vivos: 201
+[16:00:30.583] pedido-200 empieza a atender: 200;loratadina;4
+[16:00:30.583] Ignorada (no es un pedido): Generador termina
+[16:00:30.583] Fin de la entrada. Esperando a los pedidos en curso...
+[16:00:32.495] pedido-1 Pedido[id=1, producto=naproxeno, cantidad=3, estado=CONFIRMADO]
+[16:00:32.495] pedido-2 Pedido[id=2, producto=loratadina, cantidad=2, estado=CONFIRMADO]
+[16:00:32.495] pedido-1 termino
+[16:00:32.496] pedido-6 Pedido[id=6, producto=naproxeno, cantidad=2, estado=CONFIRMADO]
+[16:00:32.496] pedido-6 termino
+[16:00:32.497] pedido-2 termino
+[16:00:32.497] pedido-7 Pedido[id=7, producto=paracetamol, cantidad=4, estado=CONFIRMADO]
+[16:00:32.497] pedido-7 termino
+[16:00:32.499] pedido-14 Pedido[id=14, producto=loratadina, cantidad=1, estado=CONFIRMADO]
+[16:00:32.499] pedido-14 termino
+[16:00:32.500] pedido-5 Pedido[id=5, producto=salbutamol, cantidad=4, estado=CONFIRMADO]
+[16:00:32.500] pedido-5 termino
+[16:00:32.501] pedido-4 Pedido[id=4, producto=paracetamol, cantidad=3, estado=CONFIRMADO]
+[16:00:32.501] pedido-4 termino
+[16:00:32.502] pedido-3 Pedido[id=3, producto=salbutamol, cantidad=1, estado=CONFIRMADO]
+[16:00:32.502] pedido-3 termino
+[16:00:32.503] pedido-23 Pedido[id=23, producto=ibuprofeno, cantidad=3, estado=CONFIRMADO]
+[16:00:32.503] pedido-23 termino
+[16:00:32.504] pedido-22 Pedido[id=22, producto=loratadina, cantidad=3, estado=CONFIRMADO]
+[16:00:32.505] pedido-22 termino
+[16:00:32.506] pedido-21 Pedido[id=21, producto=metformina, cantidad=4, estado=CONFIRMADO]
+[16:00:32.506] pedido-21 termino
+[16:00:32.507] pedido-20 Pedido[id=20, producto=amoxicilina, cantidad=2, estado=CONFIRMADO]
+[16:00:32.507] pedido-20 termino
+[16:00:32.508] pedido-19 Pedido[id=19, producto=naproxeno, cantidad=1, estado=CONFIRMADO]
+[16:00:32.508] pedido-19 termino
+[16:00:32.509] pedido-18 Pedido[id=18, producto=metformina, cantidad=2, estado=CONFIRMADO]
+[16:00:32.509] pedido-18 termino
+[16:00:32.509] pedido-17 Pedido[id=17, producto=salbutamol, cantidad=4, estado=RECHAZADO]
+[16:00:32.509] pedido-17 termino
+[16:00:32.510] pedido-16 Pedido[id=16, producto=naproxeno, cantidad=4, estado=CONFIRMADO]
+[16:00:32.510] pedido-16 termino
+[16:00:32.512] pedido-15 Pedido[id=15, producto=paracetamol, cantidad=3, estado=CONFIRMADO]
+[16:00:32.512] pedido-15 termino
+[16:00:32.513] pedido-13 Pedido[id=13, producto=loratadina, cantidad=2, estado=CONFIRMADO]
+[16:00:32.513] pedido-13 termino
+[16:00:32.514] pedido-12 Pedido[id=12, producto=ibuprofeno, cantidad=2, estado=CONFIRMADO]
+[16:00:32.514] pedido-11 Pedido[id=11, producto=loratadina, cantidad=5, estado=RECHAZADO]
+[16:00:32.514] pedido-11 termino
+[16:00:32.515] pedido-9 Pedido[id=9, producto=amoxicilina, cantidad=4, estado=CONFIRMADO]
+[16:00:32.515] pedido-9 termino
+[16:00:32.517] pedido-10 Pedido[id=10, producto=metformina, cantidad=5, estado=CONFIRMADO]
+[16:00:32.517] pedido-10 termino
+[16:00:32.514] pedido-12 termino
+[16:00:32.518] pedido-8 Pedido[id=8, producto=loratadina, cantidad=1, estado=CONFIRMADO]
+[16:00:32.518] pedido-8 termino
+[16:00:32.519] pedido-42 Pedido[id=42, producto=omeprazol, cantidad=3, estado=CONFIRMADO]
+[16:00:32.519] pedido-42 termino
+[16:00:32.519] pedido-41 Pedido[id=41, producto=salbutamol, cantidad=1, estado=RECHAZADO]
+[16:00:32.519] pedido-41 termino
+[16:00:32.519] pedido-40 Pedido[id=40, producto=metformina, cantidad=5, estado=RECHAZADO]
+[16:00:32.519] pedido-40 termino
+[16:00:32.521] pedido-39 Pedido[id=39, producto=ibuprofeno, cantidad=2, estado=CONFIRMADO]
+[16:00:32.521] pedido-39 termino
+[16:00:32.522] pedido-38 Pedido[id=38, producto=loratadina, cantidad=1, estado=CONFIRMADO]
+[16:00:32.522] pedido-37 Pedido[id=37, producto=salbutamol, cantidad=4, estado=RECHAZADO]
+[16:00:32.522] pedido-38 termino
+[16:00:32.522] pedido-36 Pedido[id=36, producto=salbutamol, cantidad=2, estado=RECHAZADO]
+[16:00:32.522] pedido-36 termino
+[16:00:32.522] pedido-37 termino
+[16:00:32.523] pedido-35 Pedido[id=35, producto=paracetamol, cantidad=4, estado=CONFIRMADO]
+[16:00:32.523] pedido-35 termino
+[16:00:32.523] pedido-34 Pedido[id=34, producto=paracetamol, cantidad=4, estado=RECHAZADO]
+[16:00:32.523] pedido-34 termino
+[16:00:32.524] pedido-33 Pedido[id=33, producto=omeprazol, cantidad=4, estado=CONFIRMADO]
+[16:00:32.524] pedido-33 termino
+[16:00:32.526] pedido-32 Pedido[id=32, producto=metformina, cantidad=1, estado=CONFIRMADO]
+[16:00:32.526] pedido-32 termino
+[16:00:32.526] pedido-31 Pedido[id=31, producto=omeprazol, cantidad=3, estado=RECHAZADO]
+[16:00:32.526] pedido-31 termino
+[16:00:32.527] pedido-58 Pedido[id=58, producto=ibuprofeno, cantidad=3, estado=CONFIRMADO]
+[16:00:32.527] pedido-58 termino
+[16:00:32.527] pedido-30 Pedido[id=30, producto=omeprazol, cantidad=4, estado=RECHAZADO]
+[16:00:32.527] pedido-30 termino
+[16:00:32.527] pedido-62 Pedido[id=62, producto=ibuprofeno, cantidad=5, estado=RECHAZADO]
+[16:00:32.527] pedido-62 termino
+[16:00:32.529] pedido-29 Pedido[id=29, producto=amoxicilina, cantidad=2, estado=CONFIRMADO]
+[16:00:32.529] pedido-29 termino
+[16:00:32.529] pedido-28 Pedido[id=28, producto=salbutamol, cantidad=3, estado=RECHAZADO]
+[16:00:32.529] pedido-28 termino
+[16:00:32.529] pedido-27 Pedido[id=27, producto=amoxicilina, cantidad=3, estado=RECHAZADO]
+[16:00:32.529] pedido-27 termino
+[16:00:32.529] pedido-26 Pedido[id=26, producto=omeprazol, cantidad=5, estado=RECHAZADO]
+[16:00:32.529] pedido-26 termino
+[16:00:32.529] pedido-25 Pedido[id=25, producto=loratadina, cantidad=2, estado=RECHAZADO]
+[16:00:32.529] pedido-25 termino
+[16:00:32.529] pedido-24 Pedido[id=24, producto=naproxeno, cantidad=5, estado=RECHAZADO]
+[16:00:32.529] pedido-24 termino
+[16:00:32.530] pedido-64 Pedido[id=64, producto=omeprazol, cantidad=5, estado=RECHAZADO]
+[16:00:32.530] pedido-64 termino
+[16:00:32.530] pedido-63 Pedido[id=63, producto=ibuprofeno, cantidad=5, estado=RECHAZADO]
+[16:00:32.530] pedido-63 termino
+[16:00:32.530] pedido-61 Pedido[id=61, producto=loratadina, cantidad=1, estado=RECHAZADO]
+[16:00:32.530] pedido-61 termino
+[16:00:32.530] pedido-66 Pedido[id=66, producto=paracetamol, cantidad=5, estado=RECHAZADO]
+[16:00:32.530] pedido-66 termino
+[16:00:32.530] pedido-65 Pedido[id=65, producto=loratadina, cantidad=4, estado=RECHAZADO]
+[16:00:32.530] pedido-65 termino
+[16:00:32.530] pedido-60 Pedido[id=60, producto=loratadina, cantidad=4, estado=RECHAZADO]
+[16:00:32.530] pedido-60 termino
+[16:00:32.531] pedido-59 Pedido[id=59, producto=metformina, cantidad=4, estado=RECHAZADO]
+[16:00:32.531] pedido-57 Pedido[id=57, producto=naproxeno, cantidad=5, estado=RECHAZADO]
+[16:00:32.531] pedido-57 termino
+[16:00:32.531] pedido-59 termino
+[16:00:32.532] pedido-56 Pedido[id=56, producto=metformina, cantidad=2, estado=CONFIRMADO]
+[16:00:32.532] pedido-55 Pedido[id=55, producto=loratadina, cantidad=4, estado=RECHAZADO]
+[16:00:32.532] pedido-55 termino
+[16:00:32.532] pedido-69 Pedido[id=69, producto=amoxicilina, cantidad=3, estado=RECHAZADO]
+[16:00:32.532] pedido-69 termino
+[16:00:32.532] pedido-67 Pedido[id=67, producto=ibuprofeno, cantidad=3, estado=RECHAZADO]
+[16:00:32.532] pedido-67 termino
+[16:00:32.533] pedido-68 Pedido[id=68, producto=metformina, cantidad=2, estado=RECHAZADO]
+[16:00:32.533] pedido-68 termino
+[16:00:32.532] pedido-56 termino
+[16:00:32.534] pedido-70 Pedido[id=70, producto=ibuprofeno, cantidad=1, estado=CONFIRMADO]
+[16:00:32.534] pedido-54 Pedido[id=54, producto=ibuprofeno, cantidad=3, estado=RECHAZADO]
+[16:00:32.534] pedido-70 termino
+[16:00:32.534] pedido-54 termino
+[16:00:32.535] pedido-78 Pedido[id=78, producto=paracetamol, cantidad=1, estado=CONFIRMADO]
+[16:00:32.535] pedido-53 Pedido[id=53, producto=omeprazol, cantidad=4, estado=RECHAZADO]
+[16:00:32.535] pedido-53 termino
+[16:00:32.535] pedido-78 termino
+[16:00:32.536] pedido-52 Pedido[id=52, producto=naproxeno, cantidad=1, estado=CONFIRMADO]
+[16:00:32.536] pedido-85 Pedido[id=85, producto=omeprazol, cantidad=3, estado=RECHAZADO]
+[16:00:32.536] pedido-85 termino
+[16:00:32.536] pedido-52 termino
+[16:00:32.537] pedido-86 Pedido[id=86, producto=omeprazol, cantidad=5, estado=RECHAZADO]
+[16:00:32.537] pedido-86 termino
+[16:00:32.537] pedido-51 Pedido[id=51, producto=amoxicilina, cantidad=3, estado=RECHAZADO]
+[16:00:32.537] pedido-51 termino
+[16:00:32.537] pedido-84 Pedido[id=84, producto=loratadina, cantidad=5, estado=RECHAZADO]
+[16:00:32.537] pedido-87 Pedido[id=87, producto=salbutamol, cantidad=4, estado=RECHAZADO]
+[16:00:32.537] pedido-87 termino
+[16:00:32.537] pedido-84 termino
+[16:00:32.538] pedido-88 Pedido[id=88, producto=metformina, cantidad=1, estado=RECHAZADO]
+[16:00:32.538] pedido-88 termino
+[16:00:32.537] pedido-50 Pedido[id=50, producto=metformina, cantidad=2, estado=RECHAZADO]
+[16:00:32.538] pedido-50 termino
+[16:00:32.539] pedido-49 Pedido[id=49, producto=omeprazol, cantidad=2, estado=CONFIRMADO]
+[16:00:32.539] pedido-49 termino
+[16:00:32.539] pedido-48 Pedido[id=48, producto=ibuprofeno, cantidad=4, estado=RECHAZADO]
+[16:00:32.539] pedido-48 termino
+[16:00:32.539] pedido-46 Pedido[id=46, producto=naproxeno, cantidad=4, estado=RECHAZADO]
+[16:00:32.539] pedido-46 termino
+[16:00:32.539] pedido-47 Pedido[id=47, producto=amoxicilina, cantidad=1, estado=RECHAZADO]
+[16:00:32.539] pedido-47 termino
+[16:00:32.539] pedido-45 Pedido[id=45, producto=paracetamol, cantidad=3, estado=RECHAZADO]
+[16:00:32.539] pedido-45 termino
+[16:00:32.539] pedido-44 Pedido[id=44, producto=ibuprofeno, cantidad=4, estado=RECHAZADO]
+[16:00:32.539] pedido-44 termino
+[16:00:32.539] pedido-89 Pedido[id=89, producto=naproxeno, cantidad=4, estado=RECHAZADO]
+[16:00:32.539] pedido-89 termino
+[16:00:32.540] pedido-90 Pedido[id=90, producto=loratadina, cantidad=4, estado=RECHAZADO]
+[16:00:32.540] pedido-90 termino
+[16:00:32.540] pedido-83 Pedido[id=83, producto=omeprazol, cantidad=3, estado=RECHAZADO]
+[16:00:32.540] pedido-83 termino
+[16:00:32.540] pedido-80 Pedido[id=80, producto=salbutamol, cantidad=5, estado=RECHAZADO]
+[16:00:32.540] pedido-80 termino
+[16:00:32.540] pedido-82 Pedido[id=82, producto=naproxeno, cantidad=2, estado=RECHAZADO]
+[16:00:32.540] pedido-79 Pedido[id=79, producto=omeprazol, cantidad=3, estado=RECHAZADO]
+[16:00:32.540] pedido-79 termino
+[16:00:32.540] pedido-92 Pedido[id=92, producto=naproxeno, cantidad=5, estado=RECHAZADO]
+[16:00:32.540] pedido-92 termino
+[16:00:32.540] pedido-93 Pedido[id=93, producto=omeprazol, cantidad=2, estado=RECHAZADO]
+[16:00:32.540] pedido-93 termino
+[16:00:32.540] pedido-82 termino
+[16:00:32.540] pedido-81 Pedido[id=81, producto=paracetamol, cantidad=5, estado=RECHAZADO]
+[16:00:32.540] pedido-43 Pedido[id=43, producto=loratadina, cantidad=2, estado=RECHAZADO]
+[16:00:32.540] pedido-81 termino
+[16:00:32.540] pedido-77 Pedido[id=77, producto=omeprazol, cantidad=4, estado=RECHAZADO]
+[16:00:32.540] pedido-43 termino
+[16:00:32.540] pedido-77 termino
+[16:00:32.540] pedido-76 Pedido[id=76, producto=amoxicilina, cantidad=1, estado=RECHAZADO]
+[16:00:32.540] pedido-72 Pedido[id=72, producto=loratadina, cantidad=4, estado=RECHAZADO]
+[16:00:32.540] pedido-76 termino
+[16:00:32.540] pedido-91 Pedido[id=91, producto=ibuprofeno, cantidad=3, estado=RECHAZADO]
+[16:00:32.540] pedido-91 termino
+[16:00:32.540] pedido-75 Pedido[id=75, producto=metformina, cantidad=2, estado=RECHAZADO]
+[16:00:32.541] pedido-94 Pedido[id=94, producto=amoxicilina, cantidad=1, estado=RECHAZADO]
+[16:00:32.541] pedido-95 Pedido[id=95, producto=paracetamol, cantidad=1, estado=RECHAZADO]
+[16:00:32.541] pedido-95 termino
+[16:00:32.541] pedido-71 Pedido[id=71, producto=omeprazol, cantidad=3, estado=RECHAZADO]
+[16:00:32.541] pedido-71 termino
+[16:00:32.541] pedido-73 Pedido[id=73, producto=omeprazol, cantidad=2, estado=RECHAZADO]
+[16:00:32.541] pedido-73 termino
+[16:00:32.541] pedido-74 Pedido[id=74, producto=naproxeno, cantidad=4, estado=RECHAZADO]
+[16:00:32.541] pedido-74 termino
+[16:00:32.541] pedido-94 termino
+[16:00:32.541] pedido-72 termino
+[16:00:32.541] pedido-75 termino
+[16:00:32.542] pedido-96 Pedido[id=96, producto=amoxicilina, cantidad=2, estado=RECHAZADO]
+[16:00:32.542] pedido-96 termino
+[16:00:32.543] pedido-98 Pedido[id=98, producto=salbutamol, cantidad=4, estado=RECHAZADO]
+[16:00:32.543] pedido-98 termino
+[16:00:32.543] pedido-97 Pedido[id=97, producto=metformina, cantidad=4, estado=RECHAZADO]
+[16:00:32.543] pedido-97 termino
+[16:00:32.544] pedido-99 Pedido[id=99, producto=amoxicilina, cantidad=2, estado=RECHAZADO]
+[16:00:32.545] pedido-99 termino
+[16:00:32.545] pedido-100 Pedido[id=100, producto=amoxicilina, cantidad=3, estado=RECHAZADO]
+[16:00:32.545] pedido-100 termino
+[16:00:32.545] pedido-102 Pedido[id=102, producto=loratadina, cantidad=3, estado=RECHAZADO]
+[16:00:32.545] pedido-102 termino
+[16:00:32.547] pedido-101 Pedido[id=101, producto=naproxeno, cantidad=3, estado=RECHAZADO]
+[16:00:32.547] pedido-101 termino
+[16:00:32.547] pedido-103 Pedido[id=103, producto=metformina, cantidad=5, estado=RECHAZADO]
+[16:00:32.547] pedido-103 termino
+[16:00:32.547] pedido-104 Pedido[id=104, producto=amoxicilina, cantidad=4, estado=RECHAZADO]
+[16:00:32.547] pedido-104 termino
+[16:00:32.548] pedido-105 Pedido[id=105, producto=amoxicilina, cantidad=5, estado=RECHAZADO]
+[16:00:32.548] pedido-105 termino
+[16:00:32.548] pedido-106 Pedido[id=106, producto=ibuprofeno, cantidad=3, estado=RECHAZADO]
+[16:00:32.548] pedido-106 termino
+[16:00:32.548] pedido-107 Pedido[id=107, producto=naproxeno, cantidad=2, estado=RECHAZADO]
+[16:00:32.549] pedido-107 termino
+[16:00:32.549] pedido-108 Pedido[id=108, producto=omeprazol, cantidad=5, estado=RECHAZADO]
+[16:00:32.549] pedido-108 termino
+[16:00:32.550] pedido-109 Pedido[id=109, producto=ibuprofeno, cantidad=1, estado=CONFIRMADO]
+[16:00:32.550] pedido-111 Pedido[id=111, producto=amoxicilina, cantidad=2, estado=RECHAZADO]
+[16:00:32.550] pedido-111 termino
+[16:00:32.550] pedido-110 Pedido[id=110, producto=metformina, cantidad=5, estado=RECHAZADO]
+[16:00:32.550] pedido-110 termino
+[16:00:32.550] pedido-112 Pedido[id=112, producto=naproxeno, cantidad=4, estado=RECHAZADO]
+[16:00:32.550] pedido-109 termino
+[16:00:32.550] pedido-112 termino
+[16:00:32.551] pedido-113 Pedido[id=113, producto=metformina, cantidad=1, estado=RECHAZADO]
+[16:00:32.551] pedido-113 termino
+[16:00:32.551] pedido-115 Pedido[id=115, producto=omeprazol, cantidad=1, estado=RECHAZADO]
+[16:00:32.551] pedido-115 termino
+[16:00:32.552] pedido-114 Pedido[id=114, producto=omeprazol, cantidad=4, estado=RECHAZADO]
+[16:00:32.552] pedido-114 termino
+[16:00:32.552] pedido-116 Pedido[id=116, producto=salbutamol, cantidad=3, estado=RECHAZADO]
+[16:00:32.552] pedido-116 termino
+[16:00:32.554] pedido-117 Pedido[id=117, producto=loratadina, cantidad=1, estado=RECHAZADO]
+[16:00:32.554] pedido-117 termino
+[16:00:32.556] pedido-118 Pedido[id=118, producto=metformina, cantidad=1, estado=RECHAZADO]
+[16:00:32.556] pedido-118 termino
+[16:00:32.556] pedido-119 Pedido[id=119, producto=metformina, cantidad=2, estado=RECHAZADO]
+[16:00:32.556] pedido-119 termino
+[16:00:32.557] pedido-120 Pedido[id=120, producto=salbutamol, cantidad=3, estado=RECHAZADO]
+[16:00:32.557] pedido-120 termino
+[16:00:32.558] pedido-121 Pedido[id=121, producto=salbutamol, cantidad=4, estado=RECHAZADO]
+[16:00:32.558] pedido-121 termino
+[16:00:32.559] pedido-122 Pedido[id=122, producto=metformina, cantidad=1, estado=RECHAZADO]
+[16:00:32.559] pedido-122 termino
+[16:00:32.560] pedido-123 Pedido[id=123, producto=salbutamol, cantidad=4, estado=RECHAZADO]
+[16:00:32.560] pedido-123 termino
+[16:00:32.561] pedido-124 Pedido[id=124, producto=omeprazol, cantidad=1, estado=RECHAZADO]
+[16:00:32.561] pedido-124 termino
+[16:00:32.562] pedido-125 Pedido[id=125, producto=omeprazol, cantidad=1, estado=RECHAZADO]
+[16:00:32.562] pedido-125 termino
+[16:00:32.563] pedido-126 Pedido[id=126, producto=omeprazol, cantidad=4, estado=RECHAZADO]
+[16:00:32.563] pedido-126 termino
+[16:00:32.563] pedido-127 Pedido[id=127, producto=naproxeno, cantidad=4, estado=RECHAZADO]
+[16:00:32.563] pedido-127 termino
+[16:00:32.563] pedido-128 Pedido[id=128, producto=loratadina, cantidad=3, estado=RECHAZADO]
+[16:00:32.563] pedido-128 termino
+[16:00:32.565] pedido-129 Pedido[id=129, producto=metformina, cantidad=4, estado=RECHAZADO]
+[16:00:32.565] pedido-129 termino
+[16:00:32.565] pedido-131 Pedido[id=131, producto=omeprazol, cantidad=4, estado=RECHAZADO]
+[16:00:32.565] pedido-131 termino
+[16:00:32.565] pedido-130 Pedido[id=130, producto=omeprazol, cantidad=3, estado=RECHAZADO]
+[16:00:32.565] pedido-130 termino
+[16:00:32.566] pedido-132 Pedido[id=132, producto=salbutamol, cantidad=4, estado=RECHAZADO]
+[16:00:32.566] pedido-132 termino
+[16:00:32.566] pedido-133 Pedido[id=133, producto=naproxeno, cantidad=2, estado=RECHAZADO]
+[16:00:32.566] pedido-133 termino
+[16:00:32.566] pedido-135 Pedido[id=135, producto=salbutamol, cantidad=4, estado=RECHAZADO]
+[16:00:32.566] pedido-135 termino
+[16:00:32.566] pedido-136 Pedido[id=136, producto=metformina, cantidad=4, estado=RECHAZADO]
+[16:00:32.566] pedido-136 termino
+[16:00:32.566] pedido-137 Pedido[id=137, producto=omeprazol, cantidad=2, estado=RECHAZADO]
+[16:00:32.566] pedido-137 termino
+[16:00:32.567] pedido-138 Pedido[id=138, producto=paracetamol, cantidad=4, estado=RECHAZADO]
+[16:00:32.567] pedido-138 termino
+[16:00:32.567] pedido-140 Pedido[id=140, producto=loratadina, cantidad=1, estado=RECHAZADO]
+[16:00:32.567] pedido-140 termino
+[16:00:32.567] pedido-134 Pedido[id=134, producto=ibuprofeno, cantidad=4, estado=RECHAZADO]
+[16:00:32.567] pedido-141 Pedido[id=141, producto=metformina, cantidad=5, estado=RECHAZADO]
+[16:00:32.567] pedido-139 Pedido[id=139, producto=metformina, cantidad=1, estado=RECHAZADO]
+[16:00:32.567] pedido-139 termino
+[16:00:32.567] pedido-134 termino
+[16:00:32.567] pedido-141 termino
+[16:00:32.568] pedido-142 Pedido[id=142, producto=metformina, cantidad=4, estado=RECHAZADO]
+[16:00:32.568] pedido-142 termino
+[16:00:32.568] pedido-143 Pedido[id=143, producto=naproxeno, cantidad=1, estado=RECHAZADO]
+[16:00:32.568] pedido-143 termino
+[16:00:32.569] pedido-144 Pedido[id=144, producto=omeprazol, cantidad=3, estado=RECHAZADO]
+[16:00:32.569] pedido-144 termino
+[16:00:32.569] pedido-146 Pedido[id=146, producto=loratadina, cantidad=1, estado=RECHAZADO]
+[16:00:32.569] pedido-146 termino
+[16:00:32.569] pedido-147 Pedido[id=147, producto=paracetamol, cantidad=1, estado=RECHAZADO]
+[16:00:32.569] pedido-147 termino
+[16:00:32.570] pedido-145 Pedido[id=145, producto=salbutamol, cantidad=3, estado=RECHAZADO]
+[16:00:32.570] pedido-145 termino
+[16:00:32.570] pedido-148 Pedido[id=148, producto=paracetamol, cantidad=4, estado=RECHAZADO]
+[16:00:32.570] pedido-148 termino
+[16:00:32.570] pedido-149 Pedido[id=149, producto=amoxicilina, cantidad=5, estado=RECHAZADO]
+[16:00:32.570] pedido-149 termino
+[16:00:32.570] pedido-150 Pedido[id=150, producto=omeprazol, cantidad=2, estado=RECHAZADO]
+[16:00:32.570] pedido-150 termino
+[16:00:32.570] pedido-151 Pedido[id=151, producto=omeprazol, cantidad=2, estado=RECHAZADO]
+[16:00:32.570] pedido-151 termino
+[16:00:32.570] pedido-152 Pedido[id=152, producto=ibuprofeno, cantidad=3, estado=RECHAZADO]
+[16:00:32.571] pedido-152 termino
+[16:00:32.571] pedido-153 Pedido[id=153, producto=loratadina, cantidad=4, estado=RECHAZADO]
+[16:00:32.571] pedido-153 termino
+[16:00:32.571] pedido-154 Pedido[id=154, producto=paracetamol, cantidad=3, estado=RECHAZADO]
+[16:00:32.571] pedido-154 termino
+[16:00:32.571] pedido-155 Pedido[id=155, producto=loratadina, cantidad=2, estado=RECHAZADO]
+[16:00:32.571] pedido-155 termino
+[16:00:32.572] pedido-156 Pedido[id=156, producto=omeprazol, cantidad=4, estado=RECHAZADO]
+[16:00:32.572] pedido-156 termino
+[16:00:32.572] pedido-157 Pedido[id=157, producto=paracetamol, cantidad=2, estado=RECHAZADO]
+[16:00:32.572] pedido-157 termino
+[16:00:32.572] pedido-158 Pedido[id=158, producto=metformina, cantidad=2, estado=RECHAZADO]
+[16:00:32.572] pedido-158 termino
+[16:00:32.572] pedido-159 Pedido[id=159, producto=paracetamol, cantidad=4, estado=RECHAZADO]
+[16:00:32.572] pedido-159 termino
+[16:00:32.572] pedido-160 Pedido[id=160, producto=amoxicilina, cantidad=5, estado=RECHAZADO]
+[16:00:32.573] pedido-160 termino
+[16:00:32.573] pedido-161 Pedido[id=161, producto=ibuprofeno, cantidad=2, estado=RECHAZADO]
+[16:00:32.573] pedido-161 termino
+[16:00:32.573] pedido-162 Pedido[id=162, producto=metformina, cantidad=3, estado=RECHAZADO]
+[16:00:32.573] pedido-162 termino
+[16:00:32.573] pedido-163 Pedido[id=163, producto=salbutamol, cantidad=2, estado=RECHAZADO]
+[16:00:32.573] pedido-163 termino
+[16:00:32.573] pedido-164 Pedido[id=164, producto=omeprazol, cantidad=5, estado=RECHAZADO]
+[16:00:32.573] pedido-164 termino
+[16:00:32.574] pedido-165 Pedido[id=165, producto=loratadina, cantidad=5, estado=RECHAZADO]
+[16:00:32.574] pedido-165 termino
+[16:00:32.574] pedido-166 Pedido[id=166, producto=amoxicilina, cantidad=2, estado=RECHAZADO]
+[16:00:32.574] pedido-166 termino
+[16:00:32.574] pedido-167 Pedido[id=167, producto=salbutamol, cantidad=1, estado=RECHAZADO]
+[16:00:32.574] pedido-167 termino
+[16:00:32.574] pedido-168 Pedido[id=168, producto=omeprazol, cantidad=3, estado=RECHAZADO]
+[16:00:32.574] pedido-168 termino
+[16:00:32.574] pedido-169 Pedido[id=169, producto=amoxicilina, cantidad=3, estado=RECHAZADO]
+[16:00:32.574] pedido-169 termino
+[16:00:32.575] pedido-170 Pedido[id=170, producto=metformina, cantidad=4, estado=RECHAZADO]
+[16:00:32.575] pedido-170 termino
+[16:00:32.575] pedido-171 Pedido[id=171, producto=ibuprofeno, cantidad=3, estado=RECHAZADO]
+[16:00:32.575] pedido-171 termino
+[16:00:32.575] pedido-172 Pedido[id=172, producto=naproxeno, cantidad=4, estado=RECHAZADO]
+[16:00:32.575] pedido-172 termino
+[16:00:32.575] pedido-173 Pedido[id=173, producto=paracetamol, cantidad=1, estado=RECHAZADO]
+[16:00:32.575] pedido-173 termino
+[16:00:32.576] pedido-174 Pedido[id=174, producto=ibuprofeno, cantidad=2, estado=RECHAZADO]
+[16:00:32.576] pedido-174 termino
+[16:00:32.576] pedido-175 Pedido[id=175, producto=salbutamol, cantidad=2, estado=RECHAZADO]
+[16:00:32.576] pedido-175 termino
+[16:00:32.576] pedido-176 Pedido[id=176, producto=amoxicilina, cantidad=1, estado=RECHAZADO]
+[16:00:32.576] pedido-176 termino
+[16:00:32.576] pedido-177 Pedido[id=177, producto=omeprazol, cantidad=5, estado=RECHAZADO]
+[16:00:32.576] pedido-177 termino
+[16:00:32.576] pedido-178 Pedido[id=178, producto=salbutamol, cantidad=4, estado=RECHAZADO]
+[16:00:32.576] pedido-178 termino
+[16:00:32.577] pedido-179 Pedido[id=179, producto=naproxeno, cantidad=2, estado=RECHAZADO]
+[16:00:32.577] pedido-179 termino
+[16:00:32.577] pedido-180 Pedido[id=180, producto=omeprazol, cantidad=2, estado=RECHAZADO]
+[16:00:32.577] pedido-180 termino
+[16:00:32.577] pedido-182 Pedido[id=182, producto=salbutamol, cantidad=1, estado=RECHAZADO]
+[16:00:32.577] pedido-182 termino
+[16:00:32.577] pedido-181 Pedido[id=181, producto=loratadina, cantidad=3, estado=RECHAZADO]
+[16:00:32.577] pedido-181 termino
+[16:00:32.577] pedido-183 Pedido[id=183, producto=amoxicilina, cantidad=2, estado=RECHAZADO]
+[16:00:32.577] pedido-183 termino
+[16:00:32.578] pedido-184 Pedido[id=184, producto=omeprazol, cantidad=4, estado=RECHAZADO]
+[16:00:32.578] pedido-184 termino
+[16:00:32.578] pedido-185 Pedido[id=185, producto=amoxicilina, cantidad=3, estado=RECHAZADO]
+[16:00:32.578] pedido-185 termino
+[16:00:32.578] pedido-186 Pedido[id=186, producto=salbutamol, cantidad=5, estado=RECHAZADO]
+[16:00:32.578] pedido-186 termino
+[16:00:32.580] pedido-187 Pedido[id=187, producto=salbutamol, cantidad=3, estado=RECHAZADO]
+[16:00:32.580] pedido-187 termino
+[16:00:32.580] pedido-188 Pedido[id=188, producto=amoxicilina, cantidad=4, estado=RECHAZADO]
+[16:00:32.580] pedido-188 termino
+[16:00:32.580] pedido-189 Pedido[id=189, producto=omeprazol, cantidad=5, estado=RECHAZADO]
+[16:00:32.580] pedido-189 termino
+[16:00:32.581] pedido-190 Pedido[id=190, producto=omeprazol, cantidad=3, estado=RECHAZADO]
+[16:00:32.581] pedido-190 termino
+[16:00:32.581] pedido-191 Pedido[id=191, producto=ibuprofeno, cantidad=4, estado=RECHAZADO]
+[16:00:32.581] pedido-191 termino
+[16:00:32.581] pedido-192 Pedido[id=192, producto=amoxicilina, cantidad=1, estado=RECHAZADO]
+[16:00:32.581] pedido-192 termino
+[16:00:32.581] pedido-193 Pedido[id=193, producto=salbutamol, cantidad=3, estado=RECHAZADO]
+[16:00:32.581] pedido-193 termino
+[16:00:32.581] pedido-194 Pedido[id=194, producto=metformina, cantidad=3, estado=RECHAZADO]
+[16:00:32.581] pedido-194 termino
+[16:00:32.581] pedido-195 Pedido[id=195, producto=salbutamol, cantidad=4, estado=RECHAZADO]
+[16:00:32.581] pedido-195 termino
+[16:00:32.582] pedido-196 Pedido[id=196, producto=naproxeno, cantidad=5, estado=RECHAZADO]
+[16:00:32.582] pedido-196 termino
+[16:00:32.582] pedido-197 Pedido[id=197, producto=amoxicilina, cantidad=4, estado=RECHAZADO]
+[16:00:32.582] pedido-197 termino
+[16:00:32.583] pedido-198 Pedido[id=198, producto=naproxeno, cantidad=2, estado=RECHAZADO]
+[16:00:32.583] pedido-198 termino
+[16:00:32.583] pedido-199 Pedido[id=199, producto=amoxicilina, cantidad=5, estado=RECHAZADO]
+[16:00:32.583] pedido-199 termino
+[16:00:32.584] pedido-200 Pedido[id=200, producto=loratadina, cantidad=4, estado=RECHAZADO]
+[16:00:32.584] pedido-200 termino
+[16:00:32.584] Senal de apagado recibida. No se aceptan pedidos nuevos.
+[16:00:32.584] Resumen final:
+[16:00:32.584]   Pedidos recibidos:  200
+[16:00:32.584]   Ventas confirmadas: 35
+[16:00:32.584]   Ventas rechazadas:  165
+[16:00:32.585]   Piezas segun el contador SIN proteger (demo S4/S5): 84
+[16:00:32.594]   amoxicilina  inicial=8    vendidas=8    final=0    cuadra=true
+[16:00:32.594]   ibuprofeno   inicial=12   vendidas=12   final=0    cuadra=true
+[16:00:32.594]   loratadina   inicial=10   vendidas=10   final=0    cuadra=true
+[16:00:32.594]   metformina   inicial=14   vendidas=14   final=0    cuadra=true
+[16:00:32.594]   naproxeno    inicial=11   vendidas=11   final=0    cuadra=true
+[16:00:32.594]   omeprazol    inicial=9    vendidas=9    final=0    cuadra=true
+[16:00:32.594]   paracetamol  inicial=15   vendidas=15   final=0    cuadra=true
+[16:00:32.594]   salbutamol   inicial=5    vendidas=5    final=0    cuadra=true
+[16:00:32.594] Servidor apagado ordenadamente.

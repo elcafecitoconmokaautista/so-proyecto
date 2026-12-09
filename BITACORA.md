@@ -167,3 +167,108 @@ La grabación de la sesión quedó en `evidencias/sesion-aula.txt`.
 
 ---
 
+## Semana 4 - Hilos
+
+### Antes de la clase - Bloque 1
+
+**1. Recorrido de estados de un pedido en mi servidor**
+
+1. Llega la línea `3;amoxicilina;2` por la tubería y el servidor crea un hilo `pedido-3` y le hace `start()` → el hilo queda **Listo**, formado para que le den CPU.
+2. El planificador lo escoge → pasa a **Ejecutando**: parte la línea y arma el objeto `Pedido`.
+3. Hace `Thread.sleep(2000)` (simula buscar el medicamento y cobrar) → pasa a **Bloqueado**. Mientras está así no compite por el procesador y otros pedidos pueden correr.
+4. Se cumplen los 2 s → vuelve a **Listo** y espera turno.
+5. Otra vez **Ejecutando**: llama a `inventario.vender(...)`. Si en ese momento se le acaba el quantum, el kernel lo regresa a **Listo** aunque no haya terminado (eso es lo que hace que dos hilos puedan intercalarse en la sección crítica).
+6. Registra `CONFIRMADO` o `RECHAZADO` y el hilo termina.
+
+**2. Tabla pila/montón**
+
+| Cosa de mi servidor | ¿Pila o montón? | ¿La comparten los hilos? |
+|:---|:---:|:---:|
+| El objeto `GestorInventario` con las existencias | Montón | Sí, es el mismo para todos |
+| La variable local con el pedido que estoy atendiendo | Pila | No, cada hilo tiene la suya |
+| El archivo de log abierto (`System.out`) | Es del proceso | Sí |
+
+**3. Predicción (antes de la grieta)**
+
+Si quedan 3 cajas de salbutamol y dos hilos atienden a la vez un pedido de 2 cada uno, los dos pueden leer "3" antes de que el otro descuente. Los dos dicen "sí hay", los dos venden y el inventario termina en 1 cuando en realidad vendí 4 cajas que no tenía. Creo que el inventario va a quedar mal o con ventas de más.
+
+### Antes de la clase - Bloque 2 (un hilo por pedido)
+
+- **Hilos en reposo:** 18 (`NLWP` con el servidor arrancado y sin pedidos).
+- **Hilos con 5 pedidos en curso:** 23 (`evidencias/hilos.txt`):
+
+```text
+  PID NLWP STAT CMD
+ 3737   23 Sl   java -cp src ServidorPedidos
+```
+
+La diferencia son exactamente mis 5 hilos `pedido-1` ... `pedido-5` (en `top -H -p 3737` aparecen con esos nombres). Los otros 18 no los creé yo: son de la JVM (recolector de basura, compilador JIT, el hilo `main`, el que maneja señales, etc.).
+
+**Tres líneas del log donde se ve que los pedidos se atienden al mismo tiempo:**
+
+```text
+[16:00:15.306] pedido-1 empieza a atender: 1;omeprazol;2
+[16:00:15.309] pedido-2 empieza a atender: 2;ibuprofeno;4
+[16:00:15.310] pedido-3 empieza a atender: 3;metformina;2
+```
+
+Empiezan con 4 ms de diferencia y los cinco `termino` salen juntos dos segundos después (`16:00:17.317` - `16:00:17.318`). Si fuera uno por uno, el último habría terminado 10 s después.
+
+**Por qué `ps -ef` muestra una sola línea:** `ps -ef` lista procesos, y todos los hilos viven dentro del mismo proceso con el mismo PID. Para ver los hilos hay que pedirlo: `ps -o nlwp`, `ps -L` o `top -H`.
+
+### Durante la clase
+
+| | Tiempo real | Cada pedido | 10 pedidos deberían tardar… |
+|---|---|---|---|
+| ServidorSecuencial | 20.2 s | 2 s | 20 s (uno tras otro) |
+| ServidorPedidos (hilos) | 2.2 s | 2 s | 2 s (todos juntos) |
+
+**¿De dónde salió el tiempo?** No hicimos menos trabajo. Durante los `sleep` el procesador estaba sin hacer nada; con hilos esas esperas se traslapan. Si `atender` calculara en lugar de dormir, la mejora estaría limitada por los núcleos (tengo 2 en esta máquina), no por el número de hilos.
+
+- Con 200 pedidos (`evidencias/carga200.txt`) el máximo fue **219 hilos** y **0.8 %** de memoria. Tardó como 2.1 s en atender los 200.
+- La grieta: `ContadorCarrera` (1000 hilos que suman 1000 veces cada uno, debería dar 1,000,000):
+
+| Corrida | Obtenido | Perdidos |
+|:---:|---:|---:|
+| 1 | 992,817 | 7,183 |
+| 2 | 997,320 | 2,680 |
+| 3 | 997,412 | 2,588 |
+| 4 | 996,265 | 3,735 |
+| 5 | 994,879 | 5,121 |
+
+Ninguna corrida dio el millón y ninguna dio lo mismo.
+
+### Avance del proyecto
+
+**Qué es un hilo y en qué se diferencia de un proceso**
+
+Un proceso es un programa en ejecución con su propio espacio de memoria. Un hilo es una línea de ejecución dentro de un proceso: varios hilos del mismo proceso comparten casi todo y solo tienen propio lo necesario para ejecutar.
+
+| Recurso | ¿Lo comparten los hilos del mismo proceso? |
+|:---|:---:|
+| Montón (objetos, el inventario) | Sí |
+| Pila (variables locales) | No |
+| Archivos abiertos y sockets | Sí |
+| Registros del CPU y contador de programa | No |
+| PID | Sí, es el mismo |
+
+**Por qué hilos y no un proceso por pedido (dos razones medidas)**
+
+1. **Cuesta mucho menos.** Un proceso nuevo de Java arranca con ~46 MB de RSS (lo vi en la semana 3) y tarda decenas de milisegundos; un hilo solo necesita su pila. Con 200 pedidos en curso el servidor tuvo 219 hilos y apenas 0.8 % de memoria.
+2. **Comparten el inventario.** Todos los hilos ven el mismo `GestorInventario`. Con procesos tendría que pasar las existencias por una tubería o un archivo, porque un proceso no puede tocar la memoria de otro.
+
+**Mi hipótesis del contador:** `piezasVendidas++` no es una sola instrucción, son tres: leer, sumar y escribir. Si el SO interrumpe a un hilo entre leer y escribir, otro hilo lee el mismo valor viejo y cuando los dos escriben uno pisa al otro. Por eso se pierden sumas y cada corrida da algo diferente.
+
+### Extra - Pool de 4 hilos vs un hilo por pedido
+
+| | Un hilo por pedido | Pool de 4 (`-Dpool=4`) |
+|:---|:---:|:---:|
+| `nlwp` con 10 pedidos en curso | 28 (18 + 10) | 22 (18 + 4) |
+| Cuántos empiezan al mismo tiempo | los 10 | 4 |
+| Cuánto tarda el último en terminar | ~2.2 s | ~6.2 s (tandas de 4, 4 y 2) |
+| Qué pasa con 10,000 pedidos | En mi máquina no tronó pero llegó a **5,141 hilos** vivos al mismo tiempo; con menos RAM sale `OutOfMemoryError: unable to create native thread` | Siempre 4 trabajando y el resto esperando en la cola; la memoria se queda estable |
+
+**¿Cuántos hilos debería tener el pool?** Depende de qué hacen los pedidos. Si casi todo el tiempo esperan (disco, red, `sleep`) conviene tener más hilos que núcleos (`nproc`), porque mientras unos esperan otros usan el CPU. Si los pedidos calculan, más hilos que núcleos no ayuda, solo agrega cambios de contexto; ahí lo bueno es más o menos `nproc`. En la farmacia casi todo es espera (consultar, cobrar, imprimir), así que me iría por un pool de varias veces `nproc`, pero con tope.
+
+---
+

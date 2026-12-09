@@ -4,7 +4,6 @@ public class PruebaCarrera {
 
     public static void main(String[] args) throws InterruptedException {
 
-        // TODO: cambia por un producto de TU catalogo
         String producto = "paracetamol";
         int cajeros = args.length > 0 ? Integer.parseInt(args[0]) : 10;
         int existenciaInicial = args.length > 1 ? Integer.parseInt(args[1]) : 10;

@@ -2,7 +2,7 @@
 # Se usa el modo --fifo porque systemd le da al servidor una entrada VACIA (/dev/null):
 # en modo consola el servidor veria fin de archivo y terminaria al instante.
 [Unit]
-Description=Servidor de Pedidos - Farmacia SaludYa
+Description=Servidor de Pedidos - FarmaciaYa
 After=network.target
 
 [Service]

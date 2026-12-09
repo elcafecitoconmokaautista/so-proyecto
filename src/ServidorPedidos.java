@@ -1,195 +1,230 @@
+// ServidorPedidos.java - semanas 4 a 8 en un solo servidor:
+//   S4  un hilo por pedido (o pool con -Dpool=N)      S5/S6  inventario compartido y protegido
+//   S6  Semaphore opcional (-Dventanillas=N)           S8  apagado ordenado + tuberias
+//
+// Uso:
+//   java ServidorPedidos                       -> lee pedidos de la consola (ID;PRODUCTO;CANTIDAD), "salir" termina
+//   java GeneradorPedidos 20 | java ServidorPedidos
+//   java ServidorPedidos --generador 20        -> lanza al generador como hijo y lee su salida por tuberia
+//   java ServidorPedidos --fifo datos/cajero.pipe  -> escucha una tuberia con nombre (bloque extra S8)
+// Opciones -D: trabajo=2000 (ms por pedido), pool=0, ventanillas=0, pausa=true
 import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 import java.io.InputStreamReader;
-import java.util.Scanner;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
-import java.util.concurrent.TimeUnit; // Necesario para los tiempos de espera
+import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.Semaphore;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 
 public class ServidorPedidos {
 
-    // Nombre del negocio
     static final String NEGOCIO = "FarmaciaYa";
-    static int piezasVendidas = 0;
-    
-    // Variables movidas a nivel de clase para que métodos y el ShutdownHook accedan a ellas
+
+    static final long TRABAJO_MS = Long.getLong("trabajo", 2000L);
+    static final int TAM_POOL = Integer.getInteger("pool", 0);
+    static final int VENTANILLAS = Integer.getInteger("ventanillas", 0);
+    static final DateTimeFormatter HORA = DateTimeFormatter.ofPattern("HH:mm:ss.SSS");
+
+    static final GestorInventario inventario = new GestorInventario();
+    static final AtomicInteger recibidos = new AtomicInteger();
+    static final List<Thread> hilos = Collections.synchronizedList(new ArrayList<>());
+    static ExecutorService pool;          // solo si -Dpool=N
+    static Semaphore ventanillas;         // solo si -Dventanillas=N
+
+    // volatile: los hilos tienen que VER el cambio que hace el hook de apagado.
     static volatile boolean apagando = false;
-    static int contador = 0;
-    static Scanner entrada;
-    static ExecutorService pool; // El pool ahora es estático para usarlo en cualquier método
 
-    static class Pedido {
-        private String id;
-        private String producto;
-        private int cantidad;
+    // Contador de la semana 4. DELIBERADAMENTE sin proteger: es la "grieta" que se explica en S5.
+    // (No afecta al inventario. Para arreglarlo: AtomicInteger, o synchronized.)
+    static int piezasVendidas = 0;
 
-        public Pedido(String id, String producto, int cantidad) {
-            this.id = id;
-            this.producto = producto;
-            this.cantidad = cantidad;
+    public static void main(String[] args) throws Exception {
+
+        registrar("Servidor de " + NEGOCIO + " listo. PID " + ProcessHandle.current().pid());
+        cargarCatalogo();
+        if (TAM_POOL > 0) pool = Executors.newFixedThreadPool(TAM_POOL);
+        if (VENTANILLAS > 0) ventanillas = new Semaphore(VENTANILLAS);
+
+        // S8: se ejecuta con SIGINT, SIGTERM y System.exit(). NO con SIGKILL.
+        Runtime.getRuntime().addShutdownHook(new Thread(ServidorPedidos::apagadoOrdenado, "apagado"));
+
+        if (args.length >= 2 && args[0].equals("--generador")) {
+            recibirDelGenerador(Integer.parseInt(args[1]));
+        } else if (args.length >= 2 && args[0].equals("--fifo")) {
+            escucharFifo(args[1]);
+        } else {
+            registrar("Escribe pedidos con el formato ID;PRODUCTO;CANTIDAD ('salir' termina)");
+            leer(new BufferedReader(new InputStreamReader(System.in)));
         }
-
-        @Override
-        public String toString() {
-            return "Pedido { ID: " + id + " | Producto: " + producto + " | Cantidad: " + cantidad + " }";
-        }
+        registrar("Fin de la entrada. Esperando a los pedidos en curso...");
+        // Con pool, los hilos del pool mantienen vivo el proceso: hay que avisarles que no vendra mas trabajo.
+        if (pool != null) pool.shutdown();
     }
 
-    public static void main(String[] args) {
+    // ---------- entrada de pedidos ----------
 
-        long pid = ProcessHandle.current().pid();
-        registrar("Servidor de " + NEGOCIO + " listo. PID " + pid);
-        registrar("Escribe pedidos con el formato ID;PRODUCTO;CANTIDAD");
-
-        entrada = new Scanner(System.in);
-
-        // Instanciar el pool de hilos fijo antes del ciclo.
-        pool = Executors.newFixedThreadPool(4);
-
-        // Registro del mecanismo de apagado ordenado
-        Runtime.getRuntime().addShutdownHook(new Thread(() -> {
-
-            apagando = true;
-            registrar("Señal de apagado recibida. No se aceptan pedidos nuevos.");
-
-            // Drenar operaciones en curso
-            if (pool != null) {
-                pool.shutdown(); // Deja de aceptar tareas nuevas
-                try {
-                    // Espera hasta 10 segundos a que terminen los hilos actuales
-                    if (!pool.awaitTermination(10, TimeUnit.SECONDS)) {
-                        registrar("Tiempo de espera agotado. Forzando cierre...");
-                        pool.shutdownNow(); 
-                    }
-                } catch (InterruptedException e) {
-                    pool.shutdownNow();
-                    Thread.currentThread().interrupt();
-                }
-            }
-
-            registrar("Resumen final:");
-            registrar("  Pedidos recibidos:  " + contador);
-            registrar("  Piezas vendidas:    " + piezasVendidas);
-
-            // Cierre de recursos y archivos abiertos
-            if (entrada != null) {
-                entrada.close();
-            }
-            
-            registrar("Servidor apagado ordenadamente.");
-        }, "apagado"));
-
-        // El ciclo principal verifica que no estemos en proceso de apagado
-        while (!apagando && entrada.hasNextLine()) {
-
-            String linea = entrada.nextLine().trim();
+    // Devuelve true si se pidio "salir". El while NO espera a nadie: despacha y sigue leyendo.
+    static boolean leer(BufferedReader fuente) throws IOException {
+        String linea;
+        while (!apagando && (linea = fuente.readLine()) != null) {
+            linea = linea.trim();
             if (linea.isEmpty()) continue;
-            if (linea.equals("bye")) break;
-
-            contador++;
-            final String pedido = linea;
-            final int numero = contador;
-
-            // Enviamos la tarea al pool en lugar de crear un hilo manualmente
-            pool.submit(() -> atender(pedido, numero));
-
-            registrar("Recibido el pedido " + numero + ". Hilos vivos: "
-                      + Thread.activeCount());
-        }
-
-        if (!apagando) {
-            registrar("Pedidos recibidos: " + contador);
-            registrar("Piezas vendidas segun el contador: " + piezasVendidas);
-            registrar("Servidor detenido tras " + contador + " pedidos");
-            
-            // Apagado limpio del pool si se sale por "bye" o fin de archivo (Ctrl+D)
-            pool.shutdown();
-            if (entrada != null) {
-                entrada.close();
+            if (linea.equals("salir")) return true;
+            if (!Pedido.esLineaDePedido(linea)) {
+                registrar("Ignorada (no es un pedido): " + linea);
+                continue;
             }
+            int numero = recibidos.incrementAndGet();
+            final String pedido = linea;
+            despachar(() -> atender(pedido, numero), "pedido-" + numero);
+            registrar("Recibido el pedido " + numero + ". Hilos vivos: " + Thread.activeCount());
         }
+        return false;
     }
 
-    // Lanza al generador como hijo y lee sus pedidos por la tubería.
+    // S4: un hilo por pedido, o un pool acotado si se pidio -Dpool=N.
+    static void despachar(Runnable tarea, String nombre) {
+        if (pool != null) {
+            try { pool.submit(tarea); } catch (RejectedExecutionException e) { /* apagando */ }
+            return;
+        }
+        Thread hilo = new Thread(tarea, nombre);   // new Thread NO arranca nada...
+        hilos.add(hilo);
+        hilo.start();                              // ...start() si. (run() seria secuencial)
+    }
+
+    // S8 parte B: la salida del hijo ES la tuberia que creo el kernel.
     static void recibirDelGenerador(int cuantos) throws Exception {
-
-        ProcessBuilder pb = new ProcessBuilder("java", "GeneradorPedidos",
-                                               String.valueOf(cuantos));
+        String java = ProcessHandle.current().info().command().orElse("java");
+        ProcessBuilder pb = new ProcessBuilder(java, "-cp", System.getProperty("java.class.path"),
+                                               "GeneradorPedidos", String.valueOf(cuantos));
         pb.redirectErrorStream(true);
-
         Process hijo = pb.start();
         registrar("Generador lanzado con PID " + hijo.pid());
 
-        // ESTO es la tubería: la salida del hijo es un flujo que yo leo.
-        try (BufferedReader tuberia = new BufferedReader(
-                 new InputStreamReader(hijo.getInputStream()))) {
-
-            String linea;
-            while ((linea = tuberia.readLine()) != null) {
-                
-                // FILTRO (Solución al TODO)
-                
-                if (linea.contains(";")) {
-                    contador++;
-                    final String pedido = linea.trim();
-                    final int numero = contador;
-                    
-                    // Enviamos al pool, tal como en el main
-                    pool.submit(() -> atender(pedido, numero));
-                } else {
-                    // Si no tiene comas, es un mensaje de estado ("arrancado", "termina", etc.)
-                    registrar("Mensaje del generador: " + linea);
-                }
-            }
+        try (BufferedReader tuberia = new BufferedReader(new InputStreamReader(hijo.getInputStream()))) {
+            leer(tuberia);   // las lineas "arrancado"/"termina" las descarta esLineaDePedido
         }
-
+        if (apagando) hijo.destroy();
         int salida = hijo.waitFor();
-        registrar("El generador terminó con código " + salida);
+        registrar("El generador termino con codigo " + salida);
     }
 
-    static void atender(String linea, int numero) {
-
-        String nombreHilo = Thread.currentThread().getName();
-        registrar(nombreHilo + " empieza a atender: " + linea);
-
-        String[] partes = linea.split(";");
-        Pedido pedidoActual = null;
-        
-        if (partes.length == 3) {
-            try {
-                String id = partes[0].trim();
-                String producto = partes[1].trim();
-                int cantidad = Integer.parseInt(partes[2].trim());
-                pedidoActual = new Pedido(id, producto, cantidad);
-            } catch (NumberFormatException e) {
-                registrar(nombreHilo + " ERROR: La cantidad debe ser un número entero.");
-                return;
+    // S8 extra A: FIFO. Abrir para leer se bloquea hasta que alguien abra para escribir;
+    // cuando el escritor cierra llega fin de archivo, y se vuelve a abrir para el siguiente cajero.
+    static void escucharFifo(String ruta) throws IOException {
+        registrar("Escuchando la tuberia con nombre " + ruta);
+        while (!apagando) {
+            try (BufferedReader fifo = new BufferedReader(new FileReader(ruta))) {
+                if (leer(fifo)) break;
             }
-        } else {
-            registrar(nombreHilo + " ERROR: Formato inválido. Use ID,PRODUCTO,CANTIDAD.");
+        }
+    }
+
+    // ---------- atencion de un pedido (la ejecuta CADA hilo) ----------
+
+    static void atender(String linea, int numero) {
+        String hilo = Thread.currentThread().getName();
+        registrar(hilo + " empieza a atender: " + linea);
+
+        Pedido pedido;
+        try {
+            pedido = Pedido.desdeLinea(linea);
+        } catch (IllegalArgumentException e) {
+            registrar(hilo + " pedido invalido: " + e.getMessage());
             return;
         }
 
-        // Simulamos el trabajo
+        boolean tomoVentanilla = false;
         try {
-            Thread.sleep(1);
+            if (ventanillas != null) {                       // S6: Semaphore(N)
+                ventanillas.acquire();
+                tomoVentanilla = true;
+                registrar(hilo + " entro a ventanilla, libres: " + ventanillas.availablePermits());
+            }
+
+            Thread.sleep(TRABAJO_MS);                        // simula consultar, cobrar, imprimir
+
+            boolean ok = inventario.vender(pedido.getProducto(), pedido.getCantidad());
+            pedido.setEstado(ok ? "CONFIRMADO" : "RECHAZADO");
+            if (ok) piezasVendidas = piezasVendidas + pedido.getCantidad();   // carrera deliberada
+
         } catch (InterruptedException e) {
-            registrar(nombreHilo + " fue interrumpido");
-            return; // Si nos interrumpen (por un shutdownNow), cancelamos
+            registrar(hilo + " fue interrumpido");
+            Thread.currentThread().interrupt();
+            return;
+        } finally {
+            if (tomoVentanilla) ventanillas.release();       // SIEMPRE en finally
         }
 
-        registrar(nombreHilo + " procesó con éxito el " + pedidoActual.toString());
-        
-        // Cuidado: Esta operación sin 'synchronized' sufre de condición de carrera
-        // (explicado en la semana 4/5 de tu bitácora).
-        piezasVendidas = piezasVendidas + 1;
-        
-        registrar(nombreHilo + " terminó");
+        registrar(hilo + " " + pedido.detalle());
+        registrar(hilo + " termino");
+    }
+
+    // ---------- apagado ordenado (S8) ----------
+
+    static void apagadoOrdenado() {
+        apagando = true;
+        registrar("Senal de apagado recibida. No se aceptan pedidos nuevos.");
+
+        // 1. Terminar lo que ya empezo (con tope de 10 s: un hook lento = servidor que no se apaga).
+        if (pool != null) {
+            pool.shutdown();
+            try { pool.awaitTermination(10, TimeUnit.SECONDS); } catch (InterruptedException e) { }
+        } else {
+            List<Thread> copia;
+            synchronized (hilos) { copia = new ArrayList<>(hilos); }
+            long limite = System.currentTimeMillis() + 10_000;
+            for (Thread h : copia) {
+                long resto = limite - System.currentTimeMillis();
+                if (resto <= 0) break;
+                try { h.join(resto); } catch (InterruptedException e) { break; }
+            }
+        }
+
+        // 2. Resumen final.
+        registrar("Resumen final:");
+        registrar("  Pedidos recibidos:  " + recibidos.get());
+        registrar("  Ventas confirmadas: " + inventario.getVentasConfirmadas());
+        registrar("  Ventas rechazadas:  " + inventario.getVentasRechazadas());
+        registrar("  Piezas segun el contador SIN proteger (demo S4/S5): " + piezasVendidas);
+        for (String l : inventario.resumen()) registrar(l);
+
+        // 3. TODO (semana 13): aqui se cerrarian archivos abiertos y se escribiria lo pendiente.
+        registrar("Servidor apagado ordenadamente.");
+    }
+
+    // ---------- utilidades ----------
+
+    static void cargarCatalogo() {
+        // Se busca desde la raiz del proyecto o desde src/ (como se corre en clase).
+        for (String ruta : new String[] {"datos/catalogo.txt", "../datos/catalogo.txt"}) {
+            if (Files.exists(Paths.get(ruta))) {
+                try {
+                    inventario.cargarDesde(ruta);
+                    registrar("Catalogo cargado desde " + ruta);
+                    return;
+                } catch (IOException | RuntimeException e) {
+                    registrar("No pude leer " + ruta + ": " + e);
+                }
+            }
+        }
+        registrar("AVISO: no encontre datos/catalogo.txt, uso un catalogo de emergencia");
+        inventario.agregar("paracetamol", 40);
+        inventario.agregar("ibuprofeno", 40);
     }
 
     static void registrar(String mensaje) {
-        String hora = LocalTime.now().format(DateTimeFormatter.ofPattern("HH:mm:ss.SSS"));
-        System.out.println("[" + hora + "] " + mensaje);
+        System.out.println("[" + LocalTime.now().format(HORA) + "] " + mensaje);
     }
 }
