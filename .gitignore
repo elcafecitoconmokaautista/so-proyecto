@@ -1,0 +1,17 @@
+# compilados
+*.class
+build_roto/
+build_sec/
+out/
+
+# catalogo de 50000 productos (se genera con el comando de la bitacora, semana 11)
+datos/catalogo_grande.txt
+
+# solo dejo unos recibos de ejemplo
+datos/recibos/*
+!datos/recibos/recibo-1.txt
+!datos/recibos/recibo-2.txt
+!datos/recibos/recibo-3.txt
+
+# tuberia con nombre
+datos/*.pipe
