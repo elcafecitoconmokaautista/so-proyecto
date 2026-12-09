@@ -812,3 +812,118 @@ Para el proyecto dejé **SJF con envejecimiento** como opción (`ServidorPedidos
 
 ---
 
+## Semana 11 - Memoria virtual y catálogo en memoria
+
+### Antes de la clase - Bloque 1
+
+Tamaño de página: `getconf PAGESIZE` → **4096** bytes (4 KB). Medí el servidor con 20 pedidos atendiéndose:
+
+```text
+  PID  MINFL  MAJFL CMD
+22228   8754      2 java -cp src ServidorPedidos
+VmSize:	 4185080 kB
+VmRSS:	   56820 kB
+VmData:	  196320 kB
+VmStk:	     148 kB
+Threads:	20
+```
+
+**1. Tabla de memoria de mi servidor**
+
+| Medida | Valor | Qué significa en mi servidor |
+|:---|:---:|:---|
+| VmSize | 4185080 kB (~4 GB) | Todo el espacio de direcciones virtuales que la JVM reservó: el heap máximo, las pilas de los 20 hilos, las bibliotecas. Casi nada de eso está en RAM. |
+| VmRSS | 56820 kB (~55 MB) | Lo que de verdad ocupa en RAM física en ese momento (0.6 % de la memoria). |
+| Proporción | ~74 a 1 | Por cada MB real, la JVM tiene unos 74 MB "apartados" en direcciones virtuales. |
+| Fallos menores (MINFL) | 8754 | Veces que tocó una página nueva y el kernel le dio un marco de RAM sin ir al disco. |
+| Fallos mayores (MAJFL) | 2 | Veces que hubo que traer una página del disco. Prácticamente nada. |
+
+**2. Por qué `VmSize` es mucho mayor que `VmRSS` y por qué no es problema**
+
+Porque reservar direcciones no es lo mismo que usar RAM. Al arrancar, la JVM le pide al kernel un rango enorme de direcciones (para que el heap pueda crecer hasta su máximo, 1536 MB en esta máquina, más pilas y metadatos), pero el kernel solo anota esos rangos en la tabla de páginas. Los marcos de RAM se asignan hasta que el programa toca cada página de 4 KB (asignación bajo demanda), y cada vez que eso pasa cuenta como un fallo menor. Lo que no se toca no gasta RAM, así que no le quita memoria a nadie.
+
+**3. Dónde vive cada cosa**
+
+| Cosa | Zona | Por qué ahí |
+|:---|:---|:---|
+| El `HashMap` con mi catálogo | Montón (heap) | Se crea con `new` en tiempo de ejecución y lo comparten todos los hilos; vive mientras el `GestorInventario` lo referencie. |
+| La variable local `cantidad` dentro de `vender` | Pila del hilo que llama | Es un `int` local; existe solo mientras corre el método y cada hilo tiene la suya. |
+| La constante `NEGOCIO = "FarmaciaYa"` | Área de datos / de clases | Es `static final`: pertenece a la clase, se carga una vez y dura todo el proceso. |
+| La pila del hilo que atiende el pedido 7 | Pila (una por hilo) | Cada hilo tiene su propia pila con sus llamadas y variables locales; es la parte que no se comparte. |
+
+### Antes de la clase - Bloque 2 (catálogo en memoria)
+
+Hice `src/Producto.java` (id, nombre, precio, existencia) y cambié `GestorInventario` a un `HashMap<String, Producto>` indexado por nombre. `cargarDesde` (synchronized) lee el archivo una sola vez, brinca líneas vacías y las que empiezan con `#`, y dice cuántos cargó y en cuánto tiempo. También tiene `precio(nombre)` y `memoria(etiqueta)`.
+
+Comando para el catálogo grande (no lo subo al repo, está en `.gitignore`):
+
+```bash
+cp datos/catalogo.txt datos/catalogo_original.txt
+for i in $(seq 1 50000); do
+  echo "$i;producto$i;$((RANDOM % 500 + 10)).50;$((RANDOM % 100))"
+done > datos/catalogo_grande.txt
+wc -l datos/catalogo_grande.txt     # 50000
+ls -lh datos/catalogo_grande.txt    # 1.4M
+```
+
+Medí con `java -cp src GestorInventario <archivo>` (lee `VmRSS` de `/proc/self/status` antes y después de cargar). Las salidas con el catálogo grande cargado están en `evidencias/memoria.txt`.
+
+| Archivo | Productos | VmRSS antes | VmRSS después | Diferencia | Tiempo de carga |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| `catalogo.txt` | 8 | 43616 kB | 44848 kB | +1232 kB | 2 ms |
+| `catalogo_grande.txt` | 50000 | 43584 kB | 84216 kB | +40632 kB (~40 MB) | 271 ms |
+
+- **Costo en RAM por producto:** 40632 kB / 50000 ≈ **832 bytes por producto**, contra ~29 bytes que ocupa cada línea en el archivo (1.4 MB / 50000). En RAM cuesta unas 28 veces más porque en el archivo es puro texto seguido, y en Java cada producto es un objeto `Producto` con su encabezado, dos `String` (id y nombre) cada uno con su propio arreglo de bytes, el nodo del `HashMap` (clave, valor, hash, siguiente) y el arreglo de cubetas. Además el recolector de basura aparta más páginas de las que se usan en ese momento (el heap usado subió solo 14 MB; el resto de RSS es espacio que la JVM ya tocó).
+- **¿Cuántos productos podría tener en 2 GB?** Quitando los ~43 MB que ocupa la JVM sola quedan ~2005 MB. A 40632 kB por cada 50000 productos, me alcanzaría para unos **2.5 millones de productos**. Una farmacia real tiene unos cuantos miles, así que sobra.
+
+### Bloque extra - Caché contra archivo
+
+`java -cp src ConsultaLenta datos/catalogo_grande.txt`: 10000 consultas de precio al azar (`Random(42)`), primero leyendo el archivo en cada consulta y luego con el `HashMap`.
+
+| Forma | Tiempo total | Por consulta | Consultas por segundo |
+|:---|:---:|:---:|:---:|
+| Archivo, caché del kernel caliente | 38288 ms | 3.83 ms | 261 |
+| Archivo, caché vacía (`drop_caches`) | la primera consulta tardó 68.6 ms | 68.6 ms (solo la primera) | 15 |
+| `HashMap` | 5.0 ms | 0.0005 ms | ~2,000,000 |
+
+El `HashMap` fue unas **7700 veces** más rápido. Con la caché vacía solo la primera consulta es lenta (va al disco); después el kernel ya tiene el archivo en su caché y las demás van como en la fila de "caliente". Aun así, recorrer 1.4 MB de texto en cada consulta es lo que mata el tiempo.
+
+**Propuesta para actualizar la caché si cambia `catalogo.txt`:** recargar al detectar que cambió la fecha de modificación del archivo (revisar `Files.getLastModifiedTime` cada minuto). Es barato (un `stat` por minuto) y los precios nuevos se ven pronto. Para no perder las existencias que ya se vendieron, la recarga solo actualizaría precios y productos nuevos, y se haría bajo el mismo candado del inventario para que nadie vea el catálogo a medias.
+
+### Durante la clase
+
+**Experimento con `-Xmx`** (cargando los 50000 productos):
+
+| `-Xmx` | ¿Carga? | Tiempo de carga | Error |
+|:---:|:---:|:---:|:---|
+| 512m | Sí | 188 ms | |
+| 128m | Sí | 232 ms | |
+| 64m | Sí | 245 ms | |
+| 32m | Sí | 298 ms | |
+| 24m | Sí | 320 ms | |
+| 20m | Sí | 490 ms | |
+| 18m | No | | `OutOfMemoryError: Java heap space` |
+| 8m | No | | `OutOfMemoryError: Java heap space` |
+
+Antes de fallar el tiempo casi se triplica (188 → 490 ms): con el heap casi lleno el recolector de basura trabaja sin parar.
+
+**Pregunta para la semana 12:** con `-Xmx64m` el servidor muere con un `OutOfMemoryError` que escribe Java (la JVM se quedó sin heap); en un contenedor con `--memory=64m` el mensaje es `Killed` y lo pone el shell, porque lo mató el kernel (lo vi en la semana 3).
+
+### Avance del proyecto
+
+- El servidor carga el catálogo una sola vez al arrancar en el `HashMap` y dice cuántos productos cargó y en cuánto tiempo. Para uso diario regresé a `catalogo.txt` (8 medicamentos).
+- Instrumenté el servidor: imprime el heap usado al arrancar, con el catálogo cargado y al apagar:
+
+```text
+[16:14:51.347] [MEM] al arrancar: 3 MB de heap usados (max 1536 MB)
+[16:14:51.369] [MEM] con el catalogo cargado: 3 MB de heap usados (max 1536 MB)
+[16:14:57.440] [MEM] al apagar: 5 MB de heap usados (max 1536 MB)
+```
+
+- **Memoria virtual:** cada proceso cree que tiene todo un espacio de direcciones para él solo; el kernel traduce esas direcciones a marcos de RAM reales con la tabla de páginas, en bloques de 4 KB.
+- **Fallo de página:** cuando el proceso toca una página que no está en RAM. Es *menor* si el kernel solo tiene que asignarle un marco (rápido, microsegundos) y *mayor* si hay que traerla del disco (lento, milisegundos). Mi servidor tuvo 8754 menores y 2 mayores.
+- **Por qué difieren `VmSize` y `VmRSS` en mi servidor:** 4 GB reservados contra ~55 MB usados, por la asignación bajo demanda.
+- **Costo y beneficio del catálogo en memoria:** cuesta ~832 bytes por producto (40 MB para 50000), y a cambio cada consulta pasa de 3.8 ms a menos de un microsegundo.
+
+---
+

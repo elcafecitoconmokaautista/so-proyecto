@@ -1,0 +1,9 @@
+# ID;NOMBRE;PRECIO;EXISTENCIA   - catalogo de FarmaciaYa
+1;paracetamol;25.50;15
+2;ibuprofeno;32.00;12
+3;amoxicilina;78.90;8
+4;loratadina;41.00;10
+5;omeprazol;55.25;9
+6;naproxeno;36.75;11
+7;salbutamol;96.00;5
+8;metformina;48.40;14

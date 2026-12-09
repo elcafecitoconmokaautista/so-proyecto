@@ -1,0 +1,13 @@
+=== /proc/22317/status (catalogo_grande.txt cargado, 50000 productos) ===
+VmSize:	 4184016 kB
+VmRSS:	   84096 kB
+VmData:	  153424 kB
+VmStk:	     148 kB
+Threads:	19
+=== ps ===
+  PID  MINFL  MAJFL %MEM CMD
+22317  17295      0  1.0 java -cp src GestorInventario datos/catalogo_grande.txt esperar
+=== free -h ===
+               total        used        free      shared  buff/cache   available
+Mem:           7.8Gi       537Mi       7.1Gi        14Mi       552Mi       7.3Gi
+Swap:             0B          0B          0B

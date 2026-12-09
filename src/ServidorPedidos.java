@@ -2,6 +2,7 @@
 //   S4-S6  hilos que comparten el inventario protegido (GestorInventario)
 //   S8     apagado ordenado con shutdown hook, generador como hijo por tuberia, FIFO
 //   S10    pool fijo de trabajadores que sacan pedidos del planificador (FIFO o SJF)
+//   S11    catalogo en memoria (HashMap) y reporte de heap al arrancar, al cargar y al apagar
 //
 // Uso:
 //   java GeneradorPedidos 50 | java ServidorPedidos FIFO
@@ -56,7 +57,9 @@ public class ServidorPedidos {
         registrar("Servidor de " + NEGOCIO + " listo. PID " + ProcessHandle.current().pid()
                 + " | Politica: " + politica + (divisor > 0 ? " con envejecimiento /" + divisor : "")
                 + " | Trabajadores: " + TRABAJADORES);
+        registrar(GestorInventario.memoria("al arrancar"));
         cargarCatalogo();
+        registrar(GestorInventario.memoria("con el catalogo cargado"));
         iniciarTrabajadores();
 
         // Se ejecuta con SIGINT, SIGTERM y System.exit(). NO con SIGKILL.
@@ -188,6 +191,7 @@ public class ServidorPedidos {
         registrar("  Espera maxima:      " + planificador.getEsperaMaxima() + " ms"
                 + (peor != null ? "  (pedido " + peor + ")" : ""));
         for (String l : inventario.resumen()) registrar(l);
+        registrar(GestorInventario.memoria("al apagar"));
         registrar("Servidor apagado ordenadamente.");
     }
 
