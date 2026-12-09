@@ -927,3 +927,114 @@ Antes de fallar el tiempo casi se triplica (188 → 490 ms): con el heap casi ll
 
 ---
 
+## Semana 12 - Fugas, OOM killer y contrapresión
+
+### Antes de la clase - Bloque 1
+
+**1. Las dos muertes**
+
+| | `OutOfMemoryError` (JVM) | OOM killer (kernel) |
+|:---|:---|:---|
+| Quién mata al proceso | La propia JVM | El kernel de Linux |
+| Qué se acabó | El heap de Java (`-Xmx`) | La RAM de la máquina o el límite del cgroup/contenedor |
+| Qué se ve | `java.lang.OutOfMemoryError: Java heap space` con su stack trace | Solo `Killed` en la terminal; en el log de Java no queda nada |
+| Código de salida (`echo $?`) | 1 | 137 (128 + 9, o sea SIGKILL) |
+| ¿Corre el shutdown hook? | Normalmente sí | No, es un SIGKILL |
+
+Cómo las distingo: primero `echo $?` (1 = Java, 137 = SIGKILL); luego busco `OutOfMemoryError` en el log del servidor; y si el proceso desapareció sin dejar nada, reviso el kernel:
+
+```bash
+dmesg | grep -i -E "killed process|out of memory"
+```
+
+En la semana 3 me salió justo eso: `Memory cgroup out of memory: Killed process 3516 (java)`.
+
+**Puntaje del OOM killer de mi servidor:**
+
+```text
+$ cat /proc/22813/oom_score
+670
+$ cat /proc/22813/oom_score_adj
+0
+```
+
+Mientras más alto el `oom_score`, más candidato es a que el kernel lo mate. Con `oom_score_adj` se ajusta: subirlo a 500 me dejó hacerlo y el puntaje pasó a **1003**. Bajarlo (`echo -500 | sudo tee /proc/PID/oom_score_adj`) necesita privilegios (`CAP_SYS_RESOURCE`); en mi prueba me salió `Permission denied`, así que solo pude comprobar el efecto subiéndolo. La idea en producción es bajarle el puntaje al servidor para que, si falta memoria, el kernel mate primero a otra cosa.
+
+**2. Análisis de riesgo de mi servidor** (como estaba en la semana 11)
+
+| Estructura | ¿Crece sin límite? | Qué pasaría en 6 meses |
+|:---|:---:|:---|
+| La cola del planificador (`List<Pedido>` en `PlanificadorPedidos`) | Sí | Si llegan más pedidos de los que los 2 trabajadores despachan (una hora pico, una sucursal que manda de golpe), la lista crece hasta llenar el heap y truena con `OutOfMemoryError`. |
+| El catálogo (`HashMap<String, Producto>`) | No | Se carga una vez con los medicamentos y no crece; solo cambian las existencias. |
+| Los mapas `inicial` y `vendidas` del inventario | No | Tienen una entrada por producto, igual que el catálogo. |
+| La lista de trabajadores | No | Son 2 hilos fijos. |
+| (Semana 8) la lista `hilos` de un hilo por pedido | Sí | Guardaba cada hilo creado para el `join` y nunca se limpiaba: una fuga clásica. Ya no existe en la versión con trabajadores fijos. |
+
+**3. Estrategia cuando la cola se llene: `RECHAZAR`**
+
+En la farmacia prefiero decirle al cliente de inmediato "en este momento hay mucha demanda, intente en un momento" a dejarlo esperando sin saber.
+
+- `BLOQUEAR` detendría al que lee los pedidos: el mostrador se congela y no puede ni cobrar otra cosa.
+- `DESCARTAR_VIEJO` es lo peor para un cliente: el que llegó primero y ya estaba esperando desaparece de la cola sin que nadie le avise.
+- `RECHAZAR` le da una respuesta honesta al momento y protege al servidor para los que ya están en la cola.
+
+### Antes de la clase - Bloque 2 (buffer acotado)
+
+Hice `src/BufferPedidos.java`: una `ArrayDeque` con `capacidad` y una política (`BLOQUEAR`, `RECHAZAR`, `DESCARTAR_VIEJO`). `ofrecer()` aplica la política si está llena y hace `notifyAll()` al meter; `tomar()` hace `wait()` si está vacía y `notifyAll()` al sacar para despertar al productor (sin ese segundo `notifyAll` un productor bloqueado se quedaría dormido para siempre). Para que los trabajadores puedan usar cualquiera de las dos colas hice la interfaz `ColaPedidos`, que implementan `BufferPedidos` y `PlanificadorPedidos`.
+
+En el servidor cambié la lista sin límite por el buffer (por omisión `RECHAZAR`, 2 trabajadores, capacidad 50; se cambia con `ServidorPedidos <politica> <trabajadores> <capacidad>`). Si `ofrecer` devuelve false se registra `RECHAZADO por saturacion` y se marca el pedido; el resumen del apagado imprime `buffer.resumen()`.
+
+```bash
+for pol in BLOQUEAR RECHAZAR DESCARTAR_VIEJO; do
+  echo "===== $pol ====="
+  java -cp src GeneradorPedidos 2000 | java -Dunidad=20 -cp src ServidorPedidos $pol 2
+done > evidencias/buffer.txt 2>&1
+# y la version sin limite
+java -cp src GeneradorPedidos 2000 | java -Xmx64m -Dunidad=20 -cp src ServidorPedidos SIN_LIMITE 2
+```
+
+(Con `-Dunidad=20` cada pieza tarda 20 ms en lugar de 200, para que 2000 pedidos terminen en un minuto.)
+
+| Política | Aceptados | Rechazados | Descartados | Ocupación máxima | Tiempo total |
+|:---|:---:|:---:|:---:|:---:|:---:|
+| `BLOQUEAR` | 2000 | 0 | 0 | 50 (100 %) | 60470 ms |
+| `RECHAZAR` | 54 | 1946 | 0 | 50 (100 %) | 1975 ms |
+| `DESCARTAR_VIEJO` | 2000 | 0 | 1946 | 50 (100 %) | 1852 ms |
+| Sin límite (2000 pedidos) | 2000 | 0 | 0 | 1998 | 61007 ms |
+| Sin límite (2,000,000 pedidos, `-Xmx64m`) | 624402 | 0 | 0 | 624315 | truena a los ~29 s |
+
+Con 2000 pedidos la versión sin límite no alcanzó a tronar (los 2000 pedidos caben en 64 MB), así que la volví a correr con 2,000,000: la cola llegó a 624,315 pedidos esperando y la JVM murió con `java.lang.OutOfMemoryError: Java heap space`. Esa es la fuga: nadie saca pedidos tan rápido como entran y la lista nunca deja de crecer.
+
+- **¿Por qué `BLOQUEAR` tarda más y a quién le pasa el problema?** Porque atiende los 2000 pedidos completos, sin tirar ninguno, al ritmo de los trabajadores (60 s). El problema se lo pasa al productor: el generador (el mostrador) se queda bloqueado en `wait()` cada vez que la cola llega a 50 y no puede seguir mandando. Es contrapresión: el que va rápido tiene que ir al paso del lento.
+- **¿Qué le diría al cliente rechazado y qué pasa con el descartado?** Al rechazado: "En este momento tenemos mucha demanda y no pudimos tomar su pedido; por favor intente de nuevo en unos minutos". Al menos sabe que no se registró. El descartado nunca se entera: su pedido ya estaba aceptado, se borra de la cola para meter uno nuevo y él se queda esperando un medicamento que nadie va a surtir.
+- **¿Qué capacidad le pondría en producción?** **50** con `RECHAZAR`. En todas las pruebas la ocupación llegó al 100 % sin importar el tamaño (ver la tabla de abajo): una cola más grande no hace que los trabajadores vayan más rápido, solo hace más larga la espera de los que están adentro. Con el tiempo real (200 ms por pieza, ~3 piezas por pedido, 2 trabajadores) el servidor despacha unos 3 pedidos por segundo, así que 50 en espera son como 15 s de fila. Eso alcanza para aguantar un pico corto (llegan varias recetas juntas) y si se llena es mejor avisar.
+
+### Durante la clase
+
+**Dimensionar el buffer** (`ServidorPedidos RECHAZAR 2 <capacidad>`, 2000 pedidos, `-Dunidad=20`):
+
+| Capacidad | Rechazados | Ocupación máxima | VmRSS máximo | Tiempo |
+|:---:|:---:|:---:|:---:|:---:|
+| 10 | 1984 | 10 (100 %) | 64324 kB | 574 ms |
+| 50 | 1945 | 50 (100 %) | 55580 kB | 1970 ms |
+| 200 | 1796 | 200 (100 %) | 57700 kB | 6567 ms |
+| 1000 | 996 | 1000 (100 %) | 60876 kB | 30592 ms |
+| 5000 | 0 | 1998 (39 %) | 62336 kB | 61123 ms |
+
+Con más capacidad se rechaza menos pero se tarda mucho más: la cola absorbe picos, no arregla que la capacidad de atención sea insuficiente. La memoria casi no cambia aquí porque un `Pedido` es chiquito; el problema real es el tiempo de espera.
+
+**El OOM killer escogiendo víctima:** lancé un `Tragon -Xmx1g` y un `Tragon -Xmx64m`. Al segundo los dos tenían `oom_score` 671 (los dos con ~65 MB); a los 8 s el goloso ya iba en 683 con 205 MB, y el chico ya había muerto solo por su `OutOfMemoryError` antes de que el kernel tuviera que escoger. El puntaje sube con la memoria que ocupa cada proceso, así que el kernel mataría al que más memoria tiene (a menos que le bajes el `oom_score_adj`).
+
+**Shutdown hook que no corre:** si el OOM killer mata a mi servidor es un SIGKILL, así que se pierde todo lo que estaba en la cola y en proceso, igual que en la semana 8 con `kill -9` (ahí fueron 20 de 20 pedidos). Con la cola de 50, en el peor caso serían 50 pedidos en espera más 2 atendiéndose.
+
+### Avance del proyecto
+
+- El servidor quedó con el buffer acotado (`RECHAZAR`, capacidad 50, 2 trabajadores) y la línea del buffer en el resumen del apagado. El rechazo es visible: el pedido queda con estado `RECHAZADO` y se registra el motivo.
+- Quité la estructura sin límite (la cola del planificador ya no se usa por omisión; sigue disponible con `FIFO`/`SJF` para las pruebas de la semana 10).
+- **Qué es una fuga en Java:** memoria que sigue referenciada aunque ya no sirva. El recolector solo libera lo que nadie apunta, entonces una lista que solo crece (como la cola sin límite o la lista de hilos de la semana 8) nunca se libera.
+- **Las dos muertes y sus comandos:** `OutOfMemoryError` (la JVM, código 1, queda en el log) contra OOM killer (el kernel, código 137, `Killed`, se ve en `dmesg`).
+- **Política elegida:** `RECHAZAR`, porque a un cliente de farmacia hay que decirle la verdad al momento.
+- **Capacidad final:** 50 (tabla de dimensionamiento arriba).
+
+---
+

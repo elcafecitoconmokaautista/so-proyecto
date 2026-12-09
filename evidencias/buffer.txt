@@ -1,0 +1,31 @@
+===== BLOQUEAR =====
+[16:19:08.655] Resumen final:
+[16:19:08.655]   Pedidos recibidos:  2000
+[16:19:08.655]   Ventas confirmadas: 31
+[16:19:08.655]   Tiempo total:       60470 ms
+[16:19:08.656]   Buffer: capacidad=50 politica=BLOQUEAR aceptados=2000 rechazados=0 descartados=0 ocupacion_maxima=50 (100%)
+===== RECHAZAR =====
+[16:19:10.737] Resumen final:
+[16:19:10.737]   Pedidos recibidos:  2000
+[16:19:10.737]   Ventas confirmadas: 27
+[16:19:10.738]   Tiempo total:       1975 ms
+[16:19:10.738]   Buffer: capacidad=50 politica=RECHAZAR aceptados=54 rechazados=1946 descartados=0 ocupacion_maxima=50 (100%)
+===== DESCARTAR_VIEJO =====
+[16:19:12.671] Resumen final:
+[16:19:12.671]   Pedidos recibidos:  2000
+[16:19:12.672]   Ventas confirmadas: 30
+[16:19:12.672]   Tiempo total:       1852 ms
+[16:19:12.673]   Buffer: capacidad=50 politica=DESCARTAR_VIEJO aceptados=2000 rechazados=0 descartados=1946 ocupacion_maxima=50 (100%)
+===== SIN_LIMITE (-Xmx64m, 2000 pedidos) =====
+[16:20:13.790] Resumen final:
+[16:20:13.790]   Pedidos recibidos:  2000
+[16:20:13.790]   Ventas confirmadas: 34
+[16:20:13.792]   Tiempo total:       61007 ms
+[16:20:13.793]   Buffer: capacidad=SIN_LIMITE politica=SIN_LIMITE aceptados=2000 rechazados=0 descartados=0 ocupacion_maxima=1998
+
+===== SIN_LIMITE (-Xmx64m, 2000000 pedidos) =====
+java.lang.OutOfMemoryError: Java heap space
+java.lang.OutOfMemoryError: Java heap space
+[16:20:45.829] Resumen final:
+[16:20:45.832]   Pedidos recibidos:  624402
+[16:20:45.835]   Buffer: capacidad=SIN_LIMITE politica=SIN_LIMITE aceptados=624402 rechazados=0 descartados=0 ocupacion_maxima=624315

@@ -4,7 +4,7 @@
 import java.util.ArrayList;
 import java.util.List;
 
-public class PlanificadorPedidos {
+public class PlanificadorPedidos implements ColaPedidos {
 
     public enum Politica { FIFO, SJF }
 
@@ -56,6 +56,16 @@ public class PlanificadorPedidos {
             masPerjudicado = elegido;
         }
         return elegido;
+    }
+
+    // Para usarlo como ColaPedidos desde el servidor (semana 12)
+    @Override public boolean ofrecer(Pedido p) { encolar(p); return true; }
+    @Override public Pedido tomar() throws InterruptedException { return siguiente(); }
+    @Override public int tamano() { return pendientes(); }
+    @Override public synchronized String resumen() {
+        return String.format("politica=%s%s atendidos=%d espera_promedio=%.2f ms espera_maxima=%d ms%s",
+                politica, divisor > 0 ? " envejecimiento=/" + divisor : "", atendidos, esperaPromedio(),
+                esperaMaxima, masPerjudicado != null ? " (pedido " + masPerjudicado + ")" : "");
     }
 
     private double tamanoEfectivo(Pedido p, long ahora) {

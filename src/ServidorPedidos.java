@@ -3,14 +3,17 @@
 //   S8     apagado ordenado con shutdown hook, generador como hijo por tuberia, FIFO
 //   S10    pool fijo de trabajadores que sacan pedidos del planificador (FIFO o SJF)
 //   S11    catalogo en memoria (HashMap) y reporte de heap al arrancar, al cargar y al apagar
+//   S12    buffer ACOTADO con politica de desbordamiento (por omision RECHAZAR, 2 trabajadores, capacidad 50)
 //
 // Uso:
-//   java GeneradorPedidos 50 | java ServidorPedidos FIFO
-//   java GeneradorPedidos 50 | java ServidorPedidos SJF
-//   java GeneradorPedidos 60 gigante | java ServidorPedidos SJF 1000   -> SJF con envejecimiento (divisor en ms)
-//   java ServidorPedidos FIFO --generador 20      -> lanza al generador como hijo
-//   java ServidorPedidos FIFO --fifo datos/cajero.pipe
-// Opciones -D: trabajadores=2, unidad=200 (ms por pieza)
+//   java GeneradorPedidos 50 | java ServidorPedidos                     -> RECHAZAR, 2 trabajadores, capacidad 50
+//   java GeneradorPedidos 2000 | java ServidorPedidos BLOQUEAR 2 50     -> politica, trabajadores, capacidad
+//   java GeneradorPedidos 2000 | java ServidorPedidos SIN_LIMITE 2      -> cola sin tope (para ver la fuga)
+//   java GeneradorPedidos 50 | java ServidorPedidos FIFO               -> planificador de la semana 10 (sin limite)
+//   java GeneradorPedidos 60 gigante | java ServidorPedidos SJF 100    -> SJF con envejecimiento (divisor en ms)
+//   java ServidorPedidos RECHAZAR 2 50 --generador 20                  -> lanza al generador como hijo
+//   java ServidorPedidos --fifo datos/cajero.pipe
+// Opciones -D: unidad=200 (ms por pieza), trabajadores=2 (solo para FIFO/SJF)
 import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
@@ -27,7 +30,6 @@ public class ServidorPedidos {
 
     static final String NEGOCIO = "FarmaciaYa";
 
-    static final int TRABAJADORES = Integer.getInteger("trabajadores", 2);
     static final long UNIDAD_MS = Long.getLong("unidad", 200L);   // 200 ms por pieza: pedidos cortos y largos
     static final DateTimeFormatter HORA = DateTimeFormatter.ofPattern("HH:mm:ss.SSS");
 
@@ -35,32 +37,43 @@ public class ServidorPedidos {
     static final AtomicInteger recibidos = new AtomicInteger();
     static final AtomicInteger enProceso = new AtomicInteger();
     static final List<Thread> trabajadores = new ArrayList<>();
-    static PlanificadorPedidos planificador;
+    static ColaPedidos cola;
 
     static volatile boolean apagando = false;
+    static final long INICIO = System.currentTimeMillis();
 
     public static void main(String[] args) throws Exception {
 
-        PlanificadorPedidos.Politica politica = PlanificadorPedidos.Politica.FIFO;
-        long divisor = 0;
+        // argumentos antes de --generador / --fifo
+        List<String> op = new ArrayList<>();
         int i = 0;
-        if (args.length > i && !args[i].startsWith("--")) {
-            politica = PlanificadorPedidos.Politica.valueOf(args[i].toUpperCase());
-            i++;
+        while (i < args.length && !args[i].startsWith("--")) op.add(args[i++]);
+
+        String politica = op.size() > 0 ? op.get(0).toUpperCase() : "RECHAZAR";
+        int numTrabajadores;
+        if (politica.equals("FIFO") || politica.equals("SJF")) {
+            long divisor = op.size() > 1 ? Long.parseLong(op.get(1)) : 0;
+            cola = new PlanificadorPedidos(PlanificadorPedidos.Politica.valueOf(politica), divisor);
+            numTrabajadores = Integer.getInteger("trabajadores", 2);
+        } else {
+            numTrabajadores = op.size() > 1 ? Integer.parseInt(op.get(1)) : 2;
+            int capacidad = op.size() > 2 ? Integer.parseInt(op.get(2)) : 50;
+            BufferPedidos.Politica p = BufferPedidos.Politica.RECHAZAR;
+            if (politica.equals("SIN_LIMITE")) {
+                capacidad = Integer.MAX_VALUE;
+                p = BufferPedidos.Politica.BLOQUEAR;   // nunca se llena, asi que nunca bloquea
+            } else {
+                p = BufferPedidos.Politica.valueOf(politica);
+            }
+            cola = new BufferPedidos(capacidad, p);
         }
-        if (args.length > i && !args[i].startsWith("--")) {
-            divisor = Long.parseLong(args[i]);
-            i++;
-        }
-        planificador = new PlanificadorPedidos(politica, divisor);
 
         registrar("Servidor de " + NEGOCIO + " listo. PID " + ProcessHandle.current().pid()
-                + " | Politica: " + politica + (divisor > 0 ? " con envejecimiento /" + divisor : "")
-                + " | Trabajadores: " + TRABAJADORES);
+                + " | Trabajadores: " + numTrabajadores + " | Cola: " + cola.resumen());
         registrar(GestorInventario.memoria("al arrancar"));
         cargarCatalogo();
         registrar(GestorInventario.memoria("con el catalogo cargado"));
-        iniciarTrabajadores();
+        iniciarTrabajadores(numTrabajadores);
 
         // Se ejecuta con SIGINT, SIGTERM y System.exit(). NO con SIGKILL.
         Runtime.getRuntime().addShutdownHook(new Thread(ServidorPedidos::apagadoOrdenado, "apagado"));
@@ -81,13 +94,13 @@ public class ServidorPedidos {
 
     // ---------- trabajadores ----------
 
-    static void iniciarTrabajadores() {
-        for (int n = 1; n <= TRABAJADORES; n++) {
+    static void iniciarTrabajadores(int cuantos) {
+        for (int n = 1; n <= cuantos; n++) {
             Thread t = new Thread(() -> {
                 while (true) {
                     Pedido p;
                     try {
-                        p = planificador.siguiente();     // se duerme si no hay pedidos
+                        p = cola.tomar();     // se duerme si no hay pedidos
                     } catch (InterruptedException e) {
                         return;
                     }
@@ -134,7 +147,15 @@ public class ServidorPedidos {
             }
             Pedido p = Pedido.desdeLinea(linea);
             recibidos.incrementAndGet();
-            planificador.encolar(p);
+            try {
+                if (!cola.ofrecer(p)) {
+                    p.setEstado("RECHAZADO");
+                    registrar("RECHAZADO por saturacion: " + p + " (la cola esta llena, intente en un momento)");
+                }
+            } catch (InterruptedException e) {
+                Thread.currentThread().interrupt();
+                return false;
+            }
         }
         return false;
     }
@@ -168,7 +189,7 @@ public class ServidorPedidos {
 
     static void esperarCola(long limiteMs) {
         long fin = limiteMs == Long.MAX_VALUE ? Long.MAX_VALUE : System.currentTimeMillis() + limiteMs;
-        while ((planificador.pendientes() > 0 || enProceso.get() > 0) && System.currentTimeMillis() < fin) {
+        while ((cola.tamano() > 0 || enProceso.get() > 0) && System.currentTimeMillis() < fin) {
             try { Thread.sleep(20); } catch (InterruptedException e) { return; }
         }
     }
@@ -178,18 +199,22 @@ public class ServidorPedidos {
         registrar("Apagando: no se aceptan pedidos nuevos.");
         esperarCola(10_000);   // tope de 10 s: un hook lento es un servidor que no se apaga
 
-        Pedido peor = planificador.getMasPerjudicado();
         registrar("Resumen final:");
-        registrar("  Politica:           " + planificador.getPolitica()
-                + (planificador.getDivisor() > 0 ? " (envejecimiento /" + planificador.getDivisor() + ")" : ""));
         registrar("  Pedidos recibidos:  " + recibidos.get());
-        registrar("  Pedidos atendidos:  " + planificador.getAtendidos());
-        registrar("  Sin atender:        " + planificador.pendientes());
+        registrar("  Sin atender:        " + cola.tamano());
         registrar("  Ventas confirmadas: " + inventario.getVentasConfirmadas());
-        registrar("  Ventas rechazadas:  " + inventario.getVentasRechazadas());
-        registrar(String.format("  Espera promedio:    %.2f ms", planificador.esperaPromedio()));
-        registrar("  Espera maxima:      " + planificador.getEsperaMaxima() + " ms"
-                + (peor != null ? "  (pedido " + peor + ")" : ""));
+        registrar("  Ventas rechazadas (sin existencia): " + inventario.getVentasRechazadas());
+        registrar("  Tiempo total:       " + (System.currentTimeMillis() - INICIO) + " ms");
+        if (cola instanceof PlanificadorPedidos pl) {
+            Pedido peor = pl.getMasPerjudicado();
+            registrar("  Politica:           " + pl.getPolitica()
+                    + (pl.getDivisor() > 0 ? " (envejecimiento /" + pl.getDivisor() + ")" : ""));
+            registrar(String.format("  Espera promedio:    %.2f ms", pl.esperaPromedio()));
+            registrar("  Espera maxima:      " + pl.getEsperaMaxima() + " ms"
+                    + (peor != null ? "  (pedido " + peor + ")" : ""));
+        } else {
+            registrar("  Buffer: " + cola.resumen());
+        }
         for (String l : inventario.resumen()) registrar(l);
         registrar(GestorInventario.memoria("al apagar"));
         registrar("Servidor apagado ordenadamente.");
