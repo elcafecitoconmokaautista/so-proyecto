@@ -1,0 +1,11 @@
+========================================
+              FarmaciaYa
+     Recibo de venta - folio 1
+========================================
+Fecha:       2026-12-09 16:27:36
+Producto:    metformina
+Cantidad:    5
+P. unitario: $48.40
+Total:       $242.00
+----------------------------------------
+Gracias por su compra. Conserve su ticket.

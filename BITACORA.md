@@ -1038,3 +1038,139 @@ Con más capacidad se rechaza menos pero se tarda mucho más: la cola absorbe pi
 
 ---
 
+## Semana 13 - Entrada/salida y llamadas al sistema
+
+### Antes de la clase - Bloque 1
+
+**1. El log vacío de la semana 2**
+
+Hay dos niveles de buffer entre mi `println` y el disco:
+
+- **Buffer de la aplicación:** vive en la memoria de mi proceso (por ejemplo un `BufferedWriter` de 8 KB). Mientras los datos están ahí, el kernel ni sabe que existen, así que ningún otro proceso (`cat`, `tail`, `git add`) los puede ver. Se vacía con `flush()`, `close()` o cuando se llena.
+- **Caché del kernel:** cuando el programa hace la llamada al sistema `write`, los datos pasan a la caché de páginas del kernel. Desde ese momento cualquier proceso que lea el archivo ya los ve, aunque todavía no estén físicamente en el disco (eso pasa después, o con `fsync`).
+
+Entonces si un archivo se ve vacío mientras el programa corre, las líneas están en el primer nivel, el buffer de la aplicación: todavía no se ha hecho el `write`. En mi `evidencias/servidor.txt` de la semana 2 eso fue lo que pasó: se subió con 0 bytes porque lo agregué antes de que hubiera algo escrito.
+
+Algo que me sorprendió al revisar con `strace`: en Java, `System.out.println` hace el `write` en cada línea aunque la salida vaya a un archivo (37 líneas de log = 37 `write(1, ...)`), porque `System.out` tiene autoflush. Donde sí lo pude reproducir fue con mi propio `BufferedWriter` del log de pedidos (bloque 2): corriendo con `-Dflushlog=false`, a mitad de la corrida `datos/pedidos.log` tenía **0 bytes** aunque ya había 9 recibos escritos, y al apagar (que hace `close()`) aparecieron las 10 líneas de golpe.
+
+**2. Descriptores de archivo de mi servidor**
+
+`ulimit -n` → 20000 descriptores como máximo por proceso.
+
+```text
+$ java -cp src ServidorPedidos < <(sleep 6) > /tmp/srv13.log 2>&1 &
+$ ls -l /proc/26534/fd
+lr-x------ 1 root root 64 Dec  9 16:25 0 -> pipe:[15069]
+l-wx------ 1 root root 64 Dec  9 16:25 1 -> /tmp/srv13.log
+l-wx------ 1 root root 64 Dec  9 16:25 2 -> /tmp/srv13.log
+lr-x------ 1 root root 64 Dec  9 16:25 3 -> /usr/lib/jvm/java-21-openjdk-amd64/lib/modules
+l-wx------ 1 root root 64 Dec  9 16:25 4 -> /home/jafed/so-proyecto/datos/pedidos.log
+lr-x------ 1 root root 64 Dec  9 16:25 63 -> pipe:[15069]
+```
+
+- **0** (`stdin`): la tubería que viene del `<(sleep 6)`.
+- **1** (`stdout`): redirigida a `/tmp/srv13.log` (permiso `w`).
+- **2** (`stderr`): el mismo archivo, porque `2>&1` significa "haz que el 2 apunte a donde ya apunta el 1".
+- **3:** el archivo `modules` de la JVM, abierto de solo lectura para cargar las clases del JDK.
+- **4:** mi `datos/pedidos.log`, que el `GestorArchivos` abre al arrancar en modo append y deja abierto toda la vida del servidor.
+- **63:** es la misma tubería del 0 (`pipe:[15069]`); la abrió bash para el `<( )` y el proceso la heredó.
+
+Los recibos no aparecen porque cada uno se abre, se escribe y se cierra en el momento.
+
+**3. Decisión de buffering por tipo de dato**
+
+| Qué escribe mi servidor | ¿Se puede perder si se apaga la máquina? | ¿Buffer o flush? |
+|:---|:---|:---|
+| El log de actividad (`System.out`) | Sí. Si se pierden las últimas líneas de traza no pasa nada con el negocio. | Buffer está bien (en Java de todos modos sale por línea). |
+| El recibo de una venta | No. El cliente se lleva su comprobante y yo necesito poder aclarar cobros. | Se escribe completo y se cierra en el momento (`Files.writeString`). |
+| El descuento del inventario / registro de lo vendido | No. Si se pierde, las existencias del día no cuadran. | Flush inmediato: `pedidos.log` hace `flush()` en cada línea. |
+
+### Antes de la clase - Bloque 2 (recibos con strace)
+
+Hice `src/GestorArchivos.java`:
+
+- El constructor crea `datos/recibos/` con `Files.createDirectories` y abre `datos/pedidos.log` en modo append con un `BufferedWriter` que se queda abierto.
+- `escribirRecibo(Pedido, precio)` escribe `datos/recibos/recibo-<id>.txt` con encabezado de la farmacia, fecha y hora, producto, cantidad, precio unitario y total.
+- `registrarPedido(Pedido, atendido)` escribe `fecha;id;producto;cantidad;ATENDIDO|RECHAZADO`.
+- `cerrar()` hace `flush()` y `close()`; lo llamo desde el shutdown hook después de vaciar la cola.
+
+En el servidor: se crea al arrancar, cada venta confirmada escribe su recibo, todos los pedidos (incluso los rechazados por saturación) van al log, y respeté el orden de candados de la semana 7: `vender()` suelta el candado del inventario antes de que se pida el de `GestorArchivos`, nunca se tienen los dos.
+
+Ejemplo de `datos/recibos/recibo-2.txt`:
+
+```text
+========================================
+              FarmaciaYa
+     Recibo de venta - folio 2
+========================================
+Fecha:       2026-12-09 16:27:35
+Producto:    salbutamol
+Cantidad:    4
+P. unitario: $96.00
+Total:       $384.00
+----------------------------------------
+Gracias por su compra. Conserve su ticket.
+```
+
+```bash
+cd src && strace -f -e trace=openat,read,write,close java Vacio 2>&1 | wc -l    # 247 lineas sin hacer nada
+cd ..
+strace -f -e trace=openat,write,close -o evidencias/strace.txt \
+  java -cp src ServidorPedidos < <(java -cp src GeneradorPedidos 5)
+wc -l evidencias/strace.txt                  # 278
+grep -c "recibo-" evidencias/strace.txt      # 5
+grep "write(1," evidencias/strace.txt | wc -l   # 38
+```
+
+(En `evidencias/strace.txt` dejé la parte desde que el servidor abre el catálogo; lo de antes es la JVM arrancando. `Vacio.java` es un `main` vacío y aun así hace 247 llamadas solo para que arranque la JVM.)
+
+**Las tres líneas de un recibo:**
+
+```text
+27166 openat(AT_FDCWD, "datos/recibos/recibo-1.txt", O_WRONLY|O_CREAT|O_TRUNC, 0666) = 5
+27166 write(5, "================================"..., 335) = 335
+27166 close(5)                          = 0
+```
+
+- `27166` es el hilo (trabajador) que hizo la llamada; con `-f` strace sigue a todos los hilos.
+- `openat(...) = 5`: abre el archivo para escritura, creándolo si no existe (`O_CREAT`) y vaciándolo si ya existía (`O_TRUNC`), con permisos `0666` (menos la umask). El kernel le da el descriptor **5** (el 0-4 ya estaban ocupados).
+- `write(5, ..., 335) = 335`: manda los 335 bytes del recibo al descriptor 5 en una sola llamada, y el kernel confirma que aceptó los 335.
+- `close(5) = 0`: suelta el descriptor; el 0 significa que todo salió bien.
+
+**Cuántos `write` para 5 pedidos:** 58 en total. 38 fueron al descriptor 1 (las líneas de mi log en pantalla), 5 a los recibos (uno por recibo), 5 al `pedidos.log` (uno por pedido, por el `flush`), 2 más al descriptor 4 que hizo la JVM al arrancar antes de que yo lo usara y 8 de un byte `\0` al descriptor 6, que es una tubería interna de la JVM (no la abrí yo). O sea: la salida a pantalla es la que más llamadas hace, mucho más que los recibos.
+
+**El `flush` del log:** decidí hacer `flush()` en cada línea de `pedidos.log`. Cuesta una llamada `write` por pedido, pero si se cae el servidor o se va la luz no pierdo el registro de lo que ya se vendió, y además se puede seguir con `tail -f datos/pedidos.log`. El riesgo de no hacerlo es perder hasta 8 KB (como 180 pedidos) que se quedan en el buffer de Java, como se vio con `-Dflushlog=false`. El riesgo que queda con mi decisión es más chico: el dato llega a la caché del kernel pero no hago `fsync`, así que un apagón justo en ese instante todavía podría perder la última línea.
+
+**Una llamada `futex`** (corrí aparte con `strace -f -e trace=futex`, salieron 4214):
+
+```text
+26957 futex(0x7f64e4263df8, FUTEX_WAIT_BITSET_PRIVATE|FUTEX_CLOCK_REALTIME, 0, NULL, FUTEX_BITSET_MATCH_ANY <unfinished ...>
+26955 futex(0x7f64eba7a7bc, FUTEX_WAKE_PRIVATE, 2147483647) = 0
+```
+
+`futex` es la llamada que usan por debajo `synchronized`, `wait()` y `notifyAll()` (semana 6): `FUTEX_WAIT` es un hilo que se duerme esperando un candado o un `wait()` (por ejemplo un trabajador con la cola vacía), y `FUTEX_WAKE` es otro hilo despertándolo (el `notifyAll()` cuando entra un pedido). Solo se va al kernel cuando de verdad hay que dormir o despertar a alguien; si el candado está libre se resuelve sin llamada al sistema.
+
+### Bloque extra - Contar llamadas
+
+`strace -f -c -e trace=write` con 2000 pedidos (`-Dunidad=1`, `BLOQUEAR 2 50`, mismo archivo de pedidos para las dos):
+
+| | A: flush en cada línea | B: buffer de 8 KB sin flush |
+|:---|:---:|:---:|
+| Llamadas `write` (todo el proceso) | 6070 | 4082 |
+| Tiempo dentro de `write` | 66.9 ms | 43.8 ms |
+| Tiempo total | 4328 ms | 4191 ms |
+| Bytes por `write` en el log | ~47 (una línea) | ~8 KB (94890 bytes en ~12 llamadas) |
+
+La diferencia son casi exactamente las 2000 líneas del log (6070 - 4082 = 1988). La llamada al sistema es cara por la cantidad, no por el tamaño: escribir 8 KB cuesta casi lo mismo que escribir 47 bytes. Aun así, en mi servidor el costo total es chico (23 ms en 2000 pedidos), por eso me quedé con el flush en cada línea. No hice la medición de `fsync`; para los recibos no lo pondría (con que estén en la caché del kernel me basta para un ticket), pero si fuera el corte de caja del día sí.
+
+### Avance del proyecto
+
+- El servidor escribe un recibo por cada venta confirmada en `datos/recibos/` y registra todos los pedidos en `datos/pedidos.log`. En el repo dejé solo `recibo-1`, `2` y `3` de ejemplo (el resto está en `.gitignore`).
+- Todos los recursos se cierran: cada recibo se abre y se cierra en el momento y el log se cierra en el shutdown hook. Lo comprobé con carga: con 300 pedidos el servidor tuvo **6 descriptores** abiertos a los 1, 3 y 5 segundos, no crece.
+- El log de pedidos funciona con `tail -f` porque hace `flush()` en cada línea (de las tres formas, escogí arreglarlo en el código porque no depende de cómo lo arranque).
+- **Qué es una syscall:** mi programa no puede tocar el disco directamente. Pone los argumentos en registros, ejecuta una instrucción especial (trap) que cambia el CPU a modo kernel, el kernel revisa permisos y hace la operación con el hardware, deja el resultado (por ejemplo los bytes escritos o un descriptor) y regresa a modo usuario. Ese cambio de modo es lo caro.
+- **Descriptores 0, 1, 2 y `2>&1`:** 0 es la entrada, 1 la salida y 2 los errores; `2>&1` hace que el 2 apunte al mismo lugar que el 1 (por eso en `/proc/PID/fd` los dos van a `/tmp/srv13.log`).
+- **Conteo de un recibo:** 3 llamadas (`openat`, `write`, `close`).
+
+---
+

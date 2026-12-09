@@ -1,0 +1,11 @@
+========================================
+              FarmaciaYa
+     Recibo de venta - folio 2
+========================================
+Fecha:       2026-12-09 16:27:35
+Producto:    salbutamol
+Cantidad:    4
+P. unitario: $96.00
+Total:       $384.00
+----------------------------------------
+Gracias por su compra. Conserve su ticket.

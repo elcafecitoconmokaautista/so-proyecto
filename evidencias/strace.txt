@@ -1,0 +1,95 @@
+# strace -f -e trace=openat,write,close -o evidencias/strace.txt java -cp src ServidorPedidos < <(java -cp src GeneradorPedidos 5)
+# Traza completa: 278 lineas. Aqui dejo desde que el servidor abre el catalogo (lo de antes es la JVM arrancando: modulos, /proc, /sys).
+27138 openat(AT_FDCWD, "datos/catalogo.txt", O_RDONLY) = 4
+27138 openat(AT_FDCWD, "/usr/lib/jvm/java-21-openjdk-amd64/lib/libnet.so", O_RDONLY|O_CLOEXEC) = 5
+27138 close(5)                          = 0
+27138 close(5)                          = 0
+27138 close(5)                          = 0
+27138 close(4)                          = 0
+27138 openat(AT_FDCWD, "/home/jafed/so-proyecto/src/Producto.class", O_RDONLY) = 4
+27138 close(4)                          = 0
+27138 write(1, "Catalogo cargado: 8 productos en"..., 39) = 39
+27138 write(1, "[16:27:35.040] Catalogo cargado "..., 57) = 57
+27138 write(1, "[16:27:35.040] [MEM] con el cata"..., 80) = 80
+27138 openat(AT_FDCWD, "/home/jafed/so-proyecto/src/GestorArchivos.class", O_RDONLY) = 4
+27138 close(4)                          = 0
+27138 openat(AT_FDCWD, "datos/pedidos.log", O_WRONLY|O_CREAT|O_APPEND, 0666) = 4
+27138 write(1, "[16:27:35.048] Escribe pedidos c"..., 85) = 85
+27138 openat(AT_FDCWD, "/home/jafed/so-proyecto/src/Pedido.class", O_RDONLY) = 5
+27138 close(5)                          = 0
+27138 write(1, "[16:27:35.049] Ignorada (no es u"..., 74) = 74
+27138 write(1, "[16:27:35.050] Ignorada (no es u"..., 61) = 61
+27138 write(1, "[16:27:35.050] Fin de la entrada"..., 70) = 70
+27166 write(1, "[16:27:35.061] trabajador-1 empi"..., 65) = 65
+27167 write(1, "[16:27:35.062] trabajador-2 empi"..., 65) = 65
+27167 openat(AT_FDCWD, "datos/recibos/recibo-2.txt", O_WRONLY|O_CREAT|O_TRUNC, 0666) = 5
+27167 write(5, "================================"..., 335) = 335
+27167 close(5)                          = 0
+27167 write(4, "2026-12-09 16:27:35;2;salbutamol"..., 44) = 44
+27167 write(1, "[16:27:35.908] trabajador-2 term"..., 101) = 101
+27167 write(1, "[16:27:35.910] trabajador-2 empi"..., 66) = 66
+27166 openat(AT_FDCWD, "datos/recibos/recibo-1.txt", O_WRONLY|O_CREAT|O_TRUNC, 0666) = 5
+27166 write(5, "================================"..., 335) = 335
+27166 close(5)                          = 0
+27166 write(4, "2026-12-09 16:27:36;1;metformina"..., 44) = 44
+27166 write(1, "[16:27:36.064] trabajador-1 term"..., 101) = 101
+27166 write(1, "[16:27:36.065] trabajador-1 empi"..., 68) = 68
+27166 openat(AT_FDCWD, "datos/recibos/recibo-4.txt", O_WRONLY|O_CREAT|O_TRUNC, 0666) = 5
+27166 write(5, "================================"..., 335) = 335
+27166 close(5)                          = 0
+27166 write(4, "2026-12-09 16:27:36;4;loratadina"..., 44) = 44
+27166 write(1, "[16:27:36.671] trabajador-1 term"..., 101) = 101
+27166 write(1, "[16:27:36.671] trabajador-1 empi"..., 68) = 68
+27167 openat(AT_FDCWD, "datos/recibos/recibo-3.txt", O_WRONLY|O_CREAT|O_TRUNC, 0666) = 5
+27167 write(5, "================================"..., 334) = 334
+27167 close(5)                          = 0
+27167 write(4, "2026-12-09 16:27:36;3;naproxeno;"..., 43) = 43
+27167 write(1, "[16:27:36.714] trabajador-2 term"..., 100) = 100
+27166 openat(AT_FDCWD, "datos/recibos/recibo-5.txt", O_WRONLY|O_CREAT|O_TRUNC, 0666) = 5
+27166 write(5, "================================"..., 335) = 335
+27166 close(5)                          = 0
+27166 write(4, "2026-12-09 16:27:37;5;loratadina"..., 44) = 44
+27166 write(1, "[16:27:37.675] trabajador-1 term"..., 101) = 101
+27168 write(1, "[16:27:37.695] Apagando: no se a"..., 55) = 55
+27168 write(1, "[16:27:37.695] Resumen final:\n", 30) = 30
+27168 write(1, "[16:27:37.696]   Pedidos recibid"..., 39) = 39
+27168 write(1, "[16:27:37.696]   Sin atender:   "..., 39) = 39
+27168 write(1, "[16:27:37.696]   Ventas confirma"..., 39) = 39
+27168 write(1, "[16:27:37.696]   Ventas rechazad"..., 55) = 55
+27168 write(1, "[16:27:37.697]   Tiempo total:  "..., 45) = 45
+27168 openat(AT_FDCWD, "/home/jafed/so-proyecto/src/PlanificadorPedidos.class", O_RDONLY) = 5
+27168 close(5)                          = 0
+27168 write(1, "[16:27:37.698]   Buffer: capacid"..., 120) = 120
+27168 write(1, "[16:27:37.702]   amoxicilina  in"..., 80) = 80
+27168 write(1, "[16:27:37.702]   ibuprofeno   in"..., 80) = 80
+27168 write(1, "[16:27:37.702]   loratadina   in"..., 80) = 80
+27168 write(1, "[16:27:37.702]   metformina   in"..., 80) = 80
+27168 write(1, "[16:27:37.702]   naproxeno    in"..., 80) = 80
+27168 write(1, "[16:27:37.703]   omeprazol    in"..., 80) = 80
+27168 write(1, "[16:27:37.703]   paracetamol  in"..., 80) = 80
+27168 write(1, "[16:27:37.703]   salbutamol   in"..., 80) = 80
+27168 write(1, "[16:27:37.703] [MEM] al apagar: "..., 66) = 66
+27168 close(4)                          = 0
+27168 write(1, "[16:27:37.703] Archivos cerrados"..., 34) = 34
+27168 write(1, "[16:27:37.703] Servidor apagado "..., 47) = 47
+27168 +++ exited with 0 +++
+27155 +++ exited with 0 +++
+27153 +++ exited with 0 +++
+27154 +++ exited with 0 +++
+27150 +++ exited with 0 +++
+27159 +++ exited with 0 +++
+27167 +++ exited with 0 +++
+27162 +++ exited with 0 +++
+27161 +++ exited with 0 +++
+27152 +++ exited with 0 +++
+27149 +++ exited with 0 +++
+27166 +++ exited with 0 +++
+27160 +++ exited with 0 +++
+27158 +++ exited with 0 +++
+27138 +++ exited with 0 +++
+27164 +++ exited with 0 +++
+27163 +++ exited with 0 +++
+27157 +++ exited with 0 +++
+27165 +++ exited with 0 +++
+27156 +++ exited with 0 +++
+27131 +++ exited with 0 +++

@@ -1,0 +1,11 @@
+========================================
+              FarmaciaYa
+     Recibo de venta - folio 3
+========================================
+Fecha:       2026-12-09 16:27:36
+Producto:    naproxeno
+Cantidad:    4
+P. unitario: $36.75
+Total:       $147.00
+----------------------------------------
+Gracias por su compra. Conserve su ticket.

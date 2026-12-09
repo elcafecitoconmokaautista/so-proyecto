@@ -4,6 +4,7 @@
 //   S10    pool fijo de trabajadores que sacan pedidos del planificador (FIFO o SJF)
 //   S11    catalogo en memoria (HashMap) y reporte de heap al arrancar, al cargar y al apagar
 //   S12    buffer ACOTADO con politica de desbordamiento (por omision RECHAZAR, 2 trabajadores, capacidad 50)
+//   S13    recibo por venta en datos/recibos/ y log de pedidos en datos/pedidos.log (GestorArchivos)
 //
 // Uso:
 //   java GeneradorPedidos 50 | java ServidorPedidos                     -> RECHAZAR, 2 trabajadores, capacidad 50
@@ -38,6 +39,7 @@ public class ServidorPedidos {
     static final AtomicInteger enProceso = new AtomicInteger();
     static final List<Thread> trabajadores = new ArrayList<>();
     static ColaPedidos cola;
+    static GestorArchivos archivos;
 
     static volatile boolean apagando = false;
     static final long INICIO = System.currentTimeMillis();
@@ -71,8 +73,9 @@ public class ServidorPedidos {
         registrar("Servidor de " + NEGOCIO + " listo. PID " + ProcessHandle.current().pid()
                 + " | Trabajadores: " + numTrabajadores + " | Cola: " + cola.resumen());
         registrar(GestorInventario.memoria("al arrancar"));
-        cargarCatalogo();
+        String datos = cargarCatalogo();
         registrar(GestorInventario.memoria("con el catalogo cargado"));
+        archivos = new GestorArchivos(datos);
         iniciarTrabajadores(numTrabajadores);
 
         // Se ejecuta con SIGINT, SIGTERM y System.exit(). NO con SIGKILL.
@@ -130,6 +133,13 @@ public class ServidorPedidos {
         }
         boolean ok = inventario.vender(pedido.getProducto(), pedido.getCantidad());
         pedido.setEstado(ok ? "CONFIRMADO" : "RECHAZADO");
+        // Orden de candados (semana 7): vender() ya solto el del INVENTARIO antes de pedir el de ARCHIVOS
+        try {
+            if (ok) archivos.escribirRecibo(pedido, inventario.precio(pedido.getProducto()));
+            archivos.registrarPedido(pedido, ok);
+        } catch (IOException e) {
+            registrar(hilo + " no pude escribir el recibo/log: " + e.getMessage());
+        }
         registrar(hilo + " termino " + pedido.detalle());
     }
 
@@ -151,6 +161,7 @@ public class ServidorPedidos {
                 if (!cola.ofrecer(p)) {
                     p.setEstado("RECHAZADO");
                     registrar("RECHAZADO por saturacion: " + p + " (la cola esta llena, intente en un momento)");
+                    archivos.registrarPedido(p, false);
                 }
             } catch (InterruptedException e) {
                 Thread.currentThread().interrupt();
@@ -217,18 +228,26 @@ public class ServidorPedidos {
         }
         for (String l : inventario.resumen()) registrar(l);
         registrar(GestorInventario.memoria("al apagar"));
+        try {
+            archivos.cerrar();   // flush y close del log
+            registrar("Archivos cerrados.");
+        } catch (IOException | NullPointerException e) {
+            registrar("No pude cerrar los archivos: " + e);
+        }
         registrar("Servidor apagado ordenadamente.");
     }
 
     // ---------- utilidades ----------
 
-    static void cargarCatalogo() {
-        for (String ruta : new String[] {"datos/catalogo.txt", "../datos/catalogo.txt"}) {
+    // Devuelve la carpeta de datos que encontro (se corre desde la raiz o desde src/)
+    static String cargarCatalogo() {
+        for (String carpeta : new String[] {"datos", "../datos"}) {
+            String ruta = carpeta + "/catalogo.txt";
             if (Files.exists(Paths.get(ruta))) {
                 try {
                     inventario.cargarDesde(ruta);
                     registrar("Catalogo cargado desde " + ruta);
-                    return;
+                    return carpeta;
                 } catch (IOException | RuntimeException e) {
                     registrar("No pude leer " + ruta + ": " + e);
                 }
@@ -237,6 +256,7 @@ public class ServidorPedidos {
         registrar("AVISO: no encontre datos/catalogo.txt, uso un catalogo de emergencia");
         inventario.agregar("paracetamol", 15);
         inventario.agregar("ibuprofeno", 12);
+        return "datos";
     }
 
     static void registrar(String mensaje) {
