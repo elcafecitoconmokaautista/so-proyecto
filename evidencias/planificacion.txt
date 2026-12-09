@@ -1,0 +1,252 @@
+===== FIFO =====
+[16:09:31.677] Servidor de FarmaciaYa listo. PID 21625 | Politica: FIFO | Trabajadores: 2
+[16:09:31.695] Catalogo cargado desde datos/catalogo.txt
+[16:09:31.700] Escribe pedidos con el formato ID;PRODUCTO;CANTIDAD ('salir' termina)
+[16:09:31.702] Ignorada (no es un pedido): Generador arrancado, PID 21624
+[16:09:31.711] Ignorada (no es un pedido): Generador termina
+[16:09:31.711] Fin de la entrada. Esperando a que se vacie la cola...
+[16:09:31.720] trabajador-1 empieza 1;omeprazol;3 (espero 0 ms)
+[16:09:31.722] trabajador-2 empieza 2;amoxicilina;1 (espero 0 ms)
+[16:09:31.930] trabajador-2 termino Pedido[id=2, producto=amoxicilina, cantidad=1, estado=CONFIRMADO]
+[16:09:31.931] trabajador-2 empieza 3;omeprazol;3 (espero 225 ms)
+[16:09:32.322] trabajador-1 termino Pedido[id=1, producto=omeprazol, cantidad=3, estado=CONFIRMADO]
+[16:09:32.322] trabajador-1 empieza 4;loratadina;3 (espero 616 ms)
+[16:09:32.532] trabajador-2 termino Pedido[id=3, producto=omeprazol, cantidad=3, estado=CONFIRMADO]
+[16:09:32.533] trabajador-2 empieza 5;amoxicilina;1 (espero 826 ms)
+[16:09:32.734] trabajador-2 termino Pedido[id=5, producto=amoxicilina, cantidad=1, estado=CONFIRMADO]
+[16:09:32.734] trabajador-2 empieza 6;ibuprofeno;1 (espero 1028 ms)
+[16:09:32.924] trabajador-1 termino Pedido[id=4, producto=loratadina, cantidad=3, estado=CONFIRMADO]
+[16:09:32.924] trabajador-1 empieza 7;loratadina;2 (espero 1218 ms)
+[16:09:32.936] trabajador-2 termino Pedido[id=6, producto=ibuprofeno, cantidad=1, estado=CONFIRMADO]
+[16:09:32.936] trabajador-2 empieza 8;salbutamol;2 (espero 1230 ms)
+[16:09:33.325] trabajador-1 termino Pedido[id=7, producto=loratadina, cantidad=2, estado=CONFIRMADO]
+[16:09:33.325] trabajador-1 empieza 9;loratadina;5 (espero 1619 ms)
+[16:09:33.338] trabajador-2 termino Pedido[id=8, producto=salbutamol, cantidad=2, estado=CONFIRMADO]
+[16:09:33.338] trabajador-2 empieza 10;omeprazol;1 (espero 1632 ms)
+[16:09:33.539] trabajador-2 termino Pedido[id=10, producto=omeprazol, cantidad=1, estado=CONFIRMADO]
+[16:09:33.539] trabajador-2 empieza 11;omeprazol;5 (espero 1833 ms)
+[16:09:34.327] trabajador-1 termino Pedido[id=9, producto=loratadina, cantidad=5, estado=CONFIRMADO]
+[16:09:34.327] trabajador-1 empieza 12;ibuprofeno;4 (espero 2621 ms)
+[16:09:34.540] trabajador-2 termino Pedido[id=11, producto=omeprazol, cantidad=5, estado=RECHAZADO]
+[16:09:34.540] trabajador-2 empieza 13;metformina;1 (espero 2834 ms)
+[16:09:34.741] trabajador-2 termino Pedido[id=13, producto=metformina, cantidad=1, estado=CONFIRMADO]
+[16:09:34.742] trabajador-2 empieza 14;paracetamol;5 (espero 3036 ms)
+[16:09:35.129] trabajador-1 termino Pedido[id=12, producto=ibuprofeno, cantidad=4, estado=CONFIRMADO]
+[16:09:35.129] trabajador-1 empieza 15;naproxeno;4 (espero 3422 ms)
+[16:09:35.744] trabajador-2 termino Pedido[id=14, producto=paracetamol, cantidad=5, estado=CONFIRMADO]
+[16:09:35.744] trabajador-2 empieza 16;salbutamol;3 (espero 4037 ms)
+[16:09:35.930] trabajador-1 termino Pedido[id=15, producto=naproxeno, cantidad=4, estado=CONFIRMADO]
+[16:09:35.931] trabajador-1 empieza 17;naproxeno;4 (espero 4224 ms)
+[16:09:36.346] trabajador-2 termino Pedido[id=16, producto=salbutamol, cantidad=3, estado=CONFIRMADO]
+[16:09:36.346] trabajador-2 empieza 18;loratadina;3 (espero 4639 ms)
+[16:09:36.732] trabajador-1 termino Pedido[id=17, producto=naproxeno, cantidad=4, estado=CONFIRMADO]
+[16:09:36.732] trabajador-1 empieza 19;metformina;2 (espero 5025 ms)
+[16:09:36.946] trabajador-2 termino Pedido[id=18, producto=loratadina, cantidad=3, estado=RECHAZADO]
+[16:09:36.946] trabajador-2 empieza 20;metformina;4 (espero 5239 ms)
+[16:09:37.134] trabajador-1 termino Pedido[id=19, producto=metformina, cantidad=2, estado=CONFIRMADO]
+[16:09:37.134] trabajador-1 empieza 21;ibuprofeno;1 (espero 5427 ms)
+[16:09:37.336] trabajador-1 termino Pedido[id=21, producto=ibuprofeno, cantidad=1, estado=CONFIRMADO]
+[16:09:37.336] trabajador-1 empieza 22;ibuprofeno;5 (espero 5629 ms)
+[16:09:37.748] trabajador-2 termino Pedido[id=20, producto=metformina, cantidad=4, estado=CONFIRMADO]
+[16:09:37.748] trabajador-2 empieza 23;loratadina;4 (espero 6041 ms)
+[16:09:38.338] trabajador-1 termino Pedido[id=22, producto=ibuprofeno, cantidad=5, estado=CONFIRMADO]
+[16:09:38.338] trabajador-1 empieza 24;omeprazol;1 (espero 6631 ms)
+[16:09:38.539] trabajador-1 termino Pedido[id=24, producto=omeprazol, cantidad=1, estado=CONFIRMADO]
+[16:09:38.540] trabajador-1 empieza 25;naproxeno;5 (espero 6833 ms)
+[16:09:38.549] trabajador-2 termino Pedido[id=23, producto=loratadina, cantidad=4, estado=RECHAZADO]
+[16:09:38.549] trabajador-2 empieza 26;salbutamol;3 (espero 6842 ms)
+[16:09:39.150] trabajador-2 termino Pedido[id=26, producto=salbutamol, cantidad=3, estado=RECHAZADO]
+[16:09:39.150] trabajador-2 empieza 27;paracetamol;5 (espero 7443 ms)
+[16:09:39.540] trabajador-1 termino Pedido[id=25, producto=naproxeno, cantidad=5, estado=RECHAZADO]
+[16:09:39.540] trabajador-1 empieza 28;naproxeno;4 (espero 7833 ms)
+[16:09:40.151] trabajador-2 termino Pedido[id=27, producto=paracetamol, cantidad=5, estado=CONFIRMADO]
+[16:09:40.152] trabajador-2 empieza 29;ibuprofeno;4 (espero 8444 ms)
+[16:09:40.340] trabajador-1 termino Pedido[id=28, producto=naproxeno, cantidad=4, estado=RECHAZADO]
+[16:09:40.341] trabajador-1 empieza 30;amoxicilina;2 (espero 8633 ms)
+[16:09:40.742] trabajador-1 termino Pedido[id=30, producto=amoxicilina, cantidad=2, estado=CONFIRMADO]
+[16:09:40.743] trabajador-1 empieza 31;paracetamol;3 (espero 9035 ms)
+[16:09:40.952] trabajador-2 termino Pedido[id=29, producto=ibuprofeno, cantidad=4, estado=RECHAZADO]
+[16:09:40.952] trabajador-2 empieza 32;salbutamol;3 (espero 9244 ms)
+[16:09:41.344] trabajador-1 termino Pedido[id=31, producto=paracetamol, cantidad=3, estado=CONFIRMADO]
+[16:09:41.344] trabajador-1 empieza 33;omeprazol;2 (espero 9636 ms)
+[16:09:41.552] trabajador-2 termino Pedido[id=32, producto=salbutamol, cantidad=3, estado=RECHAZADO]
+[16:09:41.553] trabajador-2 empieza 34;ibuprofeno;4 (espero 9844 ms)
+[16:09:41.745] trabajador-1 termino Pedido[id=33, producto=omeprazol, cantidad=2, estado=RECHAZADO]
+[16:09:41.745] trabajador-1 empieza 35;amoxicilina;1 (espero 10037 ms)
+[16:09:41.946] trabajador-1 termino Pedido[id=35, producto=amoxicilina, cantidad=1, estado=CONFIRMADO]
+[16:09:41.946] trabajador-1 empieza 36;paracetamol;5 (espero 10236 ms)
+[16:09:42.353] trabajador-2 termino Pedido[id=34, producto=ibuprofeno, cantidad=4, estado=RECHAZADO]
+[16:09:42.353] trabajador-2 empieza 37;amoxicilina;1 (espero 10643 ms)
+[16:09:42.555] trabajador-2 termino Pedido[id=37, producto=amoxicilina, cantidad=1, estado=CONFIRMADO]
+[16:09:42.555] trabajador-2 empieza 38;salbutamol;5 (espero 10845 ms)
+[16:09:42.947] trabajador-1 termino Pedido[id=36, producto=paracetamol, cantidad=5, estado=RECHAZADO]
+[16:09:42.947] trabajador-1 empieza 39;paracetamol;2 (espero 11237 ms)
+[16:09:43.348] trabajador-1 termino Pedido[id=39, producto=paracetamol, cantidad=2, estado=CONFIRMADO]
+[16:09:43.349] trabajador-1 empieza 40;amoxicilina;3 (espero 11639 ms)
+[16:09:43.555] trabajador-2 termino Pedido[id=38, producto=salbutamol, cantidad=5, estado=RECHAZADO]
+[16:09:43.555] trabajador-2 empieza 41;loratadina;1 (espero 11845 ms)
+[16:09:43.756] trabajador-2 termino Pedido[id=41, producto=loratadina, cantidad=1, estado=RECHAZADO]
+[16:09:43.756] trabajador-2 empieza 42;paracetamol;3 (espero 12046 ms)
+[16:09:43.949] trabajador-1 termino Pedido[id=40, producto=amoxicilina, cantidad=3, estado=RECHAZADO]
+[16:09:43.949] trabajador-1 empieza 43;ibuprofeno;1 (espero 12239 ms)
+[16:09:44.151] trabajador-1 termino Pedido[id=43, producto=ibuprofeno, cantidad=1, estado=CONFIRMADO]
+[16:09:44.151] trabajador-1 empieza 44;metformina;1 (espero 12441 ms)
+[16:09:44.352] trabajador-1 termino Pedido[id=44, producto=metformina, cantidad=1, estado=CONFIRMADO]
+[16:09:44.352] trabajador-1 empieza 45;paracetamol;1 (espero 12642 ms)
+[16:09:44.356] trabajador-2 termino Pedido[id=42, producto=paracetamol, cantidad=3, estado=RECHAZADO]
+[16:09:44.357] trabajador-2 empieza 46;omeprazol;1 (espero 12647 ms)
+[16:09:44.553] trabajador-1 termino Pedido[id=45, producto=paracetamol, cantidad=1, estado=RECHAZADO]
+[16:09:44.553] trabajador-1 empieza 47;loratadina;2 (espero 12843 ms)
+[16:09:44.558] trabajador-2 termino Pedido[id=46, producto=omeprazol, cantidad=1, estado=CONFIRMADO]
+[16:09:44.558] trabajador-2 empieza 48;amoxicilina;2 (espero 12848 ms)
+[16:09:44.953] trabajador-1 termino Pedido[id=47, producto=loratadina, cantidad=2, estado=RECHAZADO]
+[16:09:44.953] trabajador-1 empieza 49;paracetamol;5 (espero 13242 ms)
+[16:09:44.960] trabajador-2 termino Pedido[id=48, producto=amoxicilina, cantidad=2, estado=CONFIRMADO]
+[16:09:44.960] trabajador-2 empieza 50;naproxeno;4 (espero 13249 ms)
+[16:09:45.760] trabajador-2 termino Pedido[id=50, producto=naproxeno, cantidad=4, estado=RECHAZADO]
+[16:09:45.954] trabajador-1 termino Pedido[id=49, producto=paracetamol, cantidad=5, estado=RECHAZADO]
+[16:09:45.962] Apagando: no se aceptan pedidos nuevos.
+[16:09:45.962] Resumen final:
+[16:09:45.962]   Politica:           FIFO
+[16:09:45.962]   Pedidos recibidos:  50
+[16:09:45.962]   Pedidos atendidos:  50
+[16:09:45.962]   Sin atender:        0
+[16:09:45.963]   Ventas confirmadas: 31
+[16:09:45.963]   Ventas rechazadas:  19
+[16:09:45.973]   Espera promedio:    6869.96 ms
+[16:09:45.977]   Espera maxima:      13249 ms  (pedido 50;naproxeno;4)
+[16:09:45.982]   amoxicilina  inicial=8    vendidas=8    final=0    cuadra=true
+[16:09:45.982]   ibuprofeno   inicial=12   vendidas=12   final=0    cuadra=true
+[16:09:45.982]   loratadina   inicial=10   vendidas=10   final=0    cuadra=true
+[16:09:45.982]   metformina   inicial=14   vendidas=8    final=6    cuadra=true
+[16:09:45.982]   naproxeno    inicial=11   vendidas=8    final=3    cuadra=true
+[16:09:45.982]   omeprazol    inicial=9    vendidas=9    final=0    cuadra=true
+[16:09:45.982]   paracetamol  inicial=15   vendidas=15   final=0    cuadra=true
+[16:09:45.982]   salbutamol   inicial=5    vendidas=5    final=0    cuadra=true
+[16:09:45.982] Servidor apagado ordenadamente.
+===== SJF =====
+[16:09:46.142] Servidor de FarmaciaYa listo. PID 21664 | Politica: SJF | Trabajadores: 2
+[16:09:46.151] Catalogo cargado desde datos/catalogo.txt
+[16:09:46.154] Escribe pedidos con el formato ID;PRODUCTO;CANTIDAD ('salir' termina)
+[16:09:46.156] Ignorada (no es un pedido): Generador arrancado, PID 21663
+[16:09:46.164] Ignorada (no es un pedido): Generador termina
+[16:09:46.165] Fin de la entrada. Esperando a que se vacie la cola...
+[16:09:46.168] trabajador-2 empieza 2;metformina;1 (espero 0 ms)
+[16:09:46.168] trabajador-1 empieza 1;naproxeno;1 (espero 0 ms)
+[16:09:46.374] trabajador-2 termino Pedido[id=2, producto=metformina, cantidad=1, estado=CONFIRMADO]
+[16:09:46.374] trabajador-1 termino Pedido[id=1, producto=naproxeno, cantidad=1, estado=CONFIRMADO]
+[16:09:46.374] trabajador-2 empieza 6;naproxeno;1 (espero 214 ms)
+[16:09:46.375] trabajador-1 empieza 9;loratadina;1 (espero 215 ms)
+[16:09:46.576] trabajador-1 termino Pedido[id=9, producto=loratadina, cantidad=1, estado=CONFIRMADO]
+[16:09:46.576] trabajador-1 empieza 10;loratadina;1 (espero 416 ms)
+[16:09:46.577] trabajador-2 termino Pedido[id=6, producto=naproxeno, cantidad=1, estado=CONFIRMADO]
+[16:09:46.577] trabajador-2 empieza 11;metformina;1 (espero 417 ms)
+[16:09:46.778] trabajador-1 termino Pedido[id=10, producto=loratadina, cantidad=1, estado=CONFIRMADO]
+[16:09:46.778] trabajador-1 empieza 13;paracetamol;1 (espero 618 ms)
+[16:09:46.779] trabajador-2 termino Pedido[id=11, producto=metformina, cantidad=1, estado=CONFIRMADO]
+[16:09:46.779] trabajador-2 empieza 14;omeprazol;1 (espero 619 ms)
+[16:09:46.980] trabajador-1 termino Pedido[id=13, producto=paracetamol, cantidad=1, estado=CONFIRMADO]
+[16:09:46.980] trabajador-1 empieza 15;amoxicilina;1 (espero 820 ms)
+[16:09:46.981] trabajador-2 termino Pedido[id=14, producto=omeprazol, cantidad=1, estado=CONFIRMADO]
+[16:09:46.981] trabajador-2 empieza 16;metformina;1 (espero 820 ms)
+[16:09:47.182] trabajador-1 termino Pedido[id=15, producto=amoxicilina, cantidad=1, estado=CONFIRMADO]
+[16:09:47.182] trabajador-1 empieza 17;metformina;1 (espero 1021 ms)
+[16:09:47.183] trabajador-2 termino Pedido[id=16, producto=metformina, cantidad=1, estado=CONFIRMADO]
+[16:09:47.183] trabajador-2 empieza 27;naproxeno;1 (espero 1022 ms)
+[16:09:47.384] trabajador-1 termino Pedido[id=17, producto=metformina, cantidad=1, estado=CONFIRMADO]
+[16:09:47.384] trabajador-1 empieza 30;ibuprofeno;1 (espero 1223 ms)
+[16:09:47.385] trabajador-2 termino Pedido[id=27, producto=naproxeno, cantidad=1, estado=CONFIRMADO]
+[16:09:47.385] trabajador-2 empieza 31;omeprazol;1 (espero 1222 ms)
+[16:09:47.586] trabajador-1 termino Pedido[id=30, producto=ibuprofeno, cantidad=1, estado=CONFIRMADO]
+[16:09:47.586] trabajador-1 empieza 34;salbutamol;1 (espero 1422 ms)
+[16:09:47.587] trabajador-2 termino Pedido[id=31, producto=omeprazol, cantidad=1, estado=CONFIRMADO]
+[16:09:47.588] trabajador-2 empieza 46;naproxeno;1 (espero 1424 ms)
+[16:09:47.788] trabajador-1 termino Pedido[id=34, producto=salbutamol, cantidad=1, estado=CONFIRMADO]
+[16:09:47.788] trabajador-1 empieza 8;salbutamol;2 (espero 1628 ms)
+[16:09:47.789] trabajador-2 termino Pedido[id=46, producto=naproxeno, cantidad=1, estado=CONFIRMADO]
+[16:09:47.789] trabajador-2 empieza 22;amoxicilina;2 (espero 1628 ms)
+[16:09:48.190] trabajador-1 termino Pedido[id=8, producto=salbutamol, cantidad=2, estado=CONFIRMADO]
+[16:09:48.190] trabajador-1 empieza 23;paracetamol;2 (espero 2029 ms)
+[16:09:48.191] trabajador-2 termino Pedido[id=22, producto=amoxicilina, cantidad=2, estado=CONFIRMADO]
+[16:09:48.191] trabajador-2 empieza 26;naproxeno;2 (espero 2030 ms)
+[16:09:48.591] trabajador-1 termino Pedido[id=23, producto=paracetamol, cantidad=2, estado=CONFIRMADO]
+[16:09:48.592] trabajador-1 empieza 36;paracetamol;2 (espero 2428 ms)
+[16:09:48.593] trabajador-2 termino Pedido[id=26, producto=naproxeno, cantidad=2, estado=CONFIRMADO]
+[16:09:48.593] trabajador-2 empieza 39;paracetamol;2 (espero 2429 ms)
+[16:09:48.993] trabajador-1 termino Pedido[id=36, producto=paracetamol, cantidad=2, estado=CONFIRMADO]
+[16:09:48.993] trabajador-1 empieza 40;naproxeno;2 (espero 2829 ms)
+[16:09:48.994] trabajador-2 termino Pedido[id=39, producto=paracetamol, cantidad=2, estado=CONFIRMADO]
+[16:09:48.994] trabajador-2 empieza 41;ibuprofeno;2 (espero 2830 ms)
+[16:09:49.395] trabajador-1 termino Pedido[id=40, producto=naproxeno, cantidad=2, estado=CONFIRMADO]
+[16:09:49.395] trabajador-1 empieza 44;salbutamol;2 (espero 3231 ms)
+[16:09:49.396] trabajador-2 termino Pedido[id=41, producto=ibuprofeno, cantidad=2, estado=CONFIRMADO]
+[16:09:49.396] trabajador-2 empieza 48;ibuprofeno;2 (espero 3232 ms)
+[16:09:49.796] trabajador-1 termino Pedido[id=44, producto=salbutamol, cantidad=2, estado=CONFIRMADO]
+[16:09:49.797] trabajador-1 empieza 4;paracetamol;3 (espero 3637 ms)
+[16:09:49.798] trabajador-2 termino Pedido[id=48, producto=ibuprofeno, cantidad=2, estado=CONFIRMADO]
+[16:09:49.798] trabajador-2 empieza 18;paracetamol;3 (espero 3637 ms)
+[16:09:50.398] trabajador-1 termino Pedido[id=4, producto=paracetamol, cantidad=3, estado=CONFIRMADO]
+[16:09:50.398] trabajador-1 empieza 21;naproxeno;3 (espero 4237 ms)
+[16:09:50.399] trabajador-2 termino Pedido[id=18, producto=paracetamol, cantidad=3, estado=CONFIRMADO]
+[16:09:50.400] trabajador-2 empieza 25;loratadina;3 (espero 4239 ms)
+[16:09:51.000] trabajador-1 termino Pedido[id=21, producto=naproxeno, cantidad=3, estado=CONFIRMADO]
+[16:09:51.000] trabajador-1 empieza 29;naproxeno;3 (espero 4839 ms)
+[16:09:51.001] trabajador-2 termino Pedido[id=25, producto=loratadina, cantidad=3, estado=CONFIRMADO]
+[16:09:51.002] trabajador-2 empieza 32;naproxeno;3 (espero 4838 ms)
+[16:09:51.601] trabajador-1 termino Pedido[id=29, producto=naproxeno, cantidad=3, estado=RECHAZADO]
+[16:09:51.601] trabajador-1 empieza 33;loratadina;3 (espero 5437 ms)
+[16:09:51.602] trabajador-2 termino Pedido[id=32, producto=naproxeno, cantidad=3, estado=RECHAZADO]
+[16:09:51.602] trabajador-2 empieza 38;salbutamol;3 (espero 5438 ms)
+[16:09:52.202] trabajador-1 termino Pedido[id=33, producto=loratadina, cantidad=3, estado=CONFIRMADO]
+[16:09:52.202] trabajador-2 termino Pedido[id=38, producto=salbutamol, cantidad=3, estado=RECHAZADO]
+[16:09:52.203] trabajador-2 empieza 5;omeprazol;4 (espero 6043 ms)
+[16:09:52.203] trabajador-1 empieza 43;loratadina;3 (espero 6039 ms)
+[16:09:52.804] trabajador-1 termino Pedido[id=43, producto=loratadina, cantidad=3, estado=RECHAZADO]
+[16:09:52.804] trabajador-1 empieza 12;metformina;4 (espero 6644 ms)
+[16:09:53.004] trabajador-2 termino Pedido[id=5, producto=omeprazol, cantidad=4, estado=CONFIRMADO]
+[16:09:53.005] trabajador-2 empieza 19;paracetamol;4 (espero 6843 ms)
+[16:09:53.605] trabajador-1 termino Pedido[id=12, producto=metformina, cantidad=4, estado=CONFIRMADO]
+[16:09:53.606] trabajador-1 empieza 28;naproxeno;4 (espero 7445 ms)
+[16:09:53.805] trabajador-2 termino Pedido[id=19, producto=paracetamol, cantidad=4, estado=RECHAZADO]
+[16:09:53.805] trabajador-2 empieza 37;loratadina;4 (espero 7641 ms)
+[16:09:54.406] trabajador-1 termino Pedido[id=28, producto=naproxeno, cantidad=4, estado=RECHAZADO]
+[16:09:54.406] trabajador-1 empieza 47;amoxicilina;4 (espero 8242 ms)
+[16:09:54.606] trabajador-2 termino Pedido[id=37, producto=loratadina, cantidad=4, estado=RECHAZADO]
+[16:09:54.608] trabajador-2 empieza 49;metformina;4 (espero 8443 ms)
+[16:09:55.208] trabajador-1 termino Pedido[id=47, producto=amoxicilina, cantidad=4, estado=CONFIRMADO]
+[16:09:55.208] trabajador-1 empieza 3;metformina;5 (espero 9048 ms)
+[16:09:55.409] trabajador-2 termino Pedido[id=49, producto=metformina, cantidad=4, estado=CONFIRMADO]
+[16:09:55.409] trabajador-2 empieza 7;metformina;5 (espero 9249 ms)
+[16:09:56.208] trabajador-1 termino Pedido[id=3, producto=metformina, cantidad=5, estado=RECHAZADO]
+[16:09:56.209] trabajador-1 empieza 20;naproxeno;5 (espero 10048 ms)
+[16:09:56.410] trabajador-2 termino Pedido[id=7, producto=metformina, cantidad=5, estado=RECHAZADO]
+[16:09:56.410] trabajador-2 empieza 24;paracetamol;5 (espero 10249 ms)
+[16:09:57.209] trabajador-1 termino Pedido[id=20, producto=naproxeno, cantidad=5, estado=RECHAZADO]
+[16:09:57.209] trabajador-1 empieza 35;amoxicilina;5 (espero 11045 ms)
+[16:09:57.410] trabajador-2 termino Pedido[id=24, producto=paracetamol, cantidad=5, estado=RECHAZADO]
+[16:09:57.410] trabajador-2 empieza 42;loratadina;5 (espero 11246 ms)
+[16:09:58.209] trabajador-1 termino Pedido[id=35, producto=amoxicilina, cantidad=5, estado=RECHAZADO]
+[16:09:58.210] trabajador-1 empieza 45;metformina;5 (espero 12045 ms)
+[16:09:58.411] trabajador-2 termino Pedido[id=42, producto=loratadina, cantidad=5, estado=RECHAZADO]
+[16:09:58.411] trabajador-2 empieza 50;loratadina;5 (espero 12247 ms)
+[16:09:59.210] trabajador-1 termino Pedido[id=45, producto=metformina, cantidad=5, estado=RECHAZADO]
+[16:09:59.411] trabajador-2 termino Pedido[id=50, producto=loratadina, cantidad=5, estado=RECHAZADO]
+[16:09:59.421] Apagando: no se aceptan pedidos nuevos.
+[16:09:59.422] Resumen final:
+[16:09:59.422]   Politica:           SJF
+[16:09:59.422]   Pedidos recibidos:  50
+[16:09:59.422]   Pedidos atendidos:  50
+[16:09:59.423]   Sin atender:        0
+[16:09:59.423]   Ventas confirmadas: 35
+[16:09:59.423]   Ventas rechazadas:  15
+[16:09:59.435]   Espera promedio:    4291.70 ms
+[16:09:59.442]   Espera maxima:      12247 ms  (pedido 50;loratadina;5)
+[16:09:59.443]   amoxicilina  inicial=8    vendidas=7    final=1    cuadra=true
+[16:09:59.443]   ibuprofeno   inicial=12   vendidas=5    final=7    cuadra=true
+[16:09:59.443]   loratadina   inicial=10   vendidas=8    final=2    cuadra=true
+[16:09:59.443]   metformina   inicial=14   vendidas=12   final=2    cuadra=true
+[16:09:59.443]   naproxeno    inicial=11   vendidas=11   final=0    cuadra=true
+[16:09:59.443]   omeprazol    inicial=9    vendidas=6    final=3    cuadra=true
+[16:09:59.443]   paracetamol  inicial=15   vendidas=13   final=2    cuadra=true
+[16:09:59.443]   salbutamol   inicial=5    vendidas=5    final=0    cuadra=true
+[16:09:59.443] Servidor apagado ordenadamente.

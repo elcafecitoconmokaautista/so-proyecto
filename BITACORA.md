@@ -667,3 +667,148 @@ El servidor recibió los pedidos de dos `echo` distintos (procesos no emparentad
 
 ---
 
+## Semana 9 - Revisión 1
+
+Semana de revisión (ver `REVISION.md`). Lo que me marcaron: el repositorio se quedó en la semana 3 y la bitácora no tenía estructura. A partir de aquí me puse al corriente con las semanas 4 a 8 (arriba) y reacomodé la bitácora por semanas.
+
+---
+
+## Semana 10 - Planificación
+
+### Antes de la clase - Bloque 1
+
+Ejercicio a mano: P1 = 8, P2 = 2, P3 = 4, P4 = 1, todos llegan en 0.
+
+- **FIFO:** terminan en 8, 10, 14, 15. Espera = 0, 8, 10, 14 → promedio **8**. Retorno promedio (8 + 10 + 14 + 15) / 4 = **11.75**.
+- **SJF:** orden P4, P2, P3, P1; terminan en 1, 3, 7, 15. Espera = 0, 1, 3, 7 → promedio **2.75**. Retorno promedio (1 + 3 + 7 + 15) / 4 = **6.5**.
+- **Round Robin con quantum 2:**
+
+| Tiempo | Corre | Le queda |
+|:---:|:---:|:---|
+| 0 - 2 | P1 | 6 |
+| 2 - 4 | P2 | 0 → termina en 4 |
+| 4 - 6 | P3 | 2 |
+| 6 - 7 | P4 | 0 → termina en 7 |
+| 7 - 9 | P1 | 4 |
+| 9 - 11 | P3 | 0 → termina en 11 |
+| 11 - 13 | P1 | 2 |
+| 13 - 15 | P1 | 0 → termina en 15 |
+
+Espera (retorno - duración): P1 = 15 - 8 = 7, P2 = 4 - 2 = 2, P3 = 11 - 4 = 7, P4 = 7 - 1 = 6 → promedio 22 / 4 = **5.5**. Retorno promedio (15 + 4 + 11 + 7) / 4 = **9.25**.
+
+| Política | Espera promedio | Retorno promedio | Quién sale perjudicado |
+|:---|:---:|:---:|:---|
+| FIFO | 8 | 11.75 | Los cortos que llegan detrás de uno largo (efecto convoy: P2, P3 y P4 esperan a P1) |
+| SJF | 2.75 | 6.5 | Los largos (P1); si siguen llegando cortos pueden no atenderse nunca |
+| Round Robin (q=2) | 5.5 | 9.25 | Los largos (P1 y P3) que se parten en varios turnos, y todos pagan los cambios de contexto |
+
+**Qué política conviene a mi farmacia**
+
+SJF con envejecimiento. La mayoría de los pedidos del mostrador son cortos (una caja de paracetamol, un antigripal) y con FIFO un cliente que solo quiere una caja se queda formado detrás de alguien que está surtiendo una receta grande de 5 medicamentos. Consecuencia concreta: el de la caja de paracetamol espera varios minutos por algo que se cobra en segundos, se desespera y se va a la farmacia de enfrente. El envejecimiento es para que la receta grande no se quede esperando para siempre.
+
+**Cambios de contexto de mi servidor** (100 pedidos con SJF, a los 10 s de arrancar):
+
+```text
+$ grep ctxt /proc/21707/status
+voluntary_ctxt_switches:	102
+nonvoluntary_ctxt_switches:	0
+```
+
+Ese archivo solo cuenta el hilo principal (el que lee la tubería), por eso sumé los de todos los hilos en `/proc/21707/task/*/status`:
+
+```text
+voluntary: 1774  nonvoluntary: 325
+trabajador-1 voluntary_ctxt_switches: 58 nonvoluntary_ctxt_switches: 7
+trabajador-2 voluntary_ctxt_switches: 62 nonvoluntary_ctxt_switches: 16
+```
+
+Mi servidor tiene 1774 cambios voluntarios contra 325 no voluntarios (más o menos 5.5 a 1, y en los trabajadores 120 contra 23). Los voluntarios pasan cuando el hilo suelta el CPU por su cuenta: `Thread.sleep`, `wait()` en el planificador o esperando a leer de la tubería. Los no voluntarios son cuando el kernel se lo quita porque se le acabó el quantum. Casi siempre mis hilos están dormidos esperando, así que es un servidor orientado a E/S, no a CPU. Los no voluntarios que sí hay son sobre todo de la JVM al arrancar (compilador JIT y recolector).
+
+### Antes de la clase - Bloque 2 (planificador en Java)
+
+Hice `src/PlanificadorPedidos.java`: una lista con `encolar()` (agrega y hace `notifyAll()`) y `siguiente()`, que si la cola está vacía hace `wait()` dentro de un `while` y si no, saca el primero (FIFO) o el de menor cantidad (SJF). A `Pedido` le agregué `horaLlegada` (`System.currentTimeMillis()` al crearlo) para medir la espera. El servidor ahora tiene 2 trabajadores fijos que sacan pedidos del planificador, la política se elige con `args[0]` (FIFO por omisión) y atender tarda 200 ms por pieza.
+
+```bash
+{
+  echo "===== FIFO ====="
+  java -cp src GeneradorPedidos 50 | java -cp src ServidorPedidos FIFO
+  echo "===== SJF ====="
+  java -cp src GeneradorPedidos 50 | java -cp src ServidorPedidos SJF
+} > evidencias/planificacion.txt 2>&1
+```
+
+| | FIFO | SJF |
+|:---|:---:|:---:|
+| Espera promedio | 6869.96 ms | 4291.70 ms |
+| Espera máxima | 13249 ms | 12247 ms |
+| Pedido más perjudicado | pedido 50 (naproxeno, cantidad 4) | pedido 50 (loratadina, cantidad 5) |
+
+- **¿Coincide con el cálculo a mano?** Sí en la tendencia: SJF bajó la espera promedio de 6870 a 4292 ms (en el ejercicio de 8 a 2.75). La magnitud es distinta porque aquí hay 2 trabajadores en lugar de un procesador, son 50 pedidos con cantidades al azar de 1 a 5 y en cada corrida el generador da pedidos diferentes.
+- **¿Cuál es el pedido que más esperó con SJF y cuánto?** El 50, de 5 cajas de loratadina, esperó 12.2 s. Es el que sufre la inanición: SJF siempre prefiere a los chicos, entonces los de 5 piezas se quedan al final de la cola mientras haya pedidos más pequeños.
+
+### Bloque extra - Prioridades con nice
+
+Saturé la máquina (tengo 2 núcleos) con 6 copias de `EstadoR`, dos con cada prioridad, y a los 15 s:
+
+```text
+  PID  NI %CPU     TIME CMD
+22043 -10 88.1 00:00:13 java EstadoR
+22044 -10 87.7 00:00:13 java EstadoR
+22045   0  9.6 00:00:01 java EstadoR
+22046   0  9.6 00:00:01 java EstadoR
+22047  19  0.4 00:00:00 java EstadoR
+22048  19  0.2 00:00:00 java EstadoR
+```
+
+| Prioridad (nice) | Tiempo de CPU que obtuvo en 15 s | %CPU |
+|:---:|:---:|:---:|
+| -10 (alta) | 13 s | ~88 % |
+| 0 (normal) | 1 s | ~9.6 % |
+| 19 (baja) | casi 0 | ~0.3 % |
+
+(`EstadoR` espera por reloj 60 s, así que no termina antes; lo que cambia es cuánto CPU le toca.)
+
+- **¿Con la máquina descargada cambia algo el nice?** No. Una sola copia con `nice -n 19` y sin competencia sacó 99.2 %. El nice solo importa cuando hay más procesos listos que núcleos.
+- **¿A qué le pondría nice alto y bajo en producción?** Al respaldo nocturno del inventario le pondría `nice -n 19`: puede tardar más pero no le debe quitar CPU al servidor. Al servidor de pedidos lo dejaría en 0 (o negativo), porque cada milisegundo que espera lo siente el cliente en el mostrador.
+
+### Durante la clase
+
+**La carrera de políticas (los mismos 100 pedidos para las dos):**
+
+| Espera promedio FIFO | Espera promedio SJF | Espera máxima SJF |
+|:---:|:---:|:---:|
+| 16037.53 ms | 11738.91 ms | 31057 ms |
+
+SJF mejora el promedio de todos pero al pedido 100 (5 cajas de naproxeno) le tocó esperar 31 s.
+
+**Inanición provocada** (`java -cp src GeneradorPedidos 60 gigante | java -cp src ServidorPedidos SJF`): el pedido 999 (50 cajas de amoxicilina) esperó **10264 ms** antes de que lo empezaran a atender, mientras se despachaban todos los pedidos de 1 y 2 piezas que iban llegando.
+
+**Envejecimiento** (`... ServidorPedidos SJF <divisor>`; tamaño efectivo = cantidad - espera/divisor):
+
+| Constante | Espera promedio | Espera máxima | Cuándo empezó el 999 |
+|:---|:---:|:---:|:---:|
+| Sin envejecimiento (SJF puro) | 2112.98 ms | 10264 ms | 10264 ms |
+| /1000 (1 punto por segundo) | 2317.51 ms | 10058 ms | 10058 ms |
+| /100 (10 puntos por segundo) | 2122.25 ms | 7857 ms | 7857 ms |
+| /10 (100 puntos por segundo) | 5112.33 ms | 8556 ms | 1426 ms |
+
+Con /1000 casi no se nota porque el 999 necesitaría esperar 50 s para "igualarse" a los chicos. Con /10 el 999 entra casi luego luego, pero se lleva 10 s a un trabajador y a los demás les sube mucho la espera (el promedio pasa de 2.1 a 5.1 s): se parece cada vez más a FIFO. El envejecimiento es una perilla entre SJF y FIFO.
+
+### Avance del proyecto
+
+1. **Qué es el quantum y por qué existe.** Es el tiempo máximo que un proceso puede usar el CPU antes de que el SO se lo quite. Existe gracias a un temporizador de hardware que interrumpe al procesador y le regresa el control al kernel. Sin quantum, un proceso como `EstadoR` (ciclo infinito) se quedaría con el CPU para siempre y nadie podría quitárselo. Es lo que hace posible la planificación expropiativa.
+2. **Las políticas con mis números:**
+
+| Política | Espera promedio | Espera máxima | Quién sale perjudicado |
+|:---|:---:|:---:|:---|
+| FIFO | 6869.96 ms | 13249 ms | Los cortos detrás de uno largo (efecto convoy) |
+| SJF | 4291.70 ms | 12247 ms | Los largos (inanición) |
+| Round Robin | (no la implementé; a mano: 5.5) | | Los largos, por los cambios de contexto |
+
+3. **Inanición:** cuando un trabajo no se atiende nunca (o casi) porque siempre pasan otros antes. La provoqué con el pedido 999 de 50 piezas en medio de una lluvia de pedidos chicos y SJF puro: esperó 10.3 s. La resolví con envejecimiento; con divisor 100 empezó a los 7.9 s y con divisor 10 a los 1.4 s, a costa de subir la espera promedio.
+4. **Relación con el kernel:** mis 2 trabajadores son como los núcleos, la cola del planificador es la cola de listos y `siguiente()` es el planificador que decide quién corre. La diferencia es que el mío no es expropiativo: un pedido que empieza corre hasta terminar; el kernel sí le quita el CPU a mitad por el quantum. El `nice` es el equivalente real de mi envejecimiento: los dos mueven la prioridad para repartir el tiempo.
+
+Para el proyecto dejé **SJF con envejecimiento** como opción (`ServidorPedidos SJF 100`); la explicación está en el README.
+
+---
+
