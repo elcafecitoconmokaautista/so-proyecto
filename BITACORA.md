@@ -463,3 +463,116 @@ Los tiempos son tan chicos que bailan mucho, pero la tendencia sí se ve: la ver
 
 ---
 
+## Semana 7 - Interbloqueo
+
+### Antes de la clase - Bloque 1 (condiciones de Coffman)
+
+**1. Escenario de interbloqueo en mi farmacia**
+
+Recursos: `INVENTARIO` (candado de las existencias) y `LOG` (candado del registro de ventas).
+
+```text
+Hilo A (vender un pedido)                 Hilo B (corte de caja / reporte)
+1. Toma INVENTARIO                        1. Toma LOG
+2. Descuenta las cajas vendidas           2. Escribe el encabezado del reporte
+3. Pide LOG para anotar la venta          3. Pide INVENTARIO para leer existencias
+   -> se queda esperando a B                 -> se queda esperando a A
+```
+
+Ninguno suelta lo que tiene, así que los dos se quedan esperando para siempre. El servidor no truena ni marca error; simplemente los mostradores dejan de recibir respuesta.
+
+**2. Tabla de Coffman**
+
+| Condición | ¿Se cumple? ¿Por qué? |
+|:---|:---|
+| Exclusión mutua | Sí. Cada candado (`synchronized`) solo lo puede tener un hilo a la vez. |
+| Retención y espera | Sí. A se queda con INVENTARIO mientras pide LOG, y B se queda con LOG mientras pide INVENTARIO. |
+| Sin expropiación | Sí. Nadie le puede quitar un monitor a un hilo; solo él lo suelta al salir del bloque. |
+| Espera circular | Sí. A espera a B y B espera a A. |
+
+**3. Orden global de recursos**
+
+1. `INVENTARIO`
+2. `LOG` de ventas
+3. Contadores / estadísticas
+4. Archivo de recibos
+
+Regla: si un hilo necesita varios, los pide siempre en orden creciente (nunca pide el 1 teniendo el 2).
+
+En mi servidor actual solo se toma **un** candado (el del inventario dentro de `vender`; `registrar` no toma ninguno propio), así que hoy no puede trabarse. Lo revisé método por método. El orden queda para cuando agregue los recibos y el log (semana 13).
+
+### Antes de la clase - Bloque 2 (interbloqueo provocado)
+
+`./scripts/s07_deadlock.sh`, que corre `PruebaBloqueo` (dos cajeros que piden los candados en orden cruzado), saca `ps` y `jstack`. El volcado completo quedó en `evidencias/deadlock.txt`.
+
+La salida del programa se queda así y ya no avanza:
+
+```text
+cajero-1: tomo INVENTARIO
+cajero-2: tomo LOG
+cajero-1: quiero LOG
+cajero-2: quiero INVENTARIO
+```
+
+**Las líneas de `jstack` que prueban el ciclo**
+
+```text
+"cajero-1":
+	- waiting to lock <0x00000000a5f18bf8> (a java.lang.Object)
+	- locked <0x00000000a5f18be8> (a java.lang.Object)
+"cajero-2":
+	- waiting to lock <0x00000000a5f18be8> (a java.lang.Object)
+	- locked <0x00000000a5f18bf8> (a java.lang.Object)
+```
+
+- `cajero-1` **tiene** `...be8` (INVENTARIO) y **espera** `...bf8` (LOG).
+- `cajero-2` **tiene** `...bf8` (LOG) y **espera** `...be8` (INVENTARIO).
+- Cruzando los números se cierra el ciclo: cada uno espera justo el que tiene el otro. Arriba de eso `jstack` lo dice directo: `Found one Java-level deadlock`.
+
+**Mi `ps` del proceso trabado y por qué se ve sano** (`evidencias/ps_bloqueado.txt` a los 2 s; lo volví a ver a los 15 s):
+
+```text
+  PID NLWP STAT %CPU %MEM     ELAPSED CMD
+20807   20 Sl    0.6  0.5       00:15 java -cp src PruebaBloqueo
+```
+
+Estado `S` y casi 0 % de CPU, que es exactamente como se ve un servidor sano esperando pedidos. Los hilos trabados están dormidos esperando un monitor, no gastan procesador, no hay excepción ni nada en el log. Con `ps` no se puede saber; hace falta `jstack`.
+
+**Qué condición rompí al arreglarlo:** la **espera circular**. Con `java -cp src PruebaBloqueo ordenado` los dos cajeros piden primero INVENTARIO y luego LOG, y los dos llegan a "tengo los dos". Escogí esa porque las otras tres no se pueden quitar sin romper algo: la exclusión mutua es la que protege el inventario, pedir todo por adelantado (retención y espera) desperdicia recursos y quitarle un candado a la fuerza a un hilo dejaría el inventario a medio actualizar.
+
+### Extra - Orden global vs `tryLock`
+
+`java -cp src PruebaTryLock`:
+
+```text
+cajero-2: no pude, reintento 1
+cajero-1: no pude, reintento 1
+cajero-2: no pude, reintento 2
+cajero-1: tengo los dos
+cajero-2: tengo los dos
+```
+
+| | Orden global | `tryLock` con tiempo límite |
+|:---|:---|:---|
+| Qué hace | Previene: el ciclo no se puede formar | Evita: si no consigue el segundo candado, suelta el primero y reintenta |
+| Costo | Casi nada | Reintentos y esperas |
+| Con código de terceros | No sirve si no controlo en qué orden piden | Sí funciona |
+| Riesgo | Que alguien no respete el orden | Livelock |
+
+**Livelock:** los hilos no están bloqueados, están "trabajando" (toman, fallan, sueltan, reintentan) pero ninguno avanza y sí gastan CPU. Por eso el reintento lleva una espera aleatoria, para que no vuelvan a chocar al mismo tiempo.
+
+### Durante la clase
+
+- `java -cp src PruebaTransferencia` (un candado por producto y transferencias de paracetamol a ibuprofeno y al revés al mismo tiempo) se trabó; lo tuve que cortar con `timeout`. Aquí el orden de los candados lo ponen los datos, no el código. Con `ordenado` (siempre primero el nombre menor con `compareTo`) terminó: `Listo: {ibuprofeno=102, paracetamol=98}`.
+- **Diagnóstico a ciegas:** con el `jstack` de un compañero se buscan los hilos que dicen `waiting to lock`, se anota qué tiene cada uno en `locked` y se cruzan los números. La línea donde está trabado sale en el `at ...(Archivo.java:linea)`; en el mío era `PruebaBloqueo.java:22` para cajero-1 y `:37` para cajero-2.
+- Sobre matar al proceso trabado: en mi prueba con `kill` (SIGTERM) **sí murió**. La JVM recibe la señal en su propio hilo, no en los cajeros, y como `PruebaBloqueo` no tiene shutdown hook que necesite esos candados, termina. Si el hook necesitara el candado del inventario, ahí sí se quedaría trabado y solo quedaría `kill -9`.
+
+### Avance del proyecto
+
+- **Qué es un interbloqueo:** un grupo de hilos donde cada uno espera un recurso que tiene otro del grupo, y por eso ninguno avanza. Necesita las 4 condiciones de Coffman al mismo tiempo.
+- **Cómo se diagnostica:** `ps -o pid,stat,%cpu` (se ve sano, así que no sirve para detectarlo) y luego `jstack PID` buscando `Found one Java-level deadlock` y los `locked` / `waiting to lock`.
+- **Qué condición rompo:** espera circular, con el orden global de arriba.
+- **`ps` trabado vs ocioso:** son iguales (S, ~0 % CPU). La diferencia es que el ocioso responde si le mandas un pedido y el trabado no.
+
+---
+

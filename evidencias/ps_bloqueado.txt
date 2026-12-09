@@ -1,0 +1,2 @@
+  PID NLWP STAT %CPU %MEM     ELAPSED CMD
+20738   20 Sl    3.5  0.5       00:02 java -cp src PruebaBloqueo
