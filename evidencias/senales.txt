@@ -1,0 +1,262 @@
+=== SIGTERM (15) ===
+[16:06:30.358] Servidor de FarmaciaYa listo. PID 21177
+[16:06:30.374] Catalogo cargado desde datos/catalogo.txt
+[16:06:30.375] Escribe pedidos con el formato ID;PRODUCTO;CANTIDAD ('salir' termina)
+[16:06:30.377] Ignorada (no es un pedido): Generador arrancado, PID 21180
+[16:06:30.386] pedido-1 empieza a atender: 1;salbutamol;5
+[16:06:30.390] Recibido el pedido 1. Hilos vivos: 2
+[16:06:30.391] pedido-2 empieza a atender: 2;ibuprofeno;3
+[16:06:30.392] Recibido el pedido 2. Hilos vivos: 3
+[16:06:30.392] Recibido el pedido 3. Hilos vivos: 4
+[16:06:30.392] pedido-3 empieza a atender: 3;naproxeno;1
+[16:06:30.392] Recibido el pedido 4. Hilos vivos: 5
+[16:06:30.392] pedido-4 empieza a atender: 4;salbutamol;2
+[16:06:30.392] Recibido el pedido 5. Hilos vivos: 6
+[16:06:30.393] pedido-5 empieza a atender: 5;ibuprofeno;4
+[16:06:30.393] Recibido el pedido 6. Hilos vivos: 7
+[16:06:30.393] pedido-6 empieza a atender: 6;metformina;2
+[16:06:30.393] Recibido el pedido 7. Hilos vivos: 8
+[16:06:30.393] pedido-7 empieza a atender: 7;salbutamol;5
+[16:06:30.393] pedido-8 empieza a atender: 8;salbutamol;1
+[16:06:30.393] Recibido el pedido 8. Hilos vivos: 9
+[16:06:30.394] pedido-9 empieza a atender: 9;metformina;2
+[16:06:30.394] Recibido el pedido 9. Hilos vivos: 10
+[16:06:30.394] Recibido el pedido 10. Hilos vivos: 11
+[16:06:30.394] pedido-10 empieza a atender: 10;omeprazol;3
+[16:06:30.394] Recibido el pedido 11. Hilos vivos: 12
+[16:06:30.394] pedido-11 empieza a atender: 11;metformina;1
+[16:06:30.394] Recibido el pedido 12. Hilos vivos: 13
+[16:06:30.395] pedido-12 empieza a atender: 12;ibuprofeno;4
+[16:06:30.395] Recibido el pedido 13. Hilos vivos: 14
+[16:06:30.395] pedido-13 empieza a atender: 13;paracetamol;5
+[16:06:30.395] Recibido el pedido 14. Hilos vivos: 15
+[16:06:30.395] Recibido el pedido 15. Hilos vivos: 16
+[16:06:30.395] pedido-14 empieza a atender: 14;loratadina;4
+[16:06:30.395] pedido-15 empieza a atender: 15;ibuprofeno;3
+[16:06:30.395] Recibido el pedido 16. Hilos vivos: 17
+[16:06:30.396] Recibido el pedido 17. Hilos vivos: 18
+[16:06:30.396] pedido-17 empieza a atender: 17;naproxeno;1
+[16:06:30.396] pedido-18 empieza a atender: 18;loratadina;5
+[16:06:30.396] pedido-16 empieza a atender: 16;loratadina;5
+[16:06:30.396] Recibido el pedido 18. Hilos vivos: 19
+[16:06:30.396] pedido-19 empieza a atender: 19;metformina;4
+[16:06:30.396] Recibido el pedido 19. Hilos vivos: 20
+[16:06:30.396] Recibido el pedido 20. Hilos vivos: 21
+[16:06:30.397] Ignorada (no es un pedido): Generador termina
+[16:06:30.397] pedido-20 empieza a atender: 20;omeprazol;4
+[16:06:32.243] Senal de apagado recibida. No se aceptan pedidos nuevos.
+[16:06:32.399] pedido-19 Pedido[id=19, producto=metformina, cantidad=4, estado=CONFIRMADO]
+[16:06:32.399] pedido-6 Pedido[id=6, producto=metformina, cantidad=2, estado=CONFIRMADO]
+[16:06:32.399] pedido-19 termino
+[16:06:32.400] pedido-6 termino
+[16:06:32.400] pedido-1 Pedido[id=1, producto=salbutamol, cantidad=5, estado=CONFIRMADO]
+[16:06:32.400] pedido-1 termino
+[16:06:32.400] pedido-8 Pedido[id=8, producto=salbutamol, cantidad=1, estado=RECHAZADO]
+[16:06:32.400] pedido-8 termino
+[16:06:32.400] pedido-5 Pedido[id=5, producto=ibuprofeno, cantidad=4, estado=CONFIRMADO]
+[16:06:32.400] pedido-5 termino
+[16:06:32.401] pedido-2 Pedido[id=2, producto=ibuprofeno, cantidad=3, estado=CONFIRMADO]
+[16:06:32.401] pedido-4 Pedido[id=4, producto=salbutamol, cantidad=2, estado=RECHAZADO]
+[16:06:32.401] pedido-3 Pedido[id=3, producto=naproxeno, cantidad=1, estado=CONFIRMADO]
+[16:06:32.401] pedido-7 Pedido[id=7, producto=salbutamol, cantidad=5, estado=RECHAZADO]
+[16:06:32.401] pedido-2 termino
+[16:06:32.401] pedido-7 termino
+[16:06:32.401] pedido-3 termino
+[16:06:32.401] pedido-4 termino
+[16:06:32.402] pedido-20 Pedido[id=20, producto=omeprazol, cantidad=4, estado=CONFIRMADO]
+[16:06:32.402] pedido-20 termino
+[16:06:32.404] pedido-18 Pedido[id=18, producto=loratadina, cantidad=5, estado=CONFIRMADO]
+[16:06:32.404] pedido-18 termino
+[16:06:32.405] pedido-16 Pedido[id=16, producto=loratadina, cantidad=5, estado=CONFIRMADO]
+[16:06:32.405] pedido-16 termino
+[16:06:32.406] pedido-17 Pedido[id=17, producto=naproxeno, cantidad=1, estado=CONFIRMADO]
+[16:06:32.406] pedido-17 termino
+[16:06:32.406] pedido-14 Pedido[id=14, producto=loratadina, cantidad=4, estado=RECHAZADO]
+[16:06:32.406] pedido-14 termino
+[16:06:32.407] pedido-15 Pedido[id=15, producto=ibuprofeno, cantidad=3, estado=CONFIRMADO]
+[16:06:32.407] pedido-15 termino
+[16:06:32.407] pedido-12 Pedido[id=12, producto=ibuprofeno, cantidad=4, estado=RECHAZADO]
+[16:06:32.408] pedido-12 termino
+[16:06:32.409] pedido-10 Pedido[id=10, producto=omeprazol, cantidad=3, estado=CONFIRMADO]
+[16:06:32.409] pedido-10 termino
+[16:06:32.410] pedido-9 Pedido[id=9, producto=metformina, cantidad=2, estado=CONFIRMADO]
+[16:06:32.410] pedido-9 termino
+[16:06:32.411] pedido-13 Pedido[id=13, producto=paracetamol, cantidad=5, estado=CONFIRMADO]
+[16:06:32.411] pedido-13 termino
+[16:06:32.412] pedido-11 Pedido[id=11, producto=metformina, cantidad=1, estado=CONFIRMADO]
+[16:06:32.412] pedido-11 termino
+[16:06:32.412] Resumen final:
+[16:06:32.413]   Pedidos recibidos:  20
+[16:06:32.413]   Ventas confirmadas: 15
+[16:06:32.413]   Ventas rechazadas:  5
+[16:06:32.413]   Piezas segun el contador SIN proteger (demo S4/S5): 48
+[16:06:32.429]   amoxicilina  inicial=8    vendidas=0    final=8    cuadra=true
+[16:06:32.430]   ibuprofeno   inicial=12   vendidas=10   final=2    cuadra=true
+[16:06:32.430]   loratadina   inicial=10   vendidas=10   final=0    cuadra=true
+[16:06:32.430]   metformina   inicial=14   vendidas=9    final=5    cuadra=true
+[16:06:32.430]   naproxeno    inicial=11   vendidas=2    final=9    cuadra=true
+[16:06:32.430]   omeprazol    inicial=9    vendidas=7    final=2    cuadra=true
+[16:06:32.430]   paracetamol  inicial=15   vendidas=5    final=10   cuadra=true
+[16:06:32.430]   salbutamol   inicial=5    vendidas=5    final=0    cuadra=true
+[16:06:32.430] Servidor apagado ordenadamente.
+=== SIGINT (2) ===
+[16:06:36.363] Servidor de FarmaciaYa listo. PID 21239
+[16:06:36.383] Catalogo cargado desde datos/catalogo.txt
+[16:06:36.384] Escribe pedidos con el formato ID;PRODUCTO;CANTIDAD ('salir' termina)
+[16:06:36.386] Ignorada (no es un pedido): Generador arrancado, PID 21242
+[16:06:36.390] pedido-1 empieza a atender: 1;ibuprofeno;3
+[16:06:36.398] Recibido el pedido 1. Hilos vivos: 2
+[16:06:36.400] pedido-2 empieza a atender: 2;metformina;1
+[16:06:36.400] Recibido el pedido 2. Hilos vivos: 3
+[16:06:36.400] Recibido el pedido 3. Hilos vivos: 4
+[16:06:36.401] pedido-3 empieza a atender: 3;omeprazol;5
+[16:06:36.402] Recibido el pedido 4. Hilos vivos: 5
+[16:06:36.402] pedido-4 empieza a atender: 4;amoxicilina;2
+[16:06:36.402] Recibido el pedido 5. Hilos vivos: 6
+[16:06:36.402] pedido-5 empieza a atender: 5;naproxeno;4
+[16:06:36.402] Recibido el pedido 6. Hilos vivos: 7
+[16:06:36.404] Recibido el pedido 7. Hilos vivos: 8
+[16:06:36.404] pedido-6 empieza a atender: 6;naproxeno;1
+[16:06:36.405] pedido-7 empieza a atender: 7;paracetamol;3
+[16:06:36.405] Recibido el pedido 8. Hilos vivos: 9
+[16:06:36.405] pedido-8 empieza a atender: 8;ibuprofeno;4
+[16:06:36.405] Recibido el pedido 9. Hilos vivos: 10
+[16:06:36.405] pedido-9 empieza a atender: 9;salbutamol;2
+[16:06:36.405] Recibido el pedido 10. Hilos vivos: 11
+[16:06:36.405] Recibido el pedido 11. Hilos vivos: 12
+[16:06:36.406] Recibido el pedido 12. Hilos vivos: 13
+[16:06:36.406] pedido-10 empieza a atender: 10;ibuprofeno;5
+[16:06:36.406] Recibido el pedido 13. Hilos vivos: 14
+[16:06:36.405] pedido-11 empieza a atender: 11;ibuprofeno;4
+[16:06:36.406] pedido-12 empieza a atender: 12;loratadina;5
+[16:06:36.406] pedido-13 empieza a atender: 13;ibuprofeno;2
+[16:06:36.406] Recibido el pedido 14. Hilos vivos: 15
+[16:06:36.406] pedido-14 empieza a atender: 14;amoxicilina;1
+[16:06:36.407] Recibido el pedido 15. Hilos vivos: 16
+[16:06:36.407] pedido-15 empieza a atender: 15;naproxeno;4
+[16:06:36.407] Recibido el pedido 16. Hilos vivos: 17
+[16:06:36.407] pedido-16 empieza a atender: 16;amoxicilina;3
+[16:06:36.407] Recibido el pedido 17. Hilos vivos: 18
+[16:06:36.407] pedido-17 empieza a atender: 17;metformina;4
+[16:06:36.407] pedido-18 empieza a atender: 18;ibuprofeno;4
+[16:06:36.407] Recibido el pedido 18. Hilos vivos: 19
+[16:06:36.408] Recibido el pedido 19. Hilos vivos: 20
+[16:06:36.408] pedido-19 empieza a atender: 19;metformina;4
+[16:06:36.408] Recibido el pedido 20. Hilos vivos: 21
+[16:06:36.408] pedido-20 empieza a atender: 20;salbutamol;3
+[16:06:36.408] Ignorada (no es un pedido): Generador termina
+[16:06:38.252] Senal de apagado recibida. No se aceptan pedidos nuevos.
+[16:06:38.408] pedido-2 Pedido[id=2, producto=metformina, cantidad=1, estado=CONFIRMADO]
+[16:06:38.409] pedido-2 termino
+[16:06:38.409] pedido-1 Pedido[id=1, producto=ibuprofeno, cantidad=3, estado=CONFIRMADO]
+[16:06:38.410] pedido-1 termino
+[16:06:38.410] pedido-6 Pedido[id=6, producto=naproxeno, cantidad=1, estado=CONFIRMADO]
+[16:06:38.410] pedido-6 termino
+[16:06:38.410] pedido-3 Pedido[id=3, producto=omeprazol, cantidad=5, estado=CONFIRMADO]
+[16:06:38.410] pedido-3 termino
+[16:06:38.410] pedido-5 Pedido[id=5, producto=naproxeno, cantidad=4, estado=CONFIRMADO]
+[16:06:38.410] pedido-5 termino
+[16:06:38.411] pedido-19 Pedido[id=19, producto=metformina, cantidad=4, estado=CONFIRMADO]
+[16:06:38.412] pedido-19 termino
+[16:06:38.413] pedido-7 Pedido[id=7, producto=paracetamol, cantidad=3, estado=CONFIRMADO]
+[16:06:38.413] pedido-7 termino
+[16:06:38.414] pedido-4 Pedido[id=4, producto=amoxicilina, cantidad=2, estado=CONFIRMADO]
+[16:06:38.414] pedido-4 termino
+[16:06:38.415] pedido-20 Pedido[id=20, producto=salbutamol, cantidad=3, estado=CONFIRMADO]
+[16:06:38.415] pedido-20 termino
+[16:06:38.416] pedido-16 Pedido[id=16, producto=amoxicilina, cantidad=3, estado=CONFIRMADO]
+[16:06:38.416] pedido-16 termino
+[16:06:38.417] pedido-14 Pedido[id=14, producto=amoxicilina, cantidad=1, estado=CONFIRMADO]
+[16:06:38.418] pedido-14 termino
+[16:06:38.419] pedido-8 Pedido[id=8, producto=ibuprofeno, cantidad=4, estado=CONFIRMADO]
+[16:06:38.419] pedido-8 termino
+[16:06:38.420] pedido-13 Pedido[id=13, producto=ibuprofeno, cantidad=2, estado=CONFIRMADO]
+[16:06:38.420] pedido-11 Pedido[id=11, producto=ibuprofeno, cantidad=4, estado=RECHAZADO]
+[16:06:38.420] pedido-13 termino
+[16:06:38.420] pedido-11 termino
+[16:06:38.421] pedido-12 Pedido[id=12, producto=loratadina, cantidad=5, estado=CONFIRMADO]
+[16:06:38.421] pedido-12 termino
+[16:06:38.421] pedido-18 Pedido[id=18, producto=ibuprofeno, cantidad=4, estado=RECHAZADO]
+[16:06:38.422] pedido-18 termino
+[16:06:38.422] pedido-17 Pedido[id=17, producto=metformina, cantidad=4, estado=CONFIRMADO]
+[16:06:38.422] pedido-17 termino
+[16:06:38.423] pedido-15 Pedido[id=15, producto=naproxeno, cantidad=4, estado=CONFIRMADO]
+[16:06:38.424] pedido-10 Pedido[id=10, producto=ibuprofeno, cantidad=5, estado=RECHAZADO]
+[16:06:38.424] pedido-10 termino
+[16:06:38.424] pedido-15 termino
+[16:06:38.425] pedido-9 Pedido[id=9, producto=salbutamol, cantidad=2, estado=CONFIRMADO]
+[16:06:38.425] pedido-9 termino
+[16:06:38.426] Resumen final:
+[16:06:38.426]   Pedidos recibidos:  20
+[16:06:38.426]   Ventas confirmadas: 17
+[16:06:38.426]   Ventas rechazadas:  3
+[16:06:38.426]   Piezas segun el contador SIN proteger (demo S4/S5): 51
+[16:06:38.441]   amoxicilina  inicial=8    vendidas=6    final=2    cuadra=true
+[16:06:38.441]   ibuprofeno   inicial=12   vendidas=9    final=3    cuadra=true
+[16:06:38.441]   loratadina   inicial=10   vendidas=5    final=5    cuadra=true
+[16:06:38.441]   metformina   inicial=14   vendidas=9    final=5    cuadra=true
+[16:06:38.441]   naproxeno    inicial=11   vendidas=9    final=2    cuadra=true
+[16:06:38.441]   omeprazol    inicial=9    vendidas=5    final=4    cuadra=true
+[16:06:38.441]   paracetamol  inicial=15   vendidas=3    final=12   cuadra=true
+[16:06:38.441]   salbutamol   inicial=5    vendidas=5    final=0    cuadra=true
+[16:06:38.441] Servidor apagado ordenadamente.
+=== SIGKILL (9) ===
+[16:06:42.378] Servidor de FarmaciaYa listo. PID 21301
+[16:06:42.397] Catalogo cargado desde datos/catalogo.txt
+[16:06:42.397] Escribe pedidos con el formato ID;PRODUCTO;CANTIDAD ('salir' termina)
+[16:06:42.399] Ignorada (no es un pedido): Generador arrancado, PID 21304
+[16:06:42.405] pedido-1 empieza a atender: 1;paracetamol;3
+[16:06:42.406] Recibido el pedido 1. Hilos vivos: 2
+[16:06:42.407] Recibido el pedido 2. Hilos vivos: 3
+[16:06:42.407] pedido-2 empieza a atender: 2;omeprazol;2
+[16:06:42.407] Recibido el pedido 3. Hilos vivos: 4
+[16:06:42.407] pedido-3 empieza a atender: 3;omeprazol;1
+[16:06:42.407] Recibido el pedido 4. Hilos vivos: 5
+[16:06:42.407] pedido-4 empieza a atender: 4;salbutamol;2
+[16:06:42.408] Recibido el pedido 5. Hilos vivos: 6
+[16:06:42.408] Recibido el pedido 6. Hilos vivos: 7
+[16:06:42.408] pedido-6 empieza a atender: 6;salbutamol;4
+[16:06:42.408] pedido-5 empieza a atender: 5;ibuprofeno;1
+[16:06:42.409] pedido-7 empieza a atender: 7;amoxicilina;1
+[16:06:42.408] Recibido el pedido 7. Hilos vivos: 8
+[16:06:42.410] Recibido el pedido 8. Hilos vivos: 9
+[16:06:42.410] pedido-8 empieza a atender: 8;metformina;1
+[16:06:42.410] Recibido el pedido 9. Hilos vivos: 10
+[16:06:42.411] pedido-9 empieza a atender: 9;loratadina;4
+[16:06:42.413] Recibido el pedido 10. Hilos vivos: 11
+[16:06:42.414] pedido-10 empieza a atender: 10;salbutamol;5
+[16:06:42.414] Recibido el pedido 11. Hilos vivos: 12
+[16:06:42.414] pedido-11 empieza a atender: 11;naproxeno;3
+[16:06:42.414] Recibido el pedido 12. Hilos vivos: 13
+[16:06:42.414] pedido-12 empieza a atender: 12;loratadina;4
+[16:06:42.414] Recibido el pedido 13. Hilos vivos: 14
+[16:06:42.414] pedido-13 empieza a atender: 13;ibuprofeno;2
+[16:06:42.415] Recibido el pedido 14. Hilos vivos: 15
+[16:06:42.415] pedido-14 empieza a atender: 14;loratadina;5
+[16:06:42.415] pedido-15 empieza a atender: 15;loratadina;1
+[16:06:42.415] Recibido el pedido 15. Hilos vivos: 16
+[16:06:42.416] Recibido el pedido 16. Hilos vivos: 17
+[16:06:42.416] pedido-16 empieza a atender: 16;ibuprofeno;3
+[16:06:42.416] Recibido el pedido 17. Hilos vivos: 18
+[16:06:42.416] pedido-17 empieza a atender: 17;paracetamol;2
+[16:06:42.416] Recibido el pedido 18. Hilos vivos: 19
+[16:06:42.417] pedido-18 empieza a atender: 18;amoxicilina;3
+[16:06:42.417] Recibido el pedido 19. Hilos vivos: 20
+[16:06:42.417] pedido-19 empieza a atender: 19;salbutamol;3
+[16:06:42.417] Recibido el pedido 20. Hilos vivos: 21
+[16:06:42.417] pedido-20 empieza a atender: 20;paracetamol;1
+[16:06:42.417] Ignorada (no es un pedido): Generador termina
+
+=== SIGINT con el generador como hijo (200 pedidos, -Dpausa_ms=100) ===
+[16:07:00.199] Servidor de FarmaciaYa listo. PID 21413
+[16:07:00.247] Generador lanzado con PID 21432
+[16:07:03.519] Recibido el pedido 33. Hilos vivos: 21
+[16:07:03.618] Senal de apagado recibida. No se aceptan pedidos nuevos.
+[16:07:03.619] Recibido el pedido 34. Hilos vivos: 22
+[16:07:03.620] pedido-34 empieza a atender: 34;omeprazol;3
+[16:07:03.631] El generador termino con codigo 143
+[16:07:05.520] Resumen final:
+[16:07:05.521]   Pedidos recibidos:  34
+[16:07:05.521]   Ventas confirmadas: 24
+[16:07:05.521]   Ventas rechazadas:  9
+[16:07:05.532] Servidor apagado ordenadamente.

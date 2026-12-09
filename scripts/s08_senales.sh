@@ -2,6 +2,9 @@
 # S8 - manda SIGTERM, SIGINT y SIGKILL al servidor con pedidos en curso y guarda evidencias/senales.txt.
 # (La entrada del servidor es "generador; sleep 300" para que NO vea fin de archivo y termine solo.)
 cd "$(dirname "$0")/.." || exit 1
+# Sin control de trabajos, bash hace que los procesos en segundo plano IGNOREN SIGINT
+# (me paso: el SIGINT no hacia nada). Con set -m el servidor si recibe el Ctrl+C.
+set -m
 javac src/*.java || exit 1
 mkdir -p evidencias
 probar() {   # $1 = nombre, $2 = señal

@@ -576,3 +576,94 @@ cajero-2: tengo los dos
 
 ---
 
+## Semana 8 - Señales y comunicación entre procesos
+
+### Antes de la clase - Bloque 1
+
+**1. Por qué `SIGKILL` no se puede atrapar y qué le pasó a mi proceso trabado**
+
+`SIGKILL` (9) no se le entrega al programa: la ejecuta el kernel directamente y borra el proceso sin preguntarle nada. Por eso no hay manejador, no corre el shutdown hook y no se ejecuta ninguna limpieza; es la garantía de último recurso para matar algo que no responde. `SIGSTOP` tampoco se puede atrapar.
+
+Con el `PruebaBloqueo` trabado de la semana 7, un `kill` normal (SIGTERM) sí lo terminó en mi máquina, porque la señal la atiende un hilo de la JVM que no estaba trabado y el programa no tiene un hook que necesite los candados. Si mi servidor tuviera un hook que pidiera el candado del inventario y el inventario estuviera trabado, el hook se quedaría esperando y ahí `kill` no serviría: solo `kill -9`.
+
+**2. Mi plan de apagado ordenado**
+
+Si el servidor muere en seco puede quedar una venta cobrada sin descontar del inventario, un ticket sin imprimir o el registro del día sin guardar.
+
+1. **Dejar de aceptar pedidos nuevos** (bandera `apagando = true`; el ciclo que lee la tubería ya no despacha).
+2. **Terminar los pedidos que ya empezaron** (esperar a los hilos con `join`, con tope de 10 s para no quedarse colgado).
+3. **Guardar lo pendiente y cerrar archivos** (log, recibos; esto lo completé en la semana 13).
+4. **Imprimir el resumen** (recibidos, confirmados, rechazados y si cuadra el inventario) y salir.
+
+**3. Tabla de mecanismos**
+
+| Necesito… | Mecanismo | Por qué |
+|:---|:---|:---|
+| Avisarle a mi servidor que se apague | Señal (`SIGTERM` / `SIGINT`) | Solo necesito un aviso, no mandar datos. Es la forma estándar en Linux (`kill`, `systemctl stop`, Ctrl+C). |
+| Mandarle pedidos desde el generador | Tubería (`\|` o `ProcessBuilder`) | Es un flujo de líneas en un solo sentido entre procesos emparentados en la misma máquina. |
+| Que un mostrador en otra máquina me mande pedidos | Socket | Ni la tubería ni la FIFO cruzan de una máquina a otra; para eso se necesita la red. |
+
+### Antes de la clase - Bloque 2 (apagado ordenado y tubería)
+
+`./scripts/s08_senales.sh` arranca el servidor con 20 pedidos en curso (cada uno tarda 2 s) y le manda una señal distinta a los 2 s. Salida en `evidencias/senales.txt`.
+
+> Atorón: la primera vez el SIGINT "no hacía nada". Era porque bash, cuando corre un script sin control de trabajos, hace que los procesos en segundo plano ignoren SIGINT. Le agregué `set -m` al script y ya funcionó igual que un Ctrl+C en la terminal.
+
+- **Las tres salidas comparadas:** con SIGTERM y SIGINT aparece `Senal de apagado recibida. No se aceptan pedidos nuevos.`, después terminan los pedidos que estaban a medias (`pedido-2 termino`, etc.) y al final el `Resumen final` con todo cuadrando. Con SIGKILL el log se corta en seco en la última línea que alcanzó a escribir: `pedido-20 empieza a atender: 20;paracetamol;1`. No hay mensaje de apagado ni resumen.
+- **Qué se perdió con SIGKILL en mi farmacia:** los 20 pedidos que se estaban atendiendo. Ninguno llegó a descontar inventario ni a confirmarse, pero el cliente ya estaba en el mostrador esperando. Si hubiera tenido ventas a medio guardar o recibos en el buffer, también se habrían perdido.
+- **Por qué la bandera es `volatile`:** el hook de apagado corre en otro hilo. Sin `volatile`, el hilo que lee pedidos podría quedarse con una copia vieja de `apagando` (en un registro o en la caché del núcleo) y nunca ver que cambió a `true`. `volatile` obliga a que todos lean y escriban la variable en memoria principal.
+
+**Generador como hijo por tubería y SIGINT a media carga.** Corrí `java -Dpausa_ms=100 -cp src ServidorPedidos --generador 200` (el hijo manda un pedido cada 100 ms) y a los 3.5 s le mandé SIGINT:
+
+```text
+  PID  PPID STAT CMD
+21413 21393 Sl   java -Dpausa_ms=100 -cp src ServidorPedidos --generador 200
+21432 21413 Sl   /usr/lib/jvm/java-21-openjdk-amd64/bin/java -Dpausa_ms=100 -cp src GeneradorPedidos 200
+```
+
+```text
+[16:07:03.618] Senal de apagado recibida. No se aceptan pedidos nuevos.
+[16:07:03.619] Recibido el pedido 34. Hilos vivos: 22
+[16:07:03.631] El generador termino con codigo 143
+[16:07:05.520] Resumen final:
+[16:07:05.521]   Pedidos recibidos:  34
+[16:07:05.521]   Ventas confirmadas: 24
+[16:07:05.521]   Ventas rechazadas:  9
+```
+
+El servidor dejó de leer, mató al hijo (código 143 = 128 + 15, o sea que el hijo recibió SIGTERM con `destroy()`), esperó a los pedidos en curso y sacó el resumen. Pero 24 + 9 = 33, no 34: **el pedido 34 se perdió**. Llegó un milisegundo después de la señal, justo cuando el hook ya había copiado la lista de hilos que iba a esperar, entonces nadie lo esperó y la JVM terminó antes de que acabara. Es otra pequeña carrera, ahora entre el hilo que lee y el hook. Lo corregí después: en la versión final del servidor (semana 12) los pedidos entran a una cola y el apagado espera a que la cola y los trabajadores queden vacíos.
+
+### Extra A - Tubería con nombre (FIFO)
+
+```text
+$ mkfifo datos/cajero.pipe
+prw-r--r-- 1 root root 0 Dec  9 16:07 datos/cajero.pipe
+$ java -cp src ServidorPedidos --fifo datos/cajero.pipe &
+$ echo "1;paracetamol;2" > datos/cajero.pipe
+```
+
+El servidor recibió los pedidos de dos `echo` distintos (procesos no emparentados) y con `salir` terminó. La `p` al inicio de `ls -l` dice que es una tubería, no un archivo normal: no guarda nada en disco.
+
+| | Tubería anónima (`\|`) | FIFO (`mkfifo`) | Socket |
+|:---|:---:|:---:|:---:|
+| Procesos no emparentados | No | Sí | Sí |
+| Entre máquinas | No | No | Sí |
+| Tiene nombre en el sistema de archivos | No | Sí | Puerto/dirección |
+
+### Durante la clase
+
+| | Recibidos | Terminados | Perdidos | ¿Resumen final? |
+|:---|:---:|:---:|:---:|:---:|
+| SIGTERM | 20 | 20 | 0 | Sí |
+| SIGINT | 20 | 20 | 0 | Sí |
+| SIGKILL | 20 | 0 | 20 | No |
+
+### Avance del proyecto
+
+- **Qué es una señal:** un aviso asíncrono que el kernel le entrega a un proceso; solo lleva un número (2 = SIGINT, 9 = SIGKILL, 15 = SIGTERM, 17 = SIGCHLD...). El proceso puede atraparla con un manejador, ignorarla o dejar la acción por defecto, salvo SIGKILL y SIGSTOP.
+- **Qué hace mi servidor al apagarse y por qué en ese orden:** primero deja de aceptar (para que la cola no siga creciendo mientras cierro), luego termina lo que ya empezó (para no dejar ventas a medias), luego guarda y cierra archivos, y al final imprime el resumen (ya con los números finales).
+- **Cómo se comunican procesos sin memoria compartida:** por canales que presta el kernel: señales para avisos, tuberías y FIFOs para flujos de datos en la misma máquina y sockets para otra máquina.
+- **Pedidos perdidos con cada señal:** SIGTERM 0, SIGINT 0, SIGKILL 20 de 20 (y con el generador como hijo, 1 de 34 por la carrera del hook).
+
+---
+

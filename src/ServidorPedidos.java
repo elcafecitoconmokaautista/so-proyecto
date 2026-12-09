@@ -106,7 +106,9 @@ public class ServidorPedidos {
     // S8 parte B: la salida del hijo ES la tuberia que creo el kernel.
     static void recibirDelGenerador(int cuantos) throws Exception {
         String java = ProcessHandle.current().info().command().orElse("java");
-        ProcessBuilder pb = new ProcessBuilder(java, "-cp", System.getProperty("java.class.path"),
+        // le paso la pausa al hijo para que mande los pedidos poco a poco (-Dpausa_ms=100)
+        ProcessBuilder pb = new ProcessBuilder(java, "-Dpausa_ms=" + Long.getLong("pausa_ms", 0L),
+                                               "-cp", System.getProperty("java.class.path"),
                                                "GeneradorPedidos", String.valueOf(cuantos));
         pb.redirectErrorStream(true);
         Process hijo = pb.start();
