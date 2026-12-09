@@ -272,3 +272,95 @@ Un proceso es un programa en ejecución con su propio espacio de memoria. Un hil
 
 ---
 
+## Semana 5 - Condición de carrera
+
+### Antes de la clase - Bloque 1
+
+**1. Tabla de intercalado (quedan 3 cajas de salbutamol, llegan dos pedidos de 2)**
+
+| Instante | Hilo A (mostrador 1, pide 2) | Hilo B (mostrador 2, pide 2) | Existencia en memoria |
+|:---:|:---|:---|:---:|
+| 1 | LEE existencia → 3 | | 3 |
+| 2 | | LEE existencia → 3 | 3 |
+| 3 | Comprueba 3 >= 2 → sí | | 3 |
+| 4 | | Comprueba 3 >= 2 → sí | 3 |
+| 5 | ESCRIBE 3 - 2 = 1 | | 1 |
+| 6 | | ESCRIBE 3 - 2 = 1 | **1** |
+
+**Número imposible: 1.** Se confirmaron dos ventas de 2 (4 cajas) y solo había 3. Si se hubieran atendido uno tras otro, el segundo pedido se rechaza y queda 1 caja con 2 vendidas; o, si de verdad salieron 4 cajas, la existencia tendría que ser -1. Que diga 1 con 4 cajas vendidas no corresponde a ningún orden real: se perdió un descuento.
+
+**2. Mi sección crítica**
+
+```java
+public boolean vender(String producto, int cantidad) {
+    Integer disponible = existencias.get(producto);      // <- empieza aqui
+    if (disponible == null) return false;
+    if (disponible >= cantidad) {
+        existencias.put(producto, disponible - cantidad);
+        ventasConfirmadas++;                              // <- termina aqui
+        return true;
+    }
+    ventasRechazadas++;
+    return false;
+}
+```
+
+Empieza en el `get` porque ahí leo el dato con el que voy a decidir si vendo. Termina cuando ya escribí la nueva existencia y conté la venta. Si otro hilo entra en medio, decide con un dato que ya no es cierto. No basta con proteger solo el `put`: el problema es que la decisión (`if`) y el descuento tienen que pasar juntos.
+
+**3. El costo en mi negocio**
+
+- **"Dice 3 y hay 0":** le cobro al cliente un medicamento que no tengo. Hay que devolverle el dinero, se va molesto y, en una farmacia, alguien se puede quedar sin su tratamiento ese día.
+- **"Dice 0 y hay 3":** el sistema rechaza la venta y el cliente se va a otra farmacia teniendo yo el producto en el anaquel. Pierdo la venta.
+
+No cuestan lo mismo: sobrevender es peor porque además de perder dinero afecta al paciente.
+
+### Antes de la clase - Bloque 2 (carrera reproducida)
+
+Con la versión sin candado (`versiones/GestorInventario_roto.java.txt`) y `./scripts/s05_carrera_rota.sh 50 10`: 50 cajeros intentan vender 1 caja de paracetamol cada uno y solo hay 10. Salida en `evidencias/carrera.txt`.
+
+| Corrida | Confirmadas | Rechazadas | Existencia final | ¿Cuadra? |
+|:---:|:---:|:---:|:---:|:---:|
+| 1 | 50 | 0 | 5 | No |
+| 2 | 50 | 0 | 2 | No |
+| 3 | 50 | 0 | 2 | No |
+| 4 | 50 | 0 | 1 | No |
+| 5 | 50 | 0 | 4 | No |
+
+- **Cuál de los dos síntomas me salió:** los dos. Se confirmaron 50 ventas con solo 10 cajas (más ventas que existencia) y además `10 - 50` no da la existencia final que quedó (descuentos perdidos). Se ve más claro en la corrida 4.
+- **Qué configuración necesité:** falló desde la primera vez. Con 10 cajeros y 10 cajas también falla (me daba 10 confirmadas y existencia final 9), pero con 50 cajeros el desastre es más obvio.
+- **Cuánto habría cobrado de más:** en la corrida 4 confirmé 50 ventas teniendo 10 cajas, o sea 40 cajas de paracetamol vendidas sin existir. A $25.50 cada una son **$1,020** cobrados por producto que no tengo y que tendría que devolver.
+
+### Extra - Tasa de fallo con y sin `sleep`
+
+`./scripts/s05_barrido.sh roto` y `./scripts/s05_barrido.sh sinpausa` (20 corridas por configuración, existencia 10):
+
+| Cajeros | Fallos con `sleep(1)` | Fallos sin `sleep` |
+|:---:|:---:|:---:|
+| 2 | 20/20 | 5/20 |
+| 5 | 20/20 | 3/20 |
+| 10 | 20/20 | 4/20 |
+| 50 | 20/20 | 4/20 |
+| 100 | 20/20 | 4/20 |
+| 500 | 20/20 | 0/20 |
+
+El `sleep` no crea el error, solo hace más ancha la ventana entre leer y escribir. Sin él sigue fallando, nada más que menos seguido. Y que una configuración dé 0/20 (500 cajeros sin pausa) no quiere decir que sea segura: ahí los hilos tardan tanto en crearse que casi no coinciden, pero la probabilidad no es cero. Con más núcleos o más carga va a pasar.
+
+### Durante la clase
+
+En el pizarrón nadie obtuvo el mismo resultado dos veces, y a los que tienen más núcleos les fallaba más. Conclusión: una prueba que pasa no demuestra que el código esté bien.
+
+Las 3 ideas para arreglarlo y mi apuesta:
+
+1. **Esperar un poco antes de vender:** solo cambia la probabilidad, no quita la ventana. Es la que *solo parece funcionar*.
+2. **Volver a comprobar después de descontar:** entre la segunda comprobación y la escritura sigue habiendo ventana. También solo parece funcionar.
+3. **Que un solo hilo atienda el inventario (o un candado):** esta sí funciona, pero es la *cara*, porque los pedidos pasan de uno en uno por esa parte.
+
+### Avance del proyecto
+
+- **Qué es una condición de carrera:** cuando el resultado depende del orden en que el SO intercala a los hilos que tocan un dato compartido. Si el orden "malo" pasa, el dato queda mal.
+- **Mi sección crítica:** desde el `get` de la existencia hasta el `put` y el contador (código arriba).
+- **Por qué este error es distinto a los demás:** no truena, no sale excepción, no es reproducible a voluntad y el código "se ve bien". Puede pasar en producción y no pasar cuando lo estás revisando.
+- **Mi apuesta:** proteger `vender` completo con `synchronized`, porque así la consulta y el descuento pasan juntos.
+
+---
+
