@@ -96,3 +96,51 @@ buffer es de las mejores del grupo).
 
 No hay archivo `<codigo>.csv` de autoevaluación en tu `so-proyecto`, así que pierdes ese
 10% del integrador en esta revisión.
+
+### Calificacion final
+
+| Rubro | Peso | Calificación |
+|---|---|---|
+| **Prácticas** | **35%** | **68.24** |
+| Revisión 1 (semana 9) | 33% | 12.00 |
+| Revisión 1: evidencias | 50% | 0.00 (Insuficiente) |
+| Revisión 1: bitácora | 30% | 0.00 (Insuficiente) |
+| Revisión 1: preguntas | 20% | 60.00 (Suficiente) |
+| Revisión 2 (semana 14) | 34% | 92.00 |
+| Revisión 2: evidencias | 50% | 100.00 (Excelente) |
+| Revisión 2: bitácora | 30% | 100.00 (Excelente) |
+| Revisión 2: preguntas | 20% | 60.00 (Suficiente) |
+| Revisión 3 (semana 17) | 33% | 100.00 |
+| **Proyecto integrador** | **50%** | **81.23** |
+| Revisión 1 (semana 9) | 33% | 12.00 |
+| Revisión 1: evidencias del equipo | 45% | 0.00 (Insuficiente) |
+| Revisión 1: bitácora del equipo | 25% | 0.00 (Insuficiente) |
+| Revisión 1: tus preguntas | 20% | 60.00 (Suficiente) |
+| Revisión 1: autoevaluación de tus compañeros | 10% | 0.00 (no subiste tu archivo) |
+| Revisión 2 (semana 14) | 34% | 63.00 |
+| Revisión 2: evidencias del equipo | 45% | 80.00 (Bueno) |
+| Revisión 2: bitácora del equipo | 25% | 60.00 (Suficiente) |
+| Revisión 2: tus preguntas | 20% | 60.00 (Suficiente) |
+| Revisión 2: autoevaluación de tus compañeros | 10% | 0.00 (no subiste tu archivo) |
+| Revisión 3 (semana 17) | 33% | 100.00 |
+| Asistencia | 10% | 100.00 |
+| Actividades integradoras | 5% | 100.00 |
+| **Final** | | **79.50** |
+
+```
+Prácticas  = 0.33 * Revisión 1 + 0.34 * Revisión 2 + 0.33 * Revisión 3
+           = 0.33 * 12.00 + 0.34 * 92.00 + 0.33 * 100.00 = 68.24
+
+Integrador = la mayor de estas dos:
+  con las 3 revisiones: 0.33 * 12.00 + 0.34 * 63.00 + 0.33 * 100.00 = 58.38
+  sin la revisión 1:    (0.34 * 63.00 + 0.33 * 100.00) / 0.67 = 81.23
+           = 81.23
+
+Final = 0.35 * Prácticas + 0.50 * Proyecto integrador
+      + 0.10 * Asistencia + 0.05 * Actividades integradoras
+
+Final = 0.35 * 68.24 + 0.50 * 81.23 + 0.10 * 100.00 + 0.05 * 100.00
+      = 79.50
+```
+
+En el integrador, las preguntas que cuentan son las tuyas (las mismas de tus prácticas), no las de tus compañeros. Y se toma la mejor de las dos opciones: con la revisión 1 o sin ella.
