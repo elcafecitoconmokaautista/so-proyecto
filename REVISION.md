@@ -63,3 +63,36 @@ proyecto está detenido desde la semana 3. Si hay algo que impidió seguir
 (técnico, de tiempo, personal), es el momento de decirlo. Si va a continuar,
 tiene que ponerse al corriente con las semanas 4 a 8 completas antes de la
 revisión 2.
+
+## Revision 2 (semana 14)
+
+| Instrumento | Peso | Nivel |
+|---|---|---|
+| Evidencias | 50% | Excelente |
+| BITACORA.md | 30% | Excelente |
+| Preguntas | 20% | Suficiente |
+
+### Evidencias
+
+Todo lo de las semanas 3 a 13 se subió el día de la revisión, durante la sesión. Aun así
+se tomó en cuenta. El contenido es completo: las cuatro semanas, y el servidor corre con
+SJF con envejecimiento, buffer acotado, recibos, `pedidos.log` y un cierre que verifica
+que el inventario cuadre producto por producto. Las mediciones son de tu máquina y de ese
+día.
+
+### BITACORA.md
+
+Semanas 10 a 13 bien escritas, con tablas llenas (la comparación de `write` con y sin
+buffer es de las mejores del grupo).
+
+### Preguntas
+
+- S11-03 (qué es un fallo de página): **incorrecta**. Es tocar una página que no está en
+  RAM: el menor se resuelve sin disco, el mayor tiene que leer de disco. No es un sector
+  dañado.
+- S13-06 (por qué tu log salía vacío en la semana 2): correcta.
+
+### Autoevaluacion entre pares
+
+No hay archivo `<codigo>.csv` de autoevaluación en tu `so-proyecto`, así que pierdes ese
+10% del integrador en esta revisión.
